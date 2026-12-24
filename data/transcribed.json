@@ -1,0 +1,107 @@
+{
+ "_about": "Numbers the UnitcellMD repository states only in prose at the snapshot commit (their machine-readable output stayed on the compute workstation). 'quote' is verbatim in 'path' at that commit; tools/check_transcribed.py verifies it. Prefer data/snapshot whenever a number is there.",
+ "entries": {
+  "m1_gruber_kappa_25C": {
+   "value": 0.545,
+   "sd": 0.071,
+   "unit": "S/m",
+   "quote": "| | σ / mS cm⁻¹ | 5.45 ± 0.71 | 11.09 | **0.49** |",
+   "path": "docs/design/forcefield-iteration.md"
+  },
+  "m1_gruber_kappa_0C": {
+   "value": 0.174,
+   "sd": 0.03,
+   "unit": "S/m",
+   "quote": "| | σ / mS cm⁻¹ | 1.74 ± 0.30 | 6.51 | **0.27** |",
+   "path": "docs/design/forcefield-iteration.md"
+  },
+  "m1_gruber_density_25C": {
+   "value": 1.2304,
+   "sd": null,
+   "unit": "g/cm3",
+   "quote": "| Gruber electrolyte, 1 M, 25 °C | ρ / g cm⁻³ | 1.2304 | 1.2292 | 1.001 |",
+   "path": "docs/design/forcefield-iteration.md"
+  },
+  "m1_ea_kappa": {
+   "value": 24.7,
+   "sd": 3.2,
+   "unit": "kJ/mol",
+   "quote": "24.9 ± 3.1\n  (24.8 before #119) against 24.7 ± 3.2 kJ/mol",
+   "path": "docs/research/forcefield-diagnosis-2026-12-21.md"
+  },
+  "m1_ea_fluidity": {
+   "value": 24.9,
+   "sd": 3.1,
+   "unit": "kJ/mol",
+   "quote": "24.9 ± 3.1\n  (24.8 before #119) against 24.7 ± 3.2 kJ/mol",
+   "path": "docs/research/forcefield-diagnosis-2026-12-21.md"
+  },
+  "exp_ea_kappa_fluidity": {
+   "value": {
+    "kappa": 13.5,
+    "fluidity": 16.2
+   },
+   "sd": null,
+   "unit": "kJ/mol",
+   "quote": "measured: σ 13.5, fluidity 16.2",
+   "path": "docs/research/forcefield-diagnosis-2026-12-21.md"
+  },
+  "m1_gruber_ka": {
+   "value": {
+    "45": 0.27,
+    "25": 0.21,
+    "0": 0.18,
+    "-20": 0.07
+   },
+   "sd": null,
+   "unit": "L/mol",
+   "quote": "Implied K_a 0.27, 0.21, 0.18 and about 0.07 L/mol",
+   "path": "docs/research/summary_261212/novelty.md"
+  },
+  "m1_ionicity_ec_emc_1M_20C": {
+   "value": 0.66,
+   "sd": 0.12,
+   "unit": "1",
+   "quote": "κ/κ_NE = 0.66 ± 0.12",
+   "path": "docs/STATUS.md"
+  },
+  "m1_emc_cohesion_coulomb": {
+   "value": -14.64,
+   "sd": 0.04,
+   "unit": "kJ/mol",
+   "quote": "| Coulomb (PME) | −14.64 ± 0.04 | 28 % |",
+   "path": "studies/2026-12-21_m1-emc-cohesion-terms/README.md"
+  },
+  "m1_emc_cohesion_lj": {
+   "value": -37.89,
+   "sd": 0.04,
+   "unit": "kJ/mol",
+   "quote": "| LJ (truncated at 1.4 nm, plus tail) | −37.89 ± 0.04 | 72 % |",
+   "path": "studies/2026-12-21_m1-emc-cohesion-terms/README.md"
+  },
+  "m1_gruber_kappa_deficit_0C": {
+   "value": 3.74,
+   "sd": 0.64,
+   "unit": "1",
+   "quote": "0 °C 4.17 ± 0.62 against 3.74 ± 0.64",
+   "path": "studies/2026-12-16_gruber-vc-viscosity-gk-T/README.md",
+   "note": "sigma_exp / kappa_M1 (collective, formal charges)"
+  },
+  "m1_gruber_kappa_deficit_25C": {
+   "value": 2.03,
+   "sd": 0.27,
+   "unit": "1",
+   "quote": "25 °C 2.55 ± 0.51 against 2.03 ± 0.27",
+   "path": "studies/2026-12-16_gruber-vc-viscosity-gk-T/README.md",
+   "note": "sigma_exp / kappa_M1 (collective, formal charges)"
+  },
+  "m1_gruber_kappa_deficit_45C": {
+   "value": 1.9,
+   "sd": 0.15,
+   "unit": "1",
+   "quote": "45 °C 2.49 ± 0.28 against 1.90 ± 0.15",
+   "path": "studies/2026-12-16_gruber-vc-viscosity-gk-T/README.md",
+   "note": "sigma_exp / kappa_M1 (collective, formal charges)"
+  }
+ }
+}

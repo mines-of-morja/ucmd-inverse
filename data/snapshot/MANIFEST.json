@@ -1,0 +1,98 @@
+{
+ "repository": "https://github.com/mines-of-morja/UnitcellMD",
+ "commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+ "files": {
+  "docs/research/summary/literature.json": {
+   "sha256": "5cbacc425b5a75b48156df62b1a97482c9f46a628c1277ce96a28c74525f2589",
+   "bytes": 127956
+  },
+  "docs/research/targets/targets.json": {
+   "sha256": "6eef94d1fdb81155d92d32c94f35e7e1a1fb72aa3a4c69bd89380a61ea7d948d",
+   "bytes": 63611
+  },
+  "docs/research/summary_261125/data/scan.json": {
+   "sha256": "8febf9cc14681c80df6edb6e311aa8ac1473251e50a04eb516db54f44bbd4e38",
+   "bytes": 13847
+  },
+  "docs/research/summary_261215/data/msd.json": {
+   "sha256": "c6706862af47000b9771af24fcfc51671c558f19eaa1f20f0ddfb4bd0f6bd6b0",
+   "bytes": 13585
+  },
+  "docs/research/trials/T1/t1_result.json": {
+   "sha256": "00c39c892fc2bb9b8fba8ef51b54d34ee1b01900ea2da21913e0019c0e5067c1",
+   "bytes": 2516
+  },
+  "docs/research/trials/T2/t2_result.json": {
+   "sha256": "9c58644dc4a2d7bcc3ad38459125e40c672557e2bd98c648da6e4f57055df512",
+   "bytes": 15074
+  },
+  "docs/research/trials/T3/t3_result.json": {
+   "sha256": "fa8659f50dbfff45ab97a664359b226e8d7d1e8763a8344e05e1571b565b0680",
+   "bytes": 11441
+  },
+  "docs/research/finite-size/v2.json": {
+   "sha256": "b137d87ac39e6c47e5de48715ef2a254caf89a788a43ca724208c681d86b86aa",
+   "bytes": 14316
+  },
+  "docs/research/density-c-T/v4.json": {
+   "sha256": "ce111311fcf1fdfab3fd4e1aeb3e816f225a56d52f06704e408ead18103ca762",
+   "bytes": 2470
+  },
+  "docs/research/emc-literature/dhvap_baseline.json": {
+   "sha256": "71ebc47820b03bbdc7bc025e25a3027ca63a2536fc9b44b31d8b83984b62eea3",
+   "bytes": 559
+  },
+  "docs/research/emc-literature/dhvap_dt0.json": {
+   "sha256": "590b81079a266eb5a0f42825a6dcfbf1651ac36e7d39be19083504ab7015f89f",
+   "bytes": 239
+  },
+  "docs/research/emc-literature/dhvap_dmc.json": {
+   "sha256": "c0a00c227ca4722b5defb470f2fa229a563526bf3b23609e0d235fc1f9b70049",
+   "bytes": 573
+  },
+  "docs/research/emc-literature/cohesion_split.json": {
+   "sha256": "d99c06d3c0c02275b1f85e7f459a65f98ad611c736cf0a506a21af33956d3635",
+   "bytes": 9422
+  },
+  "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json": {
+   "sha256": "37f2346e8023ceab28090977ee2ee0bdf336498ffbc7ab0547749a651ac8fde6",
+   "bytes": 2994
+  },
+  "studies/2026-11-28_v1-viscosity-gk/result/transport_t2.json": {
+   "sha256": "3fa36efc05e870b11383ff168b58d23efda87cba87b8c762764674d457d315e4",
+   "bytes": 376
+  },
+  "studies/2026-12-07_sc2-a15-gk-velocities/result/sc2_a15_long.json": {
+   "sha256": "51fa4d52fb5a94f58c187b5142cc7023424f7252f3d10a38ca050fedcec83526",
+   "bytes": 52355
+  },
+  "studies/2026-12-07_sc7-step1a/result/step1a.json": {
+   "sha256": "a3fc0dede3c80a54f6b6cd4004ab5e6d8cce71c74447b5fc74ba964b388b5f3e",
+   "bytes": 1694
+  },
+  "studies/2026-12-07_sc7-step1a/result/solve.json": {
+   "sha256": "948fa1202ebc595e895422f150b7ef264663a1cf108978fac2308b7bc2870c8e",
+   "bytes": 2060
+  },
+  "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json": {
+   "sha256": "713c14b877b5f995dc617d1e6bc106a5899f30d5966a1d63d0b6a7a59c46504c",
+   "bytes": 4177
+  },
+  "studies/2026-12-21_emc-openmm-crosscheck/result.json": {
+   "sha256": "ffec9fe6c3c5bcc8fb53789e3deccd53645b7c5880376064ec2c93e3735ed3c0",
+   "bytes": 3424
+  },
+  "studies/2026-12-21_m1-conformers-qm/result.json": {
+   "sha256": "7fd4bcc2a8f8a643a0f5c1e9b18f4cbbc31956733a5dc86cd0e80a791dfe3782",
+   "bytes": 2306
+  },
+  "studies/2026-12-21_m1-emc-pairs-qm/result.json": {
+   "sha256": "be49b02e63b39be768949da2ce76403967da2b9cbe6d7a115d89557de6e28b75",
+   "bytes": 5295
+  },
+  "studies/2026-12-22_m1-dmc-ec-pairs/result.json": {
+   "sha256": "980249ac0432ff64dcd573d9b760a5f63324eda3e1c755e48d1d9e4660b43c16",
+   "bytes": 35298
+  }
+ }
+}
