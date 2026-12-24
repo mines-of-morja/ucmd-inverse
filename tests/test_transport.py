@@ -7,7 +7,7 @@ import pytest
 
 from ucmd_inverse import transport as tr
 from ucmd_inverse.constants import E_CHARGE_C, K_B_J_PER_K
-from ucmd_inverse.snapshot import ledger, load
+from ucmd_inverse.snapshot import available, ledger, load
 
 T = 293.15
 C, C0 = 1.0, 10.4  # mol/L; any state will do for the synthetic tests
@@ -218,8 +218,12 @@ def test_run_is_serialisable_reproducible_and_sourced(result) -> None:
 
 def test_run_reads_r1_for_m1_and_drops_nothing(result) -> None:
     r1 = result["readings"]["R1"]
-    assert (r1["model"], r1["outcome"], r1["evaluable"]) == ("M1", "not evaluable", False)
-    assert r1["with_the_M0_pilot_instead"]["model"].startswith("M0")
+    assert r1["model"] == "M1"
+    # The committed snapshot decides: either the study's result is used, or it is named as missing.
+    assert ("missing_input" in r1) == (not available(tr.TPLUS))
+    if "missing_input" in r1:
+        assert (r1["outcome"], r1["evaluable"]) == ("not evaluable", False)
+        assert r1["with_the_M0_pilot_instead"]["model"].startswith("M0")
     for group in result["targets"].values():
         for state in group.values():
             assert state["checks"]["draws"] == tr.DRAWS

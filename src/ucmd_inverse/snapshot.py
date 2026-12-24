@@ -44,6 +44,20 @@ def load(source_path: str) -> Any:
     return json.loads(raw)
 
 
+def available(source_path: str) -> bool:
+    """Is this optional file in the snapshot? False only where the manifest records it as absent.
+
+    A name the manifest does not know raises, so neither a typo nor an old manifest can pass for
+    "not computed yet". True says only that the file is listed: ``load`` still refuses a broken one.
+    """
+    listed = manifest()
+    if source_path in listed["files"]:
+        return True
+    if source_path in listed.get("optional_absent", []):
+        return False
+    raise SnapshotError(f"{source_path} is neither in the snapshot nor recorded as absent")
+
+
 def ledger(entry: str) -> dict[str, Any]:
     """One entry of the project's literature ledger (value, source, location, notes)."""
     entries = load("docs/research/summary/literature.json")["entries"]

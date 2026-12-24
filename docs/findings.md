@@ -36,7 +36,11 @@ LiPF₆ in EC:EMC 3:7, 1 M, 20 °C, solvent frame, from Landesfeind & Gasteiger 
 - **Li⁺ and PF₆⁻ should drift partly together.** That is what the positive cross coefficient means. Nyman 2008, a second
   laboratory at 25 °C, agrees within 1 SD.
 - **M1's anion is too slow** by a factor of about 2 or more, unless its t₊ is negative. For Li⁺ nothing follows.
-- **Which ion is worse (R1): not evaluable.** No t₊ of M1 exists at this state.
+- **Which ion is worse (R1): not evaluable.** No long-time t₊ of M1 exists at this state. One short-time value does
+  (lags up to 10 ps, centre-of-mass frame): 0.49 ± 0.03. The ions are not diffusive there, so it is not used.
+- **R1 may stay open even with t₊.** The study is prepared ([roadmap](roadmap.md), step 1). With its expected error of about
+  0.06, R1 names PF₆⁻ only if M1's t₊ is above 0.48, and it cannot name Li⁺ at any value. The measured 0.16 ± 0.10 is the
+  main limit. "Not resolved" would therefore not mean that Li⁺ is right.
 - **The errors are mostly stand-ins.** Only κ has a printed uncertainty. For t₊, D± and the thermodynamic factor the
   project's acceptance bands serve as 1 SD.
 

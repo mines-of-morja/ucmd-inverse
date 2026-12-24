@@ -101,3 +101,12 @@ in them and are fixed now, with the results known:
   knobs they determine. With none left, the outcome is "nothing is tested".
 - **The 1 M density is not evidence.** M1's density error changes sign between 0 and 3 M, so the 1 M value is where two
   errors cancel.
+
+**2026-12-24, before any t₊ of M1 from V-2 was computed.** R1 stands as written. Two points are fixed in advance:
+
+- **t₊ of the model ≤ 0 or ≥ 1** gives "not evaluable", with the ion named in the reason. One partial conductivity is then
+  not positive, so its gap g does not exist.
+- **R1 is one-sided in practice.** g₊ − g₋ is a difference of logits, and near t₊ = 0 its first-order SD grows faster than
+  the difference. With the measured band as 1 SD, Li⁺ can be named only if the error of M1's t₊ is below about 0.016. The
+  study expects about 0.06. Each result states the range of t₊ in which an ion could have been named, and "not resolved" is
+  never read as "Li⁺ is right".

@@ -94,5 +94,8 @@
    "sha256": "980249ac0432ff64dcd573d9b760a5f63324eda3e1c755e48d1d9e4660b43c16",
    "bytes": 35298
   }
- }
+ },
+ "optional_absent": [
+  "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+ ]
 }

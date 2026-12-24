@@ -3,7 +3,9 @@
     python3 tools/make_snapshot.py PATH_TO_UnitcellMD
 
 Files are read from the checkout's HEAD commit (``git show``), never from its working tree, so the
-recorded commit is what the snapshot contains.
+recorded commit is what the snapshot contains. Every file in FILES must exist there. A file in
+OPTIONAL is a result that may not be computed yet: if it is absent, its name is printed and recorded
+in the manifest, so the code can tell "not there at this commit" from "nobody looked".
 """
 
 import hashlib
@@ -37,6 +39,9 @@ FILES = [
     "studies/2026-12-21_m1-emc-pairs-qm/result.json",
     "studies/2026-12-22_m1-dmc-ec-pairs/result.json",
 ]
+OPTIONAL = [
+    "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
+]
 REPO_URL = "https://github.com/mines-of-morja/UnitcellMD"
 
 
@@ -46,23 +51,43 @@ def git(checkout: Path, *args: str) -> bytes:
     ).stdout
 
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print(__doc__, file=sys.stderr)
-        return 2
-    checkout = Path(sys.argv[1])
+def exists(checkout: Path, commit: str, name: str) -> bool:
+    """Is the file in the commit? A git failure raises; only an empty listing means absent."""
+    return bool(git(checkout, "ls-tree", "--name-only", commit, "--", name).strip())
+
+
+def make(checkout: Path, out: Path, required: list[str], optional: list[str]) -> dict:
+    """Write the files and the manifest to ``out``; return the manifest."""
     commit = git(checkout, "rev-parse", "HEAD").decode().strip()
-    out = Path(__file__).resolve().parents[1] / "data" / "snapshot"
+    absent = [name for name in optional if not exists(checkout, commit, name)]
     files = {}
-    for name in FILES:
+    for name in [*required, *(name for name in optional if name not in absent)]:
         raw = git(checkout, "show", f"{commit}:{name}")
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
         files[name] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
-    manifest = {"repository": REPO_URL, "commit": commit, "files": files}
+    for name in absent:  # a copy from another commit must not lie next to this manifest
+        (out / name).unlink(missing_ok=True)
+    manifest = {
+        "repository": REPO_URL,
+        "commit": commit,
+        "files": files,
+        "optional_absent": absent,
+    }
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(files)} files from {commit}")
+    return manifest
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__, file=sys.stderr)
+        return 2
+    out = Path(__file__).resolve().parents[1] / "data" / "snapshot"
+    manifest = make(Path(sys.argv[1]), out, FILES, OPTIONAL)
+    print(f"{len(manifest['files'])} files from {manifest['commit']}")
+    for name in manifest["optional_absent"]:
+        print(f"optional, not in this commit: {name}")
     return 0
 
 

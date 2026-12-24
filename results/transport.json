@@ -5103,6 +5103,7 @@
    "evaluable": false,
    "g_plus_minus_g_minus": null,
    "reason": "no t+ of M1 at 1 M, 20 C is committed, so sigma+ and sigma- of M1 do not exist: V-2 stores only kappa; the pilot ran M0; the 1 ns Green-Kubo run is marked 'for the record only' by its README and is not used",
+   "missing_input": "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
    "identity": "g+ - g- = logit(t+_exp) - logit(t+_MD): kappa cancels, R1 tests t+ alone",
    "with_the_M0_pilot_instead": {
     "model": "M0, not M1: does not decide R1",

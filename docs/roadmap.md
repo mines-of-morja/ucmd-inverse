@@ -1,6 +1,6 @@
 # What comes next
 
-Nothing here is started. Each step needs the author's go, and GPU or long CPU work goes through the UnitcellMD queue.
+Step 1 is prepared, nothing else is started. Each step needs the author's go, and GPU or long CPU work goes through the UnitcellMD queue.
 
 | # | step | needs | what it settles |
 |---|---|---|---|
@@ -8,6 +8,23 @@ Nothing here is started. Each step needs the author's go, and GPU or long CPU wo
 | **2** | **The full gradient from fluctuations** (phase I2, below) for neat EMC, DMC and EC | existing NPT trajectories, a CPU | Lennard-Jones or charges, and which atom types |
 | **3** | **σ(EMC) and a larger ε(EMC) step in the electrolyte**, plus the same knobs for DMC | about 5 ns per probe on the GPU, as in the scan of 2026-11-24 | removes the two assumptions that carry most of the level-3 error |
 | **4** | **The same inversion on R1**, the polarizable model, once it has neat-EMC and neat-DMC results | R1's gates 2 and 3 | whether polarization removes the gap, or only moves it |
+
+## Step 1: when the result is there
+
+The study is prepared in UnitcellMD as `studies/2026-12-24_m1-tplus-v2`; it has no result yet. This repository already knows
+the file it will write, `result/tplus.json`. Once that file is on UnitcellMD's main branch, with that branch checked out:
+
+```sh
+python3 tools/make_snapshot.py PATH_TO_UnitcellMD
+.venv/bin/ucmd-inverse all
+```
+
+- **The first command** copies every input from that commit, not only the new file. Look at the diff of `data/snapshot`
+  before reading any change in the results. As long as the file is missing, the command names it.
+- **The second command** checks the file (frames, signs, pooling, κ against V-2) and then evaluates R1. A file that fails
+  is refused with the name of the check.
+- **Then update [findings.md](findings.md) section 1 by hand.** `tests/test_findings.py` ties its numbers and the R1 outcome
+  to `results/*.json`, so the tests fail until the text and that test say what the results say.
 
 ## Phase I2: every parameter at once
 

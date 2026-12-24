@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from ucmd_inverse.snapshot import data_dir
+from ucmd_inverse import transport
+from ucmd_inverse.snapshot import data_dir, load
 
 ROOT = data_dir().parent
 
@@ -31,7 +32,25 @@ def test_transport_targets(results, text) -> None:
     assert f"{pm(m['sigma_plus'], 3)} / {pm(m['sigma_minus'], 3)} S/m" in text
     onsager = [pm(m[f"L0_{ij}_SOL"], 2, 1e-37) for ij in ("pp", "mm", "pm")]
     assert ", ".join(onsager) in text
-    assert results["transport"]["readings"]["R1"]["outcome"] == "not evaluable"
+    r1 = results["transport"]["readings"]["R1"]
+    # The text says that no long-time t₊ of M1 exists. "not evaluable" alone could also mean t₊ ≤ 0.
+    assert r1["outcome"] == "not evaluable" and "missing_input" in r1
+    short = load(transport.SC2)["onsager"]["green_kubo"]["t_plus_COM"]
+    assert f"centre-of-mass frame): {short['mean']:.2f} ± {short['sem']:.2f}" in text
+
+
+def test_reach_of_r1(results, text) -> None:
+    primary = results["transport"]["targets"]["landesfeind2019"]["1M_20C"]["inputs"]["t_plus"]
+    t_exp, sd_exp = primary["value"], primary["sd"]
+    error = results["transport"]["readings"]["R1"]["to_settle"]["expected_sem_t_plus_SOL_from_V2"]
+    reach = transport.r1_reach(t_exp, sd_exp, error)
+    above = reach["PF6-_named_if_t_plus_MD_in"][0]
+    assert f"about {error:.2f}, R1 names PF₆⁻ only if M1's t₊ is above {above:.2f}" in text
+    assert f"The measured {t_exp:.2f} ± {sd_exp:.2f}" in text
+    # "cannot name Li⁺ at any value", and the limit of design.md section 7
+    assert reach["Li+_named_if_t_plus_MD_in"] is None
+    assert transport.r1_reach(t_exp, sd_exp, 0.016)["Li+_named_if_t_plus_MD_in"]
+    assert transport.r1_reach(t_exp, sd_exp, 0.017)["Li+_named_if_t_plus_MD_in"] is None
 
 
 def test_budget_table(results, text) -> None:
