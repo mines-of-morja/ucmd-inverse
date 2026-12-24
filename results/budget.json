@@ -1,0 +1,2293 @@
+{
+ "question": "how much of ln(kappa_exp/kappa_MD) do viscosity and density explain?",
+ "uses_experiment": [
+  "gruber2026_si1_sigma_grid",
+  "gruber2026_si1_eta_rho_grid",
+  "gruber2026_table1_dcw_mass_action",
+  "logan2018a21_eta_ec_emc_3_7",
+  "landesfeind2019_kappa_eq15_ec_emc",
+  "landesfeind2019_density_fit_ec_emc_3_7",
+  "bergstrom2021_table1_ec_emc_3_7_30C",
+  "krachkovskiy2017_ion_pairing_ec_emc"
+ ],
+ "readings": {
+  "R2": {
+   "gruber_0C": {
+    "outcome": "viscosity and density explain the gap",
+    "rest": 0.00517484,
+    "sd": 0.229151,
+    "rest_over_sd": 0.0225826,
+    "smallest_ion_factor_that_would_show": 1.58139,
+    "variants_that_change_it": {}
+   },
+   "gruber_25C": {
+    "outcome": "viscosity and density explain the gap",
+    "rest": -0.151316,
+    "sd": 0.236598,
+    "rest_over_sd": -0.639547,
+    "smallest_ion_factor_that_would_show": 1.60512,
+    "variants_that_change_it": {}
+   },
+   "gruber_45C": {
+    "outcome": "viscosity and density explain the gap",
+    "rest": -0.192402,
+    "sd": 0.147245,
+    "rest_over_sd": -1.30668,
+    "smallest_ion_factor_that_would_show": 1.34244,
+    "variants_that_change_it": {}
+   },
+   "ec_emc_20C": {
+    "outcome": "the ions are faster than the viscosity implies",
+    "rest": -0.448967,
+    "sd": 0.200052,
+    "rest_over_sd": -2.24426,
+    "smallest_ion_factor_that_would_show": 1.49198,
+    "variants_that_change_it": {
+     "second_viscosity_estimator": "viscosity and density explain the gap",
+     "classical_walden": "viscosity and density explain the gap",
+     "absolute_fit": "viscosity and density explain the gap",
+     "viscosity_at_the_temperature_of_the_kappa_runs": "viscosity and density explain the gap",
+     "measured_viscosity_of_another_laboratory": "viscosity and density explain the gap"
+    }
+   }
+  }
+ },
+ "relation": {
+  "form": "log10 sigma = A + alpha log10(c/eta) + gamma log10(rho)",
+  "A": {
+   "value": 1.285,
+   "sd": 0.004,
+   "unit": "log10 (mS/cm)",
+   "sources": [
+    "ledger:gruber2026_table1_dcw_mass_action"
+   ]
+  },
+  "alpha": {
+   "value": 0.922,
+   "sd": 0.004,
+   "unit": "1",
+   "sources": [
+    "ledger:gruber2026_table1_dcw_mass_action"
+   ]
+  },
+  "gamma": {
+   "value": 2.0,
+   "sd": 0.11,
+   "unit": "1",
+   "sources": [
+    "ledger:gruber2026_table1_dcw_mass_action"
+   ]
+  },
+  "scatter_of_one_point_ln": 0.0460517,
+  "recomputed_from_the_measured_points": {
+   "points": 110,
+   "A": 1.28536,
+   "A_se": 0.00414234,
+   "alpha": 0.921472,
+   "alpha_se": 0.00388482,
+   "correlation": 0.885078,
+   "rmse_log10": 0.0200366
+  },
+  "note": "gamma was fixed at 2 in the fit; its SD is that of the fit with gamma free"
+ },
+ "states": {
+  "gruber_0C": {
+   "T_C": 0,
+   "inputs": {
+    "kappa_exp_over_kappa_md": {
+     "value": 3.74,
+     "sd": 0.642911,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "kappa_exp": {
+     "value": 0.65114,
+     "sd": 0.01064,
+     "unit": "S/m",
+     "sources": [
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "eta_md": {
+     "value": 22.1474,
+     "sd": 3.28129,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s"
+     ]
+    },
+    "eta_exp": {
+     "value": 5.3061,
+     "sd": null,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "rho_md": {
+     "value": 1.26025,
+     "sd": 0.00322811,
+     "unit": "g/cm3",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+     ]
+    },
+    "rho_exp": {
+     "value": 1.25805,
+     "sd": null,
+     "unit": "g/cm3",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    }
+   },
+   "budget": {
+    "gap": {
+     "value": 1.31909,
+     "sd": 0.171901,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "viscosity": {
+     "value": 1.31741,
+     "sd": 0.13672,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "density": {
+     "value": -0.00349884,
+     "sd": 0.00512657,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "rest": {
+     "value": 0.00517484,
+     "sd": 0.229151,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+     ]
+    },
+    "scatter_sd_in_rest": 0.0651269,
+    "viscosity_over_gap": {
+     "value": 0.998729,
+     "sd": 0.166381,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+     ]
+    }
+   },
+   "viscosity_estimators": {
+    "second": {
+     "value": 15.7784,
+     "sd": 1.34989,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s"
+     ]
+    },
+    "segments": 12,
+    "check_lag_ps": 53.961,
+    "slow_time_ps": 42.248,
+    "lag_over_slow_time": 1.27724,
+    "fit_at_check_lag_mPa_s": 16.2666,
+    "check_over_fit_at_lag": 0.969988,
+    "part_of_eta_extrapolated": 0.287574,
+    "sources": [
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0"
+    ]
+   },
+   "variants": {
+    "second_viscosity_estimator": {
+     "change": "η_MD from the running integral at t_cut/2 instead of the fit",
+     "rest": {
+      "value": 0.317805,
+      "sd": 0.200147,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s"
+      ]
+     },
+     "rest_over_sd": 1.58786,
+     "R2": "viscosity and density explain the gap"
+    },
+    "ideal_exponent": {
+     "change": "Walden exponent 1",
+     "rest": {
+      "value": -0.106276,
+      "sd": 0.236153,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+      ]
+     },
+     "rest_over_sd": -0.450031,
+     "R2": "viscosity and density explain the gap"
+    },
+    "classical_walden": {
+     "change": "Gruber's fit without a density term",
+     "rest": {
+      "value": 0.0602593,
+      "sd": 0.250467,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+      ]
+     },
+     "rest_over_sd": 0.240587,
+     "R2": "viscosity and density explain the gap"
+    },
+    "absolute_fit": {
+     "change": "against the fitted σ itself, offset A included, instead of the measured σ",
+     "rest": {
+      "value": 0.0108818,
+      "sd": 0.224484,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+      ]
+     },
+     "rest_over_sd": 0.0484744,
+     "R2": "viscosity and density explain the gap"
+    },
+    "concentration_of_the_box": {
+     "change": "measured values at the box's 1.029 mol/L, not at 1",
+     "rest": {
+      "value": 0.0318443,
+      "sd": 0.229147,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.n_li"
+      ]
+     },
+     "rest_over_sd": 0.138969,
+     "R2": "viscosity and density explain the gap"
+    }
+   },
+   "what_the_md_should_produce": {
+    "headline_viscosity": {
+     "model_viscosity_now": {
+      "value": 22.1474,
+      "sd": 3.28129,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 5.29646,
+      "sd": 1.31604,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 0.998184,
+      "sd": 0.248024,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "second_viscosity_estimator": {
+     "model_viscosity_now": {
+      "value": 15.7784,
+      "sd": 1.34989,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 3.77334,
+      "sd": 0.818987,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 0.711133,
+      "sd": 0.154348,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "kappa_if_model_viscosity_and_density_were_right": {
+     "value": 0.647779,
+     "sd": 0.148439,
+     "unit": "S/m",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+     ]
+    },
+    "viscosity_implied_by_model_kappa_if_rest_were_zero": {
+     "value": 22.272,
+     "sd": 4.44224,
+     "unit": "mPa s",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm"
+     ]
+    }
+   }
+  },
+  "gruber_25C": {
+   "T_C": 25,
+   "inputs": {
+    "kappa_exp_over_kappa_md": {
+     "value": 2.03,
+     "sd": 0.270091,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "kappa_exp": {
+     "value": 1.10876,
+     "sd": 0.00383,
+     "unit": "S/m",
+     "sources": [
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "eta_md": {
+     "value": 7.20682,
+     "sd": 1.44118,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s"
+     ]
+    },
+    "eta_exp": {
+     "value": 2.83145,
+     "sd": null,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "rho_md": {
+     "value": 1.2304,
+     "sd": 0.00315164,
+     "unit": "g/cm3",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+     ]
+    },
+    "rho_exp": {
+     "value": 1.22916,
+     "sd": null,
+     "unit": "g/cm3",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    }
+   },
+   "budget": {
+    "gap": {
+     "value": 0.708036,
+     "sd": 0.13305,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "viscosity": {
+     "value": 0.861368,
+     "sd": 0.184415,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "density": {
+     "value": -0.00201662,
+     "sd": 0.00512416,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "rest": {
+     "value": -0.151316,
+     "sd": 0.236598,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+     ]
+    },
+    "scatter_sd_in_rest": 0.0651269,
+    "viscosity_over_gap": {
+     "value": 1.21656,
+     "sd": 0.346556,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+     ]
+    }
+   },
+   "viscosity_estimators": {
+    "second": {
+     "value": 4.44946,
+     "sd": 0.558851,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s"
+     ]
+    },
+    "segments": 6,
+    "check_lag_ps": 13.209,
+    "slow_time_ps": 14.6866,
+    "lag_over_slow_time": 0.899389,
+    "fit_at_check_lag_mPa_s": 4.51888,
+    "check_over_fit_at_lag": 0.984638,
+    "part_of_eta_extrapolated": 0.382604,
+    "sources": [
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25"
+    ]
+   },
+   "variants": {
+    "second_viscosity_estimator": {
+     "change": "η_MD from the running integral at t_cut/2 instead of the fit",
+     "rest": {
+      "value": 0.293314,
+      "sd": 0.188105,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s"
+      ]
+     },
+     "rest_over_sd": 1.55931,
+     "R2": "viscosity and density explain the gap"
+    },
+    "ideal_exponent": {
+     "change": "Walden exponent 1",
+     "rest": {
+      "value": -0.224186,
+      "sd": 0.248917,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+      ]
+     },
+     "rest_over_sd": -0.900646,
+     "R2": "viscosity and density explain the gap"
+    },
+    "classical_walden": {
+     "change": "Gruber's fit without a density term",
+     "rest": {
+      "value": -0.115029,
+      "sd": 0.25471,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+      ]
+     },
+     "rest_over_sd": -0.451607,
+     "R2": "viscosity and density explain the gap"
+    },
+    "absolute_fit": {
+     "change": "against the fitted σ itself, offset A included, instead of the measured σ",
+     "rest": {
+      "value": -0.145267,
+      "sd": 0.232083,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+      ]
+     },
+     "rest_over_sd": -0.625926,
+     "R2": "viscosity and density explain the gap"
+    },
+    "concentration_of_the_box": {
+     "change": "measured values at the box's 1.029 mol/L, not at 1",
+     "rest": {
+      "value": -0.124071,
+      "sd": 0.236596,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.n_li"
+      ]
+     },
+     "rest_over_sd": -0.524401,
+     "R2": "viscosity and density explain the gap"
+    }
+   },
+   "what_the_md_should_produce": {
+    "headline_viscosity": {
+     "model_viscosity_now": {
+      "value": 7.20682,
+      "sd": 1.44118,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 3.34375,
+      "sd": 0.857818,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 1.18093,
+      "sd": 0.302961,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "second_viscosity_estimator": {
+     "model_viscosity_now": {
+      "value": 4.44946,
+      "sd": 0.558851,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 2.06442,
+      "sd": 0.421061,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 0.729103,
+      "sd": 0.148708,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "kappa_if_model_viscosity_and_density_were_right": {
+     "value": 1.28989,
+     "sd": 0.305186,
+     "unit": "S/m",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+     ]
+    },
+    "viscosity_implied_by_model_kappa_if_rest_were_zero": {
+     "value": 6.11602,
+     "sd": 0.983225,
+     "unit": "mPa s",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm"
+     ]
+    }
+   }
+  },
+  "gruber_45C": {
+   "T_C": 45,
+   "inputs": {
+    "kappa_exp_over_kappa_md": {
+     "value": 1.9,
+     "sd": 0.150259,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "kappa_exp": {
+     "value": 1.49859,
+     "sd": 0.00695,
+     "unit": "S/m",
+     "sources": [
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "eta_md": {
+     "value": 4.83103,
+     "sd": 0.553174,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s"
+     ]
+    },
+    "eta_exp": {
+     "value": 1.94385,
+     "sd": null,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "rho_md": {
+     "value": 1.20933,
+     "sd": 0.00309768,
+     "unit": "g/cm3",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+     ]
+    },
+    "rho_exp": {
+     "value": 1.20624,
+     "sd": null,
+     "unit": "g/cm3",
+     "sources": [
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    }
+   },
+   "budget": {
+    "gap": {
+     "value": 0.641854,
+     "sd": 0.0790835,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid"
+     ]
+    },
+    "viscosity": {
+     "value": 0.839378,
+     "sd": 0.105636,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "density": {
+     "value": -0.00512296,
+     "sd": 0.0051307,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "rest": {
+     "value": -0.192402,
+     "sd": 0.147245,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+     ]
+    },
+    "scatter_sd_in_rest": 0.0651269,
+    "viscosity_over_gap": {
+     "value": 1.30774,
+     "sd": 0.230323,
+     "unit": "1",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+     ]
+    }
+   },
+   "viscosity_estimators": {
+    "second": {
+     "value": 4.80042,
+     "sd": 0.497096,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+     ]
+    },
+    "segments": 9,
+    "check_lag_ps": 60.0,
+    "slow_time_ps": 16.2112,
+    "lag_over_slow_time": 3.70115,
+    "fit_at_check_lag_mPa_s": 4.73376,
+    "check_over_fit_at_lag": 1.01408,
+    "part_of_eta_extrapolated": 0.00633651,
+    "sources": [
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45"
+    ]
+   },
+   "variants": {
+    "second_viscosity_estimator": {
+     "change": "η_MD from the running integral at t_cut/2 instead of the fit",
+     "rest": {
+      "value": -0.186541,
+      "sd": 0.140181,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+      ]
+     },
+     "rest_over_sd": -1.33071,
+     "R2": "viscosity and density explain the gap"
+    },
+    "ideal_exponent": {
+     "change": "Walden exponent 1",
+     "rest": {
+      "value": -0.263412,
+      "sd": 0.153731,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+      ]
+     },
+     "rest_over_sd": -1.71346,
+     "R2": "viscosity and density explain the gap"
+    },
+    "classical_walden": {
+     "change": "Gruber's fit without a density term",
+     "rest": {
+      "value": -0.160199,
+      "sd": 0.180462,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+      ]
+     },
+     "rest_over_sd": -0.887715,
+     "R2": "viscosity and density explain the gap"
+    },
+    "absolute_fit": {
+     "change": "against the fitted σ itself, offset A included, instead of the measured σ",
+     "rest": {
+      "value": -0.1785,
+      "sd": 0.139888,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+      ]
+     },
+     "rest_over_sd": -1.27602,
+     "R2": "viscosity and density explain the gap"
+    },
+    "concentration_of_the_box": {
+     "change": "measured values at the box's 1.029 mol/L, not at 1",
+     "rest": {
+      "value": -0.166081,
+      "sd": 0.147242,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "transcribed:m1_gruber_density_25C",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.n_li"
+      ]
+     },
+     "rest_over_sd": -1.12795,
+     "R2": "viscosity and density explain the gap"
+    }
+   },
+   "what_the_md_should_produce": {
+    "headline_viscosity": {
+     "model_viscosity_now": {
+      "value": 4.83103,
+      "sd": 0.553174,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 2.40826,
+      "sd": 0.38432,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 1.23891,
+      "sd": 0.197711,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "second_viscosity_estimator": {
+     "model_viscosity_now": {
+      "value": 4.80042,
+      "sd": 0.497096,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 2.393,
+      "sd": 0.363539,
+      "unit": "mPa s",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 1.23106,
+      "sd": 0.18702,
+      "unit": "1",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:gruber2026_si1_eta_rho_grid"
+      ]
+     }
+    },
+    "kappa_if_model_viscosity_and_density_were_right": {
+     "value": 1.81653,
+     "sd": 0.267474,
+     "unit": "S/m",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+     ]
+    },
+    "viscosity_implied_by_model_kappa_if_rest_were_zero": {
+     "value": 3.92113,
+     "sd": 0.436245,
+     "unit": "mPa s",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "transcribed:m1_gruber_density_25C",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm"
+     ]
+    }
+   }
+  },
+  "ec_emc_20C": {
+   "T_C": 20,
+   "inputs": {
+    "kappa_exp_over_kappa_md": {
+     "value": 2.4181,
+     "sd": 0.339877,
+     "unit": "1",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean"
+     ]
+    },
+    "kappa_exp": {
+     "value": 0.839791,
+     "sd": 0.0290355,
+     "unit": "S/m",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json"
+     ]
+    },
+    "eta_md": {
+     "value": 12.8059,
+     "sd": 1.72923,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s"
+     ]
+    },
+    "eta_exp": {
+     "value": 2.95223,
+     "sd": 0.0608564,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    },
+    "rho_md": {
+     "value": 1.19411,
+     "sd": 0.000608962,
+     "unit": "g/cm3",
+     "sources": [
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+     ]
+    },
+    "rho_exp": {
+     "value": 1.18167,
+     "sd": 0.0066,
+     "unit": "g/cm3",
+     "sources": [
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "docs/research/targets/targets.json"
+     ]
+    }
+   },
+   "budget": {
+    "gap": {
+     "value": 0.882983,
+     "sd": 0.140555,
+     "unit": "ln",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean"
+     ]
+    },
+    "viscosity": {
+     "value": 1.35289,
+     "sd": 0.12608,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "density": {
+     "value": -0.0209438,
+     "sd": 0.0112761,
+     "unit": "ln",
+     "sources": [
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "docs/research/targets/targets.json",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "rest": {
+     "value": -0.448967,
+     "sd": 0.200052,
+     "unit": "ln",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+     ]
+    },
+    "scatter_sd_in_rest": 0.0651269,
+    "viscosity_over_gap": {
+     "value": 1.53219,
+     "sd": 0.28262,
+     "unit": "1",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+     ]
+    }
+   },
+   "viscosity_estimators": {
+    "second": {
+     "value": 9.49415,
+     "sd": 0.719373,
+     "unit": "mPa s",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s"
+     ]
+    },
+    "segments": 12,
+    "check_lag_ps": 42.076,
+    "slow_time_ps": 31.1967,
+    "lag_over_slow_time": 1.34873,
+    "fit_at_check_lag_mPa_s": 9.73144,
+    "check_over_fit_at_lag": 0.975616,
+    "part_of_eta_extrapolated": 0.258614,
+    "sources": [
+     "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1"
+    ]
+   },
+   "variants": {
+    "second_viscosity_estimator": {
+     "change": "η_MD from the running integral at t_cut/2 instead of the fit",
+     "rest": {
+      "value": -0.173074,
+      "sd": 0.171429,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s"
+      ]
+     },
+     "rest_over_sd": -1.0096,
+     "R2": "viscosity and density explain the gap"
+    },
+    "ideal_exponent": {
+     "change": "Walden exponent 1",
+     "rest": {
+      "value": -0.56342,
+      "sd": 0.206842,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+      ]
+     },
+     "rest_over_sd": -2.72392,
+     "R2": "the ions are faster than the viscosity implies"
+    },
+    "classical_walden": {
+     "change": "Gruber's fit without a density term",
+     "rest": {
+      "value": -0.40975,
+      "sd": 0.224468,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+      ]
+     },
+     "rest_over_sd": -1.82542,
+     "R2": "viscosity and density explain the gap"
+    },
+    "absolute_fit": {
+     "change": "against the fitted σ itself, offset A included, instead of the measured σ",
+     "rest": {
+      "value": -0.282393,
+      "sd": 0.193393,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+       "ledger:gruber2026_si1_sigma_grid"
+      ]
+     },
+     "rest_over_sd": -1.4602,
+     "R2": "viscosity and density explain the gap"
+    },
+    "viscosity_at_the_temperature_of_the_kappa_runs": {
+     "change": "η_MD × 0.923, V-1's factor for the 3.6 K warmer slow modes of the κ runs",
+     "rest": {
+      "value": -0.375027,
+      "sd": 0.200042,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.v2_state"
+      ]
+     },
+     "rest_over_sd": -1.87474,
+     "R2": "viscosity and density explain the gap"
+    },
+    "measured_viscosity_of_another_laboratory": {
+     "change": "η_exp × Bergström/Logan, their ratio at 30 °C and 1.0 mol/kg",
+     "rest": {
+      "value": -0.257524,
+      "sd": 0.200029,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+       "ledger:bergstrom2021_table1_ec_emc_3_7_30C"
+      ]
+     },
+     "rest_over_sd": -1.28743,
+     "R2": "viscosity and density explain the gap"
+    },
+    "model_conductivity_of_the_larger_boxes": {
+     "change": "κ_MD from the 4 runs of the 2x and 8x boxes, without the 1x box",
+     "rest": {
+      "value": -0.626419,
+      "sd": 0.167041,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+       "docs/research/finite-size/v2.json#runs"
+      ]
+     },
+     "rest_over_sd": -3.75008,
+     "R2": "the ions are faster than the viscosity implies"
+    },
+    "measured_viscosity_at_1_molal": {
+     "change": "η_exp as printed at 1.0 mol/kg, not moved to 1 mol/L",
+     "rest": {
+      "value": -0.418929,
+      "sd": 0.199995,
+      "unit": "ln",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+      ]
+     },
+     "rest_over_sd": -2.0947,
+     "R2": "the ions are faster than the viscosity implies"
+    }
+   },
+   "what_the_md_should_produce": {
+    "headline_viscosity": {
+     "model_viscosity_now": {
+      "value": 12.8059,
+      "sd": 1.72923,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 4.91468,
+      "sd": 1.05957,
+      "unit": "mPa s",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 1.66473,
+      "sd": 0.360543,
+      "unit": "1",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights"
+      ]
+     }
+    },
+    "second_viscosity_estimator": {
+     "model_viscosity_now": {
+      "value": 9.49415,
+      "sd": 0.719373,
+      "unit": "mPa s",
+      "sources": [
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s"
+      ]
+     },
+     "viscosity_that_closes_the_gap": {
+      "value": 3.64368,
+      "sd": 0.67174,
+      "unit": "mPa s",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "over_measured_viscosity": {
+      "value": 1.23421,
+      "sd": 0.228954,
+      "unit": "1",
+      "sources": [
+       "ledger:landesfeind2019_kappa_eq15_ec_emc",
+       "docs/research/targets/targets.json",
+       "docs/research/finite-size/v2.json#fit.kappa_mean",
+       "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s",
+       "ledger:gruber2026_table1_dcw_mass_action",
+       "ledger:logan2018a21_eta_ec_emc_3_7",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+       "ledger:iupac_atomic_weights"
+      ]
+     }
+    },
+    "kappa_if_model_viscosity_and_density_were_right": {
+     "value": 1.31569,
+     "sd": 0.263207,
+     "unit": "S/m",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+     ]
+    },
+    "viscosity_implied_by_model_kappa_if_rest_were_zero": {
+     "value": 7.86923,
+     "sd": 1.33554,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "docs/research/targets/targets.json",
+      "docs/research/finite-size/v2.json#fit.kappa_mean",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights",
+      "ledger:gruber2026_table1_dcw_mass_action",
+      "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3"
+     ]
+    }
+   },
+   "concentration": {
+    "molarity_of_1_molal": 1.02806,
+    "eta_exp_at_1_molal": {
+     "value": 3.05,
+     "sd": 0.061,
+     "unit": "mPa s",
+     "sources": [
+      "ledger:logan2018a21_eta_ec_emc_3_7"
+     ]
+    },
+    "sources": [
+     "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+     "ledger:iupac_atomic_weights",
+     "ledger:logan2018a21_eta_ec_emc_3_7"
+    ]
+   },
+   "transfer_of_the_relation": {
+    "exponent_of_ec_emc_10_to_40C": {
+     "value": 0.919227,
+     "sd": 0.0408187,
+     "unit": "1",
+     "sources": [
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "exponent_of_gruber": {
+     "value": 0.922,
+     "sd": 0.004,
+     "unit": "1",
+     "sources": [
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "measured_kappa_over_gruber_fit": {
+     "value": -0.166574,
+     "sd": 0.0616617,
+     "unit": "ln",
+     "sources": [
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "ledger:landesfeind2019_kappa_eq15_ec_emc",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "note": "Only the exponent is transferred in the budget; the offset cancels there. A nonzero offset shows that the relation is not universal"
+   }
+  }
+ },
+ "pooled_rest_of_the_gruber_states": {
+  "headline_viscosity": {
+   "value": -0.138246,
+   "sd": 0.109822,
+   "unit": "ln",
+   "sources": [
+    "transcribed:m1_gruber_kappa_deficit_0C",
+    "ledger:gruber2026_si1_sigma_grid",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+    "ledger:gruber2026_si1_eta_rho_grid",
+    "transcribed:m1_gruber_kappa_deficit_25C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+    "transcribed:m1_gruber_kappa_deficit_45C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+    "ledger:gruber2026_table1_dcw_mass_action"
+   ]
+  },
+  "second_viscosity_estimator": {
+   "value": 0.0646423,
+   "sd": 0.0980602,
+   "unit": "ln",
+   "sources": [
+    "transcribed:m1_gruber_kappa_deficit_0C",
+    "ledger:gruber2026_si1_sigma_grid",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+    "ledger:gruber2026_si1_eta_rho_grid",
+    "transcribed:m1_gruber_kappa_deficit_25C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+    "transcribed:m1_gruber_kappa_deficit_45C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s",
+    "ledger:gruber2026_table1_dcw_mass_action"
+   ]
+  }
+ },
+ "solvent_share_of_the_viscosity_gap": {
+  "neat_emc_viscosity_estimators": {
+   "segments": 12,
+   "check_lag_ps": 23.956,
+   "slow_time_ps": 3.76572,
+   "lag_over_slow_time": 6.3616,
+   "fit_at_check_lag_mPa_s": 1.79643,
+   "check_over_fit_at_lag": 0.949365,
+   "part_of_eta_extrapolated": 0.0519466,
+   "sources": [
+    "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc"
+   ]
+  },
+  "can_stand_for": "the linear carbonates: EMC has M1's LJ types and charge scheme for DMC",
+  "cannot_stand_for": "EC and VC, their mixture with the linear carbonates, the salt, or temperatures other than 25 °C; the EC:EMC state is also 5 K colder. No salt-free blend was simulated",
+  "reference_note": "the measured 0.65 mPa s is a quoted handbook value without a stated error, so the SDs hold the model's error only",
+  "headline_viscosity": {
+   "neat_emc_25C": {
+    "value": 1.01797,
+    "sd": 0.0739015,
+    "unit": "ln",
+    "sources": [
+     "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+     "ledger:logan2018a21_eta_ec_emc_3_7"
+    ]
+   },
+   "gruber_25C": {
+    "electrolyte": {
+     "value": 0.934239,
+     "sd": 0.199975,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "beyond_neat_emc": {
+     "value": -0.0837279,
+     "sd": 0.213193,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "neat_emc_over_electrolyte": {
+     "value": 1.08962,
+     "sd": 0.246284,
+     "unit": "1",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    }
+   },
+   "ec_emc_20C": {
+    "electrolyte": {
+     "value": 1.46735,
+     "sd": 0.136598,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    },
+    "beyond_neat_emc": {
+     "value": 0.44938,
+     "sd": 0.155308,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    },
+    "neat_emc_over_electrolyte": {
+     "value": 0.693746,
+     "sd": 0.0818986,
+     "unit": "1",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.eta_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    }
+   }
+  },
+  "second_viscosity_estimator": {
+   "neat_emc_25C": {
+    "value": 0.964622,
+    "sd": 0.10289,
+    "unit": "ln",
+    "sources": [
+     "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+     "ledger:logan2018a21_eta_ec_emc_3_7"
+    ]
+   },
+   "gruber_25C": {
+    "electrolyte": {
+     "value": 0.451994,
+     "sd": 0.1256,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "beyond_neat_emc": {
+     "value": -0.512628,
+     "sd": 0.162363,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    },
+    "neat_emc_over_electrolyte": {
+     "value": 2.13415,
+     "sd": 0.635223,
+     "unit": "1",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid"
+     ]
+    }
+   },
+   "ec_emc_20C": {
+    "electrolyte": {
+     "value": 1.16811,
+     "sd": 0.0785241,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    },
+    "beyond_neat_emc": {
+     "value": 0.203492,
+     "sd": 0.129431,
+     "unit": "ln",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    },
+    "neat_emc_over_electrolyte": {
+     "value": 0.825795,
+     "sd": 0.104116,
+     "unit": "1",
+     "sources": [
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#emc.plateau_check_mPa_s",
+      "ledger:logan2018a21_eta_ec_emc_3_7",
+      "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json#m1.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+      "ledger:iupac_atomic_weights"
+     ]
+    }
+   }
+  }
+ },
+ "association": {
+  "states": {
+   "gruber_0C": {
+    "model_ka": {
+     "value": 0.18,
+     "sd": 0.0128019,
+     "unit": "L/mol",
+     "sources": [
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks"
+     ]
+    },
+    "model_ka_recomputed_L_mol": 0.169563,
+    "model_free_fraction_at_1M": 0.865244,
+    "gap_left_by_viscosity_with_alpha_W": {
+     "value": 0.127416,
+     "sd": 0.234751,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "against_fit_of_all_concentrations": {
+     "gruber_free_fraction_at_1M": 0.962912,
+     "effect_on_ln_gap": {
+      "value": 0.106951,
+      "sd": 0.0136541,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": 0.0204648,
+      "sd": 0.235148,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    },
+    "against_fit_of_three_concentrations": {
+     "gruber_free_fraction_at_1M": 0.920374,
+     "effect_on_ln_gap": {
+      "value": 0.0617687,
+      "sd": 0.0138562,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": 0.065647,
+      "sd": 0.23516,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_0C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 0.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    }
+   },
+   "gruber_25C": {
+    "model_ka": {
+     "value": 0.21,
+     "sd": 0.0200425,
+     "unit": "L/mol",
+     "sources": [
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks"
+     ]
+    },
+    "model_ka_recomputed_L_mol": 0.192508,
+    "model_free_fraction_at_1M": 0.848729,
+    "gap_left_by_viscosity_with_alpha_W": {
+     "value": -0.0711194,
+     "sd": 0.236115,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "against_fit_of_all_concentrations": {
+     "gruber_free_fraction_at_1M": 0.962912,
+     "effect_on_ln_gap": {
+      "value": 0.126223,
+      "sd": 0.0165034,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": -0.197342,
+      "sd": 0.236691,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    },
+    "against_fit_of_three_concentrations": {
+     "gruber_free_fraction_at_1M": 0.920374,
+     "effect_on_ln_gap": {
+      "value": 0.0810404,
+      "sd": 0.016671,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": -0.15216,
+      "sd": 0.236703,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_25C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 25 s1.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    }
+   },
+   "gruber_45C": {
+    "model_ka": {
+     "value": 0.27,
+     "sd": 0.00595177,
+     "unit": "L/mol",
+     "sources": [
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks"
+     ]
+    },
+    "model_ka_recomputed_L_mol": 0.267867,
+    "model_free_fraction_at_1M": 0.818927,
+    "gap_left_by_viscosity_with_alpha_W": {
+     "value": -0.11741,
+     "sd": 0.160015,
+     "unit": "ln",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_45C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "transcribed:m1_gruber_ka",
+      "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks",
+      "ledger:gruber2026_table1_dcw_mass_action"
+     ]
+    },
+    "against_fit_of_all_concentrations": {
+     "gruber_free_fraction_at_1M": 0.962912,
+     "effect_on_ln_gap": {
+      "value": 0.161967,
+      "sd": 0.0112482,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": -0.279378,
+      "sd": 0.160409,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    },
+    "against_fit_of_three_concentrations": {
+     "gruber_free_fraction_at_1M": 0.920374,
+     "effect_on_ln_gap": {
+      "value": 0.116785,
+      "sd": 0.0114927,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     },
+     "left_after_viscosity_and_association": {
+      "value": -0.234195,
+      "sd": 0.160427,
+      "unit": "ln",
+      "sources": [
+       "transcribed:m1_gruber_kappa_deficit_45C",
+       "ledger:gruber2026_si1_sigma_grid",
+       "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s",
+       "ledger:gruber2026_si1_eta_rho_grid",
+       "transcribed:m1_gruber_ka",
+       "docs/research/summary_261215/data/msd.json#NVT20 45.free_blocks",
+       "ledger:gruber2026_table1_dcw_mass_action"
+      ]
+     }
+    }
+   }
+  },
+  "free_fractions_from_nmr_and_conductivity": {
+   "EC_DMC_1_1_1M_30C": 0.47,
+   "EC_EMC_3_7_1M_35C": 0.33,
+   "sources": [
+    "ledger:krachkovskiy2017_ion_pairing_ec_emc"
+   ]
+  },
+  "caveat": "A fitted K_a is not a population. The model's free fraction counts Li+ without a PF6- in its first shell, Gruber's is a parameter of a Walden-type fit, and the NMR value compares diffusion with conductivity. Against Gruber the model has too many pairs, against the NMR values too few: even the sign of an association error depends on the definition, so the effect is a size estimate and no part of R2"
+ },
+ "temperature": {
+  "headline_viscosity": {
+   "range_C": [
+    0,
+    45
+   ],
+   "stated_in_the_umbrella_repository": {
+    "kappa": {
+     "value": 11.2,
+     "sd": 3.2,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_ea_kappa",
+      "transcribed:exp_ea_kappa_fluidity"
+     ]
+    },
+    "fluidity": {
+     "value": 8.7,
+     "sd": 3.1,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_ea_fluidity",
+      "transcribed:exp_ea_kappa_fluidity"
+     ]
+    }
+   },
+   "recomputed": {
+    "excess_kappa": {
+     "value": 11.2858,
+     "sd": 3.13876,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "transcribed:m1_gruber_kappa_deficit_45C"
+     ]
+    },
+    "excess_fluidity": {
+     "value": 8.69282,
+     "sd": 3.04945,
+     "unit": "kJ/mol",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s"
+     ]
+    },
+    "measured_kappa": 13.459,
+    "measured_fluidity": 16.1882
+   },
+   "excess_kappa_explained_by_viscosity": {
+    "value": 8.01478,
+    "sd": 2.81181,
+    "unit": "kJ/mol",
+    "sources": [
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+     "ledger:gruber2026_si1_eta_rho_grid",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s"
+    ]
+   },
+   "excess_kappa_left_in_the_rest": {
+    "value": 3.24975,
+    "sd": 4.46472,
+    "unit": "kJ/mol",
+    "sources": [
+     "transcribed:m1_gruber_kappa_deficit_0C",
+     "ledger:gruber2026_si1_sigma_grid",
+     "transcribed:m1_gruber_kappa_deficit_25C",
+     "transcribed:m1_gruber_kappa_deficit_45C",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.eta_mPa_s",
+     "ledger:gruber2026_si1_eta_rho_grid",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.eta_mPa_s",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.eta_mPa_s"
+    ]
+   },
+   "rest_changes_with_temperature": "not resolved"
+  },
+  "second_viscosity_estimator": {
+   "range_C": [
+    0,
+    45
+   ],
+   "stated_in_the_umbrella_repository": {
+    "kappa": {
+     "value": 11.2,
+     "sd": 3.2,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_ea_kappa",
+      "transcribed:exp_ea_kappa_fluidity"
+     ]
+    },
+    "fluidity": {
+     "value": 8.7,
+     "sd": 3.1,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_ea_fluidity",
+      "transcribed:exp_ea_kappa_fluidity"
+     ]
+    }
+   },
+   "recomputed": {
+    "excess_kappa": {
+     "value": 11.2858,
+     "sd": 3.13876,
+     "unit": "kJ/mol",
+     "sources": [
+      "transcribed:m1_gruber_kappa_deficit_0C",
+      "ledger:gruber2026_si1_sigma_grid",
+      "transcribed:m1_gruber_kappa_deficit_25C",
+      "transcribed:m1_gruber_kappa_deficit_45C"
+     ]
+    },
+    "excess_fluidity": {
+     "value": 4.01921,
+     "sd": 2.12573,
+     "unit": "kJ/mol",
+     "sources": [
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+      "ledger:gruber2026_si1_eta_rho_grid",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+      "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+     ]
+    },
+    "measured_kappa": 13.459,
+    "measured_fluidity": 16.1882
+   },
+   "excess_kappa_explained_by_viscosity": {
+    "value": 3.70572,
+    "sd": 1.95999,
+    "unit": "kJ/mol",
+    "sources": [
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+     "ledger:gruber2026_si1_eta_rho_grid",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+    ]
+   },
+   "excess_kappa_left_in_the_rest": {
+    "value": 7.55882,
+    "sd": 3.9836,
+    "unit": "kJ/mol",
+    "sources": [
+     "transcribed:m1_gruber_kappa_deficit_0C",
+     "ledger:gruber2026_si1_sigma_grid",
+     "transcribed:m1_gruber_kappa_deficit_25C",
+     "transcribed:m1_gruber_kappa_deficit_45C",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.plateau_check_mPa_s",
+     "ledger:gruber2026_si1_eta_rho_grid",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.plateau_check_mPa_s",
+     "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.plateau_check_mPa_s"
+    ]
+   },
+   "rest_changes_with_temperature": "not resolved"
+  }
+ },
+ "density_error_through_the_viscosity": {
+  "dlnD_solvent_per_dlnrho": {
+   "value": -20.7337,
+   "sd": 2.46944,
+   "unit": "1",
+   "sources": [
+    "docs/research/trials/T3/t3_result.json"
+   ]
+  },
+  "note": "ln(η_MD/η_exp) that the density error alone could cause; it is inside the viscosity term, not in addition to it. For the Gruber states the slope is transferred",
+  "gruber_0C": {
+   "value": 0.0362718,
+   "sd": 0.0532842,
+   "unit": "ln",
+   "sources": [
+    "docs/research/trials/T3/t3_result.json",
+    "transcribed:m1_gruber_density_25C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T0.L_nm",
+    "ledger:gruber2026_si1_eta_rho_grid"
+   ]
+  },
+  "gruber_25C": {
+   "value": 0.020906,
+   "sd": 0.0531672,
+   "unit": "ln",
+   "sources": [
+    "docs/research/trials/T3/t3_result.json",
+    "transcribed:m1_gruber_density_25C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T25.L_nm",
+    "ledger:gruber2026_si1_eta_rho_grid"
+   ]
+  },
+  "gruber_45C": {
+   "value": 0.0531088,
+   "sd": 0.0534842,
+   "unit": "ln",
+   "sources": [
+    "docs/research/trials/T3/t3_result.json",
+    "transcribed:m1_gruber_density_25C",
+    "studies/2026-12-16_gruber-vc-viscosity-gk-T/result/viscosity_t_com_gated.json#T45.L_nm",
+    "ledger:gruber2026_si1_eta_rho_grid"
+   ]
+  },
+  "ec_emc_20C": {
+   "value": 0.217121,
+   "sd": 0.119126,
+   "unit": "ln",
+   "sources": [
+    "docs/research/trials/T3/t3_result.json",
+    "docs/research/trials/T3/t3_result.json#arms.a.density_g_cm3",
+    "ledger:landesfeind2019_density_fit_ec_emc_3_7",
+    "docs/research/targets/targets.json"
+   ]
+  }
+ },
+ "assumptions": [
+  "the model's liquid follows the measured relation between sigma, eta and rho, with the scatter of the measured points",
+  "the relation was measured on EC:DMC:EMC + VC; for EC:EMC 3:7 its exponent is transferred",
+  "kappa_MD and eta_MD come from different runs, so their errors are independent",
+  "no uncertainty is published for Gruber's eta and rho; none is added",
+  "kappa_MD at 0 and 45 C rests on three runs each, so two SDs are less than 95 % there",
+  "the Gruber box holds 1.029 mol/L; the headline compares it with 1 mol/L, the variant concentration_of_the_box corrects it"
+ ],
+ "_meta": {
+  "tool": "ucmd-inverse 0.1.0",
+  "level": "budget",
+  "input_repository": "https://github.com/mines-of-morja/UnitcellMD",
+  "input_commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+  "status": "diagnosis, not a force-field parameter (docs/design.md section 1)"
+ }
+}

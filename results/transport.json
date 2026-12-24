@@ -1,0 +1,5181 @@
+{
+ "uses_experiment": [
+  "landesfeind2019_density_fit_ec_emc_3_7",
+  "landesfeind2019_dpm_eq18_ec_emc",
+  "landesfeind2019_kappa_eq15_ec_emc",
+  "landesfeind2019_table3_eq21_eq22_ec_emc",
+  "landesfeind2019_tplus_1M_20C_ec_emc",
+  "lehnert2025_tplus_vol_ec_emc",
+  "marcus2004_single_ion_volumes_pc_25C",
+  "nyman2008_kappa_eq22_ec_emc_25C",
+  "nyman2008_table1_transport_definitions",
+  "nyman2008_table3_transport_25C"
+ ],
+ "uses_model": [
+  "docs/research/finite-size/v2.json",
+  "docs/research/trials/T1/t1_result.json",
+  "studies/2026-12-07_sc2-a15-gk-velocities/result/sc2_a15_long.json"
+ ],
+ "conventions": {
+  "frame": "SOL: velocity of EC + EMC, mass-weighted (ADR 0013); COM columns for MD",
+  "L": "per particle, J_i = -sum_j L_ij grad mu_j",
+  "TDF": "Newman, molarity basis; half of Lehnert's",
+  "D_SM": "Stefan-Maxwell with c_T = c0 + 2c, solvent as one species",
+  "monte_carlo": "40000 draws per state, seed 20261224; t+ normal, the rest lognormal",
+  "value_and_sd": "value at the central inputs; sd, p16, p84 from the draws"
+ },
+ "targets": {
+  "landesfeind2019": {
+   "0.5M_20C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 0.5,
+    "T_C": 20,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.700702,
+      "sd": 0.02102106,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.305,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.06775,
+      "sd": 0.2669375,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 3.664878379148215e-10,
+      "sd": 7.32975675829643e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 3.56287e-10,
+      "sd": 7.12574e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.21371411,
+      "sd": 0.07055549820264931,
+      "p16": 0.14360827622522315,
+      "p84": 0.28404928954811404,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.4869878900000001,
+      "sd": 0.07169486133484815,
+      "p16": 0.4156585656727119,
+      "p84": 0.5582836055380106,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.5306844075670434e+37,
+      "sd": 4.7588081117958786e+36,
+      "p16": 1.1734733043700435e+37,
+      "p84": 2.0796193525144746e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 2.5952616467344164e+37,
+      "sd": 5.871946291498613e+36,
+      "p16": 2.1157691538194122e+37,
+      "p84": 3.2644378204660608e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 6.98130412833585e+36,
+      "sd": 4.581864233545129e+36,
+      "p16": 3.6017709228573005e+36,
+      "p84": 1.2251902493084826e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 2.057490945778031e-10,
+      "sd": 6.396618763679552e-11,
+      "p16": 1.5773406241794765e-10,
+      "p84": 2.7953495621375454e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 3.4884573944071924e-10,
+      "sd": 7.892859082595784e-11,
+      "p16": 2.843940825306421e-10,
+      "p84": 4.3879399472945285e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 9.384018000552255e-11,
+      "sd": 6.158777164449815e-11,
+      "p16": 4.841370974912016e-11,
+      "p84": 1.646856682112848e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.3502701708728627,
+      "sd": 0.1365597715266818,
+      "p16": 0.21813685198889132,
+      "p84": 0.49158986875153443,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.3384098597730122,
+      "sd": 0.1327411903958613,
+      "p16": 0.20856242436055525,
+      "p84": 0.4739214333712375,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.443101575010534e+37,
+      "sd": 4.270084179705147e+36,
+      "p16": 1.1181144265386609e+37,
+      "p84": 1.9334992116596054e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.270687272933104e+37,
+      "sd": 5.1233974525531364e+36,
+      "p16": 1.8518200806078051e+37,
+      "p84": 2.8541791269986853e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 4.920518096546739e+36,
+      "sd": 3.9576346643679855e+36,
+      "p16": 2.012287134605388e+36,
+      "p84": 9.487908091891097e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.3484100494003432,
+      "sd": 0.09344278488520669,
+      "p16": 0.2553462840737775,
+      "p84": 0.4417085422072429,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 4426798594.295957,
+      "sd": 1703709253.732549,
+      "p16": 3078427933.396621,
+      "p84": 6224276781.5183115,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 1942695785.985995,
+      "sd": 976024432.9897199,
+      "p16": 1144668273.572121,
+      "p84": 2948357637.503182,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 34990480486.73431,
+      "sd": 11671062219.639149,
+      "p16": 24091348768.033092,
+      "p84": 45812079639.545555,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 3.1399666607625895e-10,
+      "sd": 1.091774477340022e-10,
+      "p16": 2.2802038915542133e-10,
+      "p84": 4.3308708309355537e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 2.2589688206925103e-10,
+      "sd": 8.693926325598338e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 5.147486329119e-10,
+      "sd": 2.586134412779812e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 2.8579201716853328e-11,
+      "sd": 9.53258248486955e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.0011,
+     "fraction_L_pm_not_above_0": 0.00905,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1M_20C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 1.0,
+    "T_C": 20,
+    "inputs": {
+     "t_plus_kind": "measured",
+     "kappa": {
+      "value": 0.839791,
+      "sd": 0.025193729999999998,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.16,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.438,
+      "sd": 0.3595,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 2.724296359185649e-10,
+      "sd": 5.448592718371298e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 2.57264e-10,
+      "sd": 5.14528e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.13436656,
+      "sd": 0.0836447380106701,
+      "p16": 0.051442864617020315,
+      "p84": 0.2183503412765039,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.7054244399999999,
+      "sd": 0.08613823130104811,
+      "p16": 0.6204644989033047,
+      "p84": 0.7911448077789164,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.4931800312449738e+37,
+      "sd": 4.971080928629478e+36,
+      "p16": 1.1235027275119758e+37,
+      "p84": 2.0696464234084552e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.717817979661294e+37,
+      "sd": 7.378714323385829e+36,
+      "p16": 3.0973581540111804e+37,
+      "p84": 4.536033553197514e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 9.697358080881924e+36,
+      "sd": 5.366956291286543e+36,
+      "p16": 5.596991416364208e+36,
+      "p84": 1.5815120169275018e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 1.0035394557870447e-10,
+      "sd": 3.340974125960389e-11,
+      "p16": 7.550859857150421e-11,
+      "p84": 1.3909721547020693e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 2.4986786281315293e-10,
+      "sd": 4.9591012480422295e-11,
+      "p16": 2.0816787334493816e-10,
+      "p84": 3.0485866058710927e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 6.517420034706953e-11,
+      "sd": 3.6070348404672206e-11,
+      "p16": 3.761637312641904e-11,
+      "p84": 1.0629057954015142e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.41157907249676945,
+      "sd": 0.1299910288275382,
+      "p16": 0.28569603423036977,
+      "p84": 0.5421689074016829,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.37218813212309837,
+      "sd": 0.12033753640322895,
+      "p16": 0.2544565950812694,
+      "p84": 0.49186366845973833,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.2951123580161839e+37,
+      "sd": 3.9746633328980906e+36,
+      "p16": 9.902085026576661e+36,
+      "p84": 1.7554596536007495e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.8516417016245567e+37,
+      "sd": 5.629216028709208e+36,
+      "p16": 2.378136187662507e+37,
+      "p84": 3.475443530708892e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 4.3761383245542886e+36,
+      "sd": 3.9521579303771674e+36,
+      "p16": 1.3930288620400362e+36,
+      "p84": 8.898534902667437e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.2621096155427948,
+      "sd": 0.08664034657739746,
+      "p16": 0.17612939108360268,
+      "p84": 0.34853139238640884,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 10567834691.529715,
+      "sd": 3952438505.5489235,
+      "p16": 7470936333.043136,
+      "p84": 14803228695.38263,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 2012920893.6247075,
+      "sd": 1565755860.9740539,
+      "p16": 716538693.407037,
+      "p84": 3553071855.328809,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 38903166438.3592,
+      "sd": 11752625766.9159,
+      "p16": 28598477066.690784,
+      "p84": 49801711580.05881,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 1.5897296362390553e-10,
+      "sd": 5.472807124852662e-11,
+      "p16": 1.1539882697409182e-10,
+      "p84": 2.1797963604107156e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 9.462676406184852e-11,
+      "sd": 3.539102160949917e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 4.967905113247047e-10,
+      "sd": 3.864298181049025e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 2.5704848513667066e-11,
+      "sd": 7.765420983278063e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc",
+       "landesfeind2019_tplus_1M_20C_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.0538,
+     "fraction_L_pm_not_above_0": 0.003275,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1.5M_20C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 1.5,
+    "T_C": 20,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.731681,
+      "sd": 0.02195043,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.011,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 2.14075,
+      "sd": 0.5351875,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 2.0268786795829661e-10,
+      "sd": 4.053757359165932e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 1.85763e-10,
+      "sd": 3.7152600000000004e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.008048491,
+      "sd": 0.07357604849992351,
+      "p16": -0.06584691481025366,
+      "p84": 0.08073026969771702,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.723632509,
+      "sd": 0.0766063390680274,
+      "p16": 0.6480335258442921,
+      "p84": 0.8002836780563801,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.0569210035708646e+37,
+      "sd": 3.6858588498158766e+36,
+      "p16": 7.961625506510799e+36,
+      "p84": 1.4867819912297537e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.8445812696773885e+37,
+      "sd": 6.807871264507254e+36,
+      "p16": 3.2600151327326093e+37,
+      "p84": 4.603132492751217e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 1.0255669514980918e+37,
+      "sd": 4.6282039023539095e+36,
+      "p16": 6.621790664421577e+36,
+      "p84": 1.5602466184763672e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 4.7355840400528744e-11,
+      "sd": 1.6514663143322997e-11,
+      "p16": 3.567243583402069e-11,
+      "p84": 6.661596320744877e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 1.7225826376672771e-10,
+      "sd": 3.050298593557428e-11,
+      "p16": 1.4606650431528022e-10,
+      "p84": 2.0624550645955556e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 4.595100741788233e-11,
+      "sd": 2.0736884270488524e-11,
+      "p16": 2.966924309485864e-11,
+      "p84": 6.990758022633764e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.5087661755838099,
+      "sd": 0.12168268418010852,
+      "p16": 0.38987877076551114,
+      "p84": 0.6285719260910684,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.41847045837171176,
+      "sd": 0.10440178079058011,
+      "p16": 0.31719768259969067,
+      "p84": 0.5230715245171477,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 7.994220276257981e+36,
+      "sd": 2.5946935447514033e+36,
+      "p16": 6.092919243661841e+36,
+      "p84": 1.1029936397567413e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.5886719941205104e+37,
+      "sd": 4.54901197456204e+36,
+      "p16": 2.197199133214676e+37,
+      "p84": 3.0951737905456202e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 2.6886282574711984e+36,
+      "sd": 2.851365851583427e+36,
+      "p16": 5.041439802641187e+35,
+      "p84": 6.006581841389798e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.18613706474428737,
+      "sd": 0.08180468715897563,
+      "p16": 0.10395710318135984,
+      "p84": 0.26684248490252593,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 27081439218.21168,
+      "sd": 9841043860.544334,
+      "p16": 19239263048.430805,
+      "p84": 37612203330.00292,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 301209131.8506858,
+      "sd": 3038812396.969558,
+      "p16": -2440466765.1356416,
+      "p84": 3055838662.4730964,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 66501161922.51472,
+      "sd": 20409560760.69908,
+      "p16": 50166756279.00895,
+      "p84": 86720227981.37032,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 7.303895424693076e-11,
+      "sd": 2.5319300982950098e-11,
+      "p16": 5.3211842546712004e-11,
+      "p84": 1.0060816449943441e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 3.692565937660808e-11,
+      "sd": 1.341830582107137e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 3.319952465769584e-09,
+      "sd": 3.34940466391019e-08,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 1.5037331244906244e-11,
+      "sd": 4.615037043702638e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.454025,
+     "fraction_L_pm_not_above_0": 0.000625,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "2M_20C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 2.0,
+    "T_C": 20,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.522237,
+      "sd": 0.015667109999999998,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": -0.031,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 3.176,
+      "sd": 0.794,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 1.5093896616339405e-10,
+      "sd": 3.018779323267881e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 1.34134e-10,
+      "sd": 2.68268e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": -0.016189347,
+      "sd": 0.05228949608878791,
+      "p16": -0.06863927476175952,
+      "p84": 0.0355298726628902,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.5384263469999999,
+      "sd": 0.05483277144306918,
+      "p16": 0.48464951717297156,
+      "p84": 0.5938327210059671,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 7.090840243285751e+36,
+      "sd": 2.466939437684054e+36,
+      "p16": 5.339021661895239e+36,
+      "p84": 9.951434464118501e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 2.869669076862398e+37,
+      "sd": 4.914060661595832e+36,
+      "p16": 2.445731757746203e+37,
+      "p84": 3.414900286676055e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 7.721519495908619e+36,
+      "sd": 3.276149276125257e+36,
+      "p16": 5.102670899904406e+36,
+      "p84": 1.1454198049033228e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 2.382813126990045e-11,
+      "sd": 8.289928236881471e-12,
+      "p16": 1.794130239120028e-11,
+      "p84": 3.344090102147734e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 9.643264989561504e-11,
+      "sd": 1.6513259147762275e-11,
+      "p16": 8.218661734725025e-11,
+      "p84": 1.1475465461457386e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 2.5947472209069143e-11,
+      "sd": 1.1009205162282496e-11,
+      "p16": 1.714706690016785e-11,
+      "p84": 3.8490802971091924e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.5412999824169397,
+      "sd": 0.11981716904847574,
+      "p16": 0.42422735371528136,
+      "p84": 0.6565586039636898,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.4315201008607704,
+      "sd": 0.10024006393169159,
+      "p16": 0.33368730817528186,
+      "p84": 0.529481516490594,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 4.946681709158579e+36,
+      "sd": 1.56331065884708e+36,
+      "p16": 3.7716691617754826e+36,
+      "p84": 6.751482231250106e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 1.6983499069532985e+37,
+      "sd": 2.8786662680164225e+36,
+      "p16": 1.4495934382074603e+37,
+      "p84": 2.0171417589568484e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 7.928443792995362e+35,
+      "sd": 1.6982660611140842e+36,
+      "p16": -5.123915094244526e+35,
+      "p84": 2.750030132082313e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.20417503301417697,
+      "sd": 0.07612449205056898,
+      "p16": 0.12777392260975112,
+      "p84": 0.2794481444384107,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 61066083495.51272,
+      "sd": 22194858323.507774,
+      "p16": 43612163757.25357,
+      "p84": 85169758894.52115,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": -1836128601.7079487,
+      "sd": 6606824456.438454,
+      "p16": -7975349680.236466,
+      "p84": 3953964218.2500477,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 110345693183.47635,
+      "sd": 34916912925.18849,
+      "p16": 82845987261.19775,
+      "p84": 145680535687.7107,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 3.3766698009239786e-11,
+      "sd": 1.1685943963006834e-11,
+      "p16": 2.451866214705389e-11,
+      "p84": 4.638593909979221e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 1.6375702235324825e-11,
+      "sd": 5.95185363554045e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": -5.446241614393512e-10,
+      "sd": 1.9596863890784916e-09,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 9.06242891000067e-12,
+      "sd": 2.8676428776885714e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.6238,
+     "fraction_L_pm_not_above_0": 0.0003,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1M_10C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 1.0,
+    "T_C": 10,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.695252,
+      "sd": 0.020857559999999997,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.095,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.444,
+      "sd": 0.361,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 2.1276500011394862e-10,
+      "sd": 4.255300002278973e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 2.01038e-10,
+      "sd": 4.02076e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.06604894,
+      "sd": 0.06968163209771966,
+      "p16": -0.0025329506712162696,
+      "p84": 0.13493918760509524,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.62920306,
+      "sd": 0.07219193708689019,
+      "p16": 0.5577108571503054,
+      "p84": 0.7010290332057223,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.1593345380289903e+37,
+      "sd": 3.9534055764285414e+36,
+      "p16": 8.706776859791825e+36,
+      "p84": 1.6125848225816415e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.3531822547595573e+37,
+      "sd": 6.305836809523641e+36,
+      "p16": 2.818012310210783e+37,
+      "p84": 4.0577438225017894e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 9.020314107581212e+36,
+      "sd": 4.487703573131859e+36,
+      "p16": 5.542026812181882e+36,
+      "p84": 1.4133271499152474e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 7.52588747342776e-11,
+      "sd": 2.5663761864290298e-11,
+      "p16": 5.652054756726263e-11,
+      "p84": 1.0468188014772512e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 2.176737731812848e-10,
+      "sd": 4.0934705814040826e-11,
+      "p16": 1.8293290547038137e-10,
+      "p84": 2.6341079647349777e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 5.855589281765328e-11,
+      "sd": 2.9132188335309904e-11,
+      "p16": 3.5976388863658124e-11,
+      "p84": 9.17469526223719e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.4574974673482983,
+      "sd": 0.12438515384440985,
+      "p16": 0.33653804622937183,
+      "p84": 0.5817324399726985,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.3997908272384304,
+      "sd": 0.11240078637156511,
+      "p16": 0.2899622675356926,
+      "p84": 0.5113687918305944,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 9.77407766951121e+36,
+      "sd": 3.139436964089006e+36,
+      "p16": 7.436911235960643e+36,
+      "p84": 1.339044089070725e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.5783436572446176e+37,
+      "sd": 4.8239330201288406e+36,
+      "p16": 2.1685448908923335e+37,
+      "p84": 3.1171640028842266e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 4.2364872646171665e+36,
+      "sd": 3.2952830426015045e+36,
+      "p16": 1.7139969819622406e+36,
+      "p84": 8.011655452872437e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.20445576936619467,
+      "sd": 0.0873667368959219,
+      "p16": 0.11836236483864325,
+      "p84": 0.2910003634311779,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 14614547434.629574,
+      "sd": 5371189760.872022,
+      "p16": 10388701881.55749,
+      "p84": 20359206652.87977,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 1534123763.856144,
+      "sd": 1872719582.4596467,
+      "p16": -56648069.376827985,
+      "p84": 3311190132.22221,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 56700259849.23889,
+      "sd": 16332282463.14468,
+      "p16": 43048248013.735535,
+      "p84": 72234694825.20372,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 1.238491994429574e-10,
+      "sd": 4.2545287243398184e-11,
+      "p16": 8.978357116540433e-11,
+      "p84": 1.6948028595186415e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 6.842497206793228e-11,
+      "sd": 2.5147785862213898e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 6.518378918050388e-10,
+      "sd": 7.957047621139487e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 1.763660347693139e-11,
+      "sd": 5.080152903031001e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.16925,
+     "fraction_L_pm_not_above_0": 0.001475,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1M_30C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 1.0,
+    "T_C": 30,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.986769,
+      "sd": 0.02960307,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.3117,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.847,
+      "sd": 0.46175,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 3.432012564586796e-10,
+      "sd": 6.864025129173592e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 3.23903e-10,
+      "sd": 6.47806e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.30757589729999996,
+      "sd": 0.09924156877551227,
+      "p16": 0.20932457560120568,
+      "p84": 0.4054787054478353,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.6791931027,
+      "sd": 0.10091029504177106,
+      "p16": 0.5793928897441424,
+      "p84": 0.7793238448212666,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.710267249659651e+37,
+      "sd": 5.2437429073488205e+36,
+      "p16": 1.3100187288473552e+37,
+      "p84": 2.3147120116357107e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.157955419932798e+37,
+      "sd": 7.061950688389274e+36,
+      "p16": 2.5741004700209497e+37,
+      "p84": 3.9589551258233826e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 5.120611883900281e+36,
+      "sd": 4.8751767217174557e+36,
+      "p16": 1.562716791615137e+36,
+      "p84": 1.082943526678691e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 1.1886498290878982e-10,
+      "sd": 3.644444522831995e-11,
+      "p16": 9.104738095500767e-11,
+      "p84": 1.6087439185694678e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 2.1948050346618766e-10,
+      "sd": 4.908113910531554e-11,
+      "p16": 1.7890210342005741e-10,
+      "p84": 2.7515064295437423e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 3.558867447081611e-11,
+      "sd": 3.3882879872697995e-11,
+      "p16": 1.086101045106123e-11,
+      "p84": 7.5265467321241e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.22033671621875303,
+      "sd": 0.1496223410751736,
+      "p16": 0.07927606498880185,
+      "p84": 0.3816917219821588,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.21036884429647346,
+      "sd": 0.14224512089255079,
+      "p16": 0.0750600991058759,
+      "p84": 0.36082935211114964,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.6124120289691833e+37,
+      "sd": 4.4180962124218205e+36,
+      "p16": 1.2615474851070312e+37,
+      "p84": 2.1206586925177303e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.419076835243388e+37,
+      "sd": 5.378719365596777e+36,
+      "p16": 1.9735564503214954e+37,
+      "p84": 3.0285646700849947e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 9.369428570008902e+35,
+      "sd": 3.6015126563145384e+36,
+      "p16": -1.654061839057827e+36,
+      "p84": 5.1380943549212e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.3950775545863765,
+      "sd": 0.08708580491505223,
+      "p16": 0.3086681867360968,
+      "p84": 0.48117915825983665,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 8843919587.191284,
+      "sd": 3370872587.901562,
+      "p16": 6172459948.694882,
+      "p84": 12490090869.17692,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 4005011964.7356143,
+      "sd": 1985561878.636835,
+      "p16": 2381884328.8129992,
+      "p84": 6031790312.713138,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 17666393203.182438,
+      "sd": 11169933764.652094,
+      "p16": 7135699010.253553,
+      "p84": 28024750638.268803,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 1.5565496570024677e-10,
+      "sd": 5.381336304360071e-11,
+      "p16": 1.1280581671860752e-10,
+      "p84": 2.1411156175285496e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 1.1307203668476448e-10,
+      "sd": 4.309756835316514e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 2.496871442095713e-10,
+      "sd": 1.2378721449361522e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 5.660464977196699e-11,
+      "sd": 3.578943259398885e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.0005,
+     "fraction_L_pm_not_above_0": 0.07145,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1M_40C": {
+    "source": "landesfeind2019",
+    "c_mol_per_L": 1.0,
+    "T_C": 40,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 1.13553,
+      "sd": 0.034065899999999996,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_kappa_eq15_ec_emc"
+      ],
+      "sd_basis": "printed error bar of Fig. 8, taken as 1 SD; rounding of the printed fit not added"
+     },
+     "t_plus": {
+      "value": 0.422,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 2.2485,
+      "sd": 0.562125,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 4.2604809616173607e-10,
+      "sd": 8.520961923234722e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_as_printed": {
+      "value": 4.01847e-10,
+      "sd": 8.03694e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_dpm_eq18_ec_emc"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "VOL"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.47919365999999997,
+      "sd": 0.11431040611521573,
+      "p16": 0.3650913767128311,
+      "p84": 0.5919834078684911,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.6563363400000001,
+      "sd": 0.11518090789363106,
+      "p16": 0.542556186892235,
+      "p84": 0.7716322276792066,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 2.1074022133631304e+37,
+      "sd": 5.966028555961793e+36,
+      "p16": 1.6486122707768437e+37,
+      "p84": 2.7976399181654496e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 2.79748695260562e+37,
+      "sd": 6.89945569347895e+36,
+      "p16": 2.2420059248629694e+37,
+      "p84": 3.587810456199095e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 2.4063452130973007e+36,
+      "sd": 4.692904471841963e+36,
+      "p16": -8.334625188062969e+35,
+      "p84": 7.984101643754187e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 1.5129766591793486e-10,
+      "sd": 4.2832174588839625e-11,
+      "p16": 1.183595551862614e-10,
+      "p84": 2.0085220894865753e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 2.0084122702407697e-10,
+      "sd": 4.953356961990153e-11,
+      "p16": 1.6096133014144182e-10,
+      "p84": 2.5758127439403447e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 1.7275981387217172e-11,
+      "sd": 3.3691978136077906e-11,
+      "p16": -5.983714590687246e-12,
+      "p84": 5.732061660995356e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.09910605302932017,
+      "sd": 0.15435150680105222,
+      "p16": -0.040293378454581114,
+      "p84": 0.272557860013808,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.09812026864105626,
+      "sd": 0.15090831066092547,
+      "p16": -0.039120229345495194,
+      "p84": 0.26573044822375363,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 2.0661670169794222e+37,
+      "sd": 5.1700192646024876e+36,
+      "p16": 1.6515878533517845e+37,
+      "p84": 2.6566863604636245e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.1394624088597607e+37,
+      "sd": 5.245145442733993e+36,
+      "p16": 1.7166772283750653e+37,
+      "p84": 2.73961247309882e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "L_pm_COM": {
+      "value": -1.0899534875505359e+36,
+      "sd": 3.515128101111834e+36,
+      "p16": -3.524131887470702e+36,
+      "p84": 3.0690683371846206e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.49171545139087985,
+      "sd": 0.08678316225998747,
+      "p16": 0.40530065433274975,
+      "p84": 0.577358651014004,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 7295796615.016049,
+      "sd": 2846206326.692181,
+      "p16": 4983689846.734149,
+      "p84": 10310328072.023111,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 5326688878.091302,
+      "sd": 2290619030.4776893,
+      "p16": 3450893890.7278256,
+      "p84": 7699937022.040009,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 7011444641.700099,
+      "sd": 10830148010.859543,
+      "p16": -3283149265.6469584,
+      "p84": 17069063551.078382,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_tilde": {
+      "value": 1.5844739937250255e-10,
+      "sd": 5.502718748252218e-11,
+      "p16": 1.1567392675035198e-10,
+      "p84": 2.1862965939732749e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 1.3706522437067693e-10,
+      "sd": 5.3471324566583434e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 1.8773388551244376e-10,
+      "sd": 8.073060406982391e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 1.426239599828781e-10,
+      "sd": 2.2030247337657682e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "landesfeind2019_dpm_eq18_ec_emc",
+       "landesfeind2019_kappa_eq15_ec_emc",
+       "landesfeind2019_table3_eq21_eq22_ec_emc"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.0,
+     "fraction_L_pm_not_above_0": 0.229,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   }
+  },
+  "nyman2008": {
+   "0.5M_25C": {
+    "source": "nyman2008",
+    "c_mol_per_L": 0.5,
+    "T_C": 25,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.7932934896108828,
+      "sd": 0.012732804948552315,
+      "unit": "S/m",
+      "sources": [
+       "nyman2008_kappa_eq22_ec_emc_25C"
+      ],
+      "sd_basis": "printed 95 % intervals of A1..A3, drawn independently (no covariance printed)"
+     },
+     "t_plus": {
+      "value": 0.29991249999999997,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.2657524952238113,
+      "sd": 0.3164381238059528,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 4.2853349824936524e-10,
+      "sd": 8.570669964987305e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C",
+       "nyman2008_table1_transport_definitions",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_tilde_as_printed": {
+      "value": 3.09585e-10,
+      "sd": 9.911556085228244e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "SOL (from D-tilde, Nyman Eq. 5)"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.23791863370292385,
+      "sd": 0.07993878566781286,
+      "p16": 0.1588175804433143,
+      "p84": 0.31666408998427537,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.5553748559079589,
+      "sd": 0.08042550589415198,
+      "p16": 0.4760411450700216,
+      "p84": 0.63536483732374,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.5162240756668018e+37,
+      "sd": 4.6901777139800144e+36,
+      "p16": 1.1651555578263143e+37,
+      "p84": 2.0609010691778507e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 2.7529203609508864e+37,
+      "sd": 6.0954012822565e+36,
+      "p16": 2.2527365457266275e+37,
+      "p84": 3.4544573841282336e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 5.893778842249002e+36,
+      "sd": 4.457215084108302e+36,
+      "p16": 2.619284358395996e+36,
+      "p84": 1.1111431027306884e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 2.0728151682524755e-10,
+      "sd": 6.411896277970676e-11,
+      "p16": 1.592872816357258e-10,
+      "p84": 2.8174377818007675e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 3.7634906164252634e-10,
+      "sd": 8.332963733536828e-11,
+      "p16": 3.0796941936206195e-10,
+      "p84": 4.722555048965149e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 8.057327659281893e-11,
+      "sd": 6.093415335355574e-11,
+      "p16": 3.580798138732885e-11,
+      "p84": 1.5190329149907447e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.28847973952163863,
+      "sd": 0.14243920583994313,
+      "p16": 0.15386001523893383,
+      "p84": 0.44001968340717823,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.2761105382941066,
+      "sd": 0.13642128191082076,
+      "p16": 0.14491345414414275,
+      "p84": 0.41847647825457257,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.442909322356224e+37,
+      "sd": 4.245717891220502e+36,
+      "p16": 1.1198839799894513e+37,
+      "p84": 1.9361618335057023e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.4078920331755976e+37,
+      "sd": 5.316705479562945e+36,
+      "p16": 1.9713166032709213e+37,
+      "p84": 3.019386954498753e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 3.8020634368196736e+36,
+      "sd": 3.8346577509587643e+36,
+      "p16": 1.0039149953594727e+36,
+      "p84": 8.298732064392788e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.3438735682732981,
+      "sd": 0.0939040524881519,
+      "p16": 0.25071648952804626,
+      "p84": 0.4364470354792006,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 4522748195.164496,
+      "sd": 1727214109.724127,
+      "p16": 3145525975.713182,
+      "p84": 6337275380.067161,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 1937513122.4058015,
+      "sd": 980879668.4908723,
+      "p16": 1128749475.4336226,
+      "p84": 2932637753.1328974,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 26327724857.12979,
+      "sd": 11588698823.909683,
+      "p16": 15616584625.1462,
+      "p84": 37069182368.74435,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_tilde": {
+      "value": 3.0958499999999997e-10,
+      "sd": 1.066796233724253e-10,
+      "p16": 2.2524241801915386e-10,
+      "p84": 4.2610151386617943e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 2.211045047940435e-10,
+      "sd": 8.443866514880075e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 5.161255366148459e-10,
+      "sd": 2.6129218914699607e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 3.798277311946272e-11,
+      "sd": 1.6718912118953707e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.00155,
+     "fraction_L_pm_not_above_0": 0.026,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1M_25C": {
+    "source": "nyman2008",
+    "c_mol_per_L": 1.0,
+    "T_C": 25,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.9486999999999999,
+      "sd": 0.03014929846853646,
+      "unit": "S/m",
+      "sources": [
+       "nyman2008_kappa_eq22_ec_emc_25C"
+      ],
+      "sd_basis": "printed 95 % intervals of A1..A3, drawn independently (no covariance printed)"
+     },
+     "t_plus": {
+      "value": 0.25939999999999996,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 1.9911963273021873,
+      "sd": 0.49779908182554683,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 4.2022692255279185e-10,
+      "sd": 8.404538451055837e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C",
+       "nyman2008_table1_transport_definitions",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_tilde_as_printed": {
+      "value": 1.7694000000000006e-10,
+      "sd": 5.6648440128568434e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "SOL (from D-tilde, Nyman Eq. 5)"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.24609277999999993,
+      "sd": 0.09495780695385757,
+      "p16": 0.15182212043022048,
+      "p84": 0.3411994775079478,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.70260722,
+      "sd": 0.09731016690148107,
+      "p16": 0.6057006913334085,
+      "p84": 0.7994378757291113,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.7924185879241618e+37,
+      "sd": 5.69269135123055e+36,
+      "p16": 1.3657061189694453e+37,
+      "p84": 2.4434221845064977e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.5708361228052594e+37,
+      "sd": 7.692704556502973e+36,
+      "p16": 2.935760783162033e+37,
+      "p84": 4.433024788432371e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 8.337288361615756e+36,
+      "sd": 5.654193676500026e+36,
+      "p16": 4.1255325014171334e+36,
+      "p84": 1.4821890561505601e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 1.225198998133886e-10,
+      "sd": 3.8912114542901684e-11,
+      "p16": 9.335217677275497e-11,
+      "p84": 1.6701893367120876e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 2.4408276446340903e-10,
+      "sd": 5.2583107422930854e-11,
+      "p16": 2.0067249885287742e-10,
+      "p84": 3.030172508855853e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 5.698912863671512e-11,
+      "sd": 3.864896556180934e-11,
+      "p16": 2.8199876533075314e-11,
+      "p84": 1.0131431122591724e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.32954911025985656,
+      "sd": 0.13887621028332656,
+      "p16": 0.195599924667264,
+      "p84": 0.4735610992778096,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.3109040614810501,
+      "sd": 0.1319171323153319,
+      "p16": 0.18219128921635572,
+      "p84": 0.44552133683918055,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.6212738822469642e+37,
+      "sd": 4.644797931770402e+36,
+      "p16": 1.2619624377416997e+37,
+      "p84": 2.151410676833559e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.7363284917515034e+37,
+      "sd": 5.861878178511421e+36,
+      "p16": 2.2520150543024483e+37,
+      "p84": 3.3932585489294957e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 3.3090266779609907e+36,
+      "sd": 4.1887673372839953e+36,
+      "p16": 2.081284680878733e+35,
+      "p84": 8.122217203727635e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.34914558376487825,
+      "sd": 0.0867841394340743,
+      "p16": 0.262650108584492,
+      "p84": 0.4361583831300418,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 8371199276.590931,
+      "sd": 3159088870.050228,
+      "p16": 5881103797.743705,
+      "p84": 11749447056.789145,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 2932067367.469197,
+      "sd": 1603803332.676501,
+      "p16": 1606137666.7911289,
+      "p84": 4566511085.626492,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 26460089217.909225,
+      "sd": 9941069594.356285,
+      "p16": 17259150387.051018,
+      "p84": 35700085599.0872,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_tilde": {
+      "value": 1.7694000000000006e-10,
+      "sd": 6.117844333248596e-11,
+      "p16": 1.285413133032709e-10,
+      "p84": 2.428791142875334e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 1.1945719686740486e-10,
+      "sd": 4.5080267307278753e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 3.4105628373168873e-10,
+      "sd": 1.8655342320844242e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 3.779276750598259e-11,
+      "sd": 1.4198762855493731e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.004875,
+     "fraction_L_pm_not_above_0": 0.01375,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "1.5M_25C": {
+    "source": "nyman2008",
+    "c_mol_per_L": 1.5,
+    "T_C": 25,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.8200730592106673,
+      "sd": 0.05191345493481842,
+      "unit": "S/m",
+      "sources": [
+       "nyman2008_kappa_eq22_ec_emc_25C"
+      ],
+      "sd_basis": "printed 95 % intervals of A1..A3, drawn independently (no covariance printed)"
+     },
+     "t_plus": {
+      "value": 0.2311375,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 2.8700287762766425,
+      "sd": 0.7175071940691606,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 3.2879560072499515e-10,
+      "sd": 6.575912014499903e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C",
+       "nyman2008_table1_transport_definitions",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_tilde_as_printed": {
+      "value": 8.826500000000008e-11,
+      "sd": 2.8258588040850548e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "SOL (from D-tilde, Nyman Eq. 5)"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.1895496367233056,
+      "sd": 0.08377115485489557,
+      "p16": 0.10733791320110372,
+      "p84": 0.2727374272326333,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.6305234224873617,
+      "sd": 0.09202823292638959,
+      "p16": 0.5408966058139338,
+      "p84": 0.7228242402909656,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 1.4276718190993586e+37,
+      "sd": 4.618106603580612e+36,
+      "p16": 1.0845372987140088e+37,
+      "p84": 1.961965094261901e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 3.1455485045021196e+37,
+      "sd": 6.754992317055665e+36,
+      "p16": 2.5828738635248273e+37,
+      "p84": 3.9065182296728312e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 6.892539988896218e+36,
+      "sd": 4.7335239617673393e+36,
+      "p16": 3.302037897834609e+36,
+      "p84": 1.232597848607687e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 6.505854135520438e-11,
+      "sd": 2.1044561882669063e-11,
+      "p16": 4.9422012647247246e-11,
+      "p84": 8.94061124656983e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 1.4334162426351725e-10,
+      "sd": 3.07822807128386e-11,
+      "p16": 1.1770072352581186e-10,
+      "p84": 1.7801876761871e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 3.1409080988436665e-11,
+      "sd": 2.1570515037325898e-11,
+      "p16": 1.5047279511915216e-11,
+      "p84": 5.616908384348957e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.32524970230630434,
+      "sd": 0.14314720683131452,
+      "p16": 0.186356924389661,
+      "p84": 0.47336212895765944,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.3014304801072099,
+      "sd": 0.13368516069022665,
+      "p16": 0.16982441452045052,
+      "p84": 0.437122562399843,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 1.2598348850919764e+37,
+      "sd": 3.478748924416592e+36,
+      "p16": 9.878450582827395e+36,
+      "p84": 1.6595164393705699e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 2.1160025457230854e+37,
+      "sd": 4.507613320421923e+36,
+      "p16": 1.7398413642248033e+37,
+      "p84": 2.6234949438081425e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 9.056255249641365e+35,
+      "sd": 3.0210660584706505e+36,
+      "p16": -1.345211586753131e+36,
+      "p84": 4.365458754298241e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.36600238561217646,
+      "sd": 0.08189226114683931,
+      "p16": 0.28512850270872764,
+      "p84": 0.44737987606820123,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 17421684699.48449,
+      "sd": 6571950902.437502,
+      "p16": 12240121371.877625,
+      "p84": 24444993241.234486,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 5237353424.347133,
+      "sd": 3138899278.955234,
+      "p16": 2661448151.1744432,
+      "p84": 8423947520.226087,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 32817461278.00535,
+      "sd": 13573362941.725307,
+      "p16": 20303865936.767838,
+      "p84": 45514252505.91159,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_tilde": {
+      "value": 8.826500000000008e-11,
+      "sd": 3.0561448925082845e-11,
+      "p16": 6.392743514053123e-11,
+      "p84": 1.2134815801139528e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 5.739973012079539e-11,
+      "sd": 2.1652797342738765e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 1.9093613109080107e-10,
+      "sd": 1.1443361477598345e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 3.0471583146811293e-11,
+      "sd": 1.2603103389287174e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.010125,
+     "fraction_L_pm_not_above_0": 0.0175,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   },
+   "2M_25C": {
+    "source": "nyman2008",
+    "c_mol_per_L": 2.0,
+    "T_C": 25,
+    "inputs": {
+     "t_plus_kind": "fit",
+     "kappa": {
+      "value": 0.5962479168870625,
+      "sd": 0.07871163391697111,
+      "unit": "S/m",
+      "sources": [
+       "nyman2008_kappa_eq22_ec_emc_25C"
+      ],
+      "sd_basis": "printed 95 % intervals of A1..A3, drawn independently (no covariance printed)"
+     },
+     "t_plus": {
+      "value": 0.11859999999999998,
+      "sd": 0.1,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+     },
+     "tdf": {
+      "value": 3.4967891990015882,
+      "sd": 0.8741972997503971,
+      "unit": "1",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+     },
+     "d_pm_sol": {
+      "value": 2.147336506999818e-10,
+      "sd": 4.294673013999637e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C",
+       "nyman2008_table1_transport_definitions",
+       "landesfeind2019_density_fit_ec_emc_3_7"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_tilde_as_printed": {
+      "value": 4.3560000000000054e-11,
+      "sd": 1.3946004589128763e-11,
+      "unit": "m2/s",
+      "sources": [
+       "nyman2008_table3_transport_25C"
+      ],
+      "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+     },
+     "d_pm_frame_reading": "SOL (from D-tilde, Nyman Eq. 5)"
+    },
+    "results": {
+     "sigma_plus": {
+      "value": 0.0707150029428056,
+      "sd": 0.06110281141485855,
+      "p16": 0.011989430169927704,
+      "p84": 0.1310832362687401,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "sigma_minus": {
+      "value": 0.5255329139442568,
+      "sd": 0.09286580772719871,
+      "p16": 0.43925916353259786,
+      "p84": 0.6210052772782023,
+      "unit": "S/m",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pp_SOL": {
+      "value": 9.310589864866368e+36,
+      "sd": 3.164794386576973e+36,
+      "p16": 7.028811234587562e+36,
+      "p84": 1.300310371608579e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_mm_SOL": {
+      "value": 2.702867449112641e+37,
+      "sd": 5.736272083077706e+36,
+      "p16": 2.227889443373966e+37,
+      "p84": 3.3461064145380305e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L0_pm_SOL": {
+      "value": 6.555785411963327e+36,
+      "sd": 3.605156227291181e+36,
+      "p16": 3.765754745850241e+36,
+      "p84": 1.068850915301323e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pp_SOL": {
+      "value": 3.182104183510185e-11,
+      "sd": 1.0816398964665035e-11,
+      "p16": 2.402254847363045e-11,
+      "p84": 4.444104115219482e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_mm_SOL": {
+      "value": 9.237659420215779e-11,
+      "sd": 1.9605004256705314e-11,
+      "p16": 7.61431490491309e-11,
+      "p84": 1.1436073734007781e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "collective_D_pm_SOL": {
+      "value": 2.2405875984639302e-11,
+      "sd": 1.2321434924720225e-11,
+      "p16": 1.2870316601595226e-11,
+      "p84": 3.6530391935353996e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "distinct_ratio_SOL": {
+      "value": 0.41326036733671284,
+      "sd": 0.13736591052933203,
+      "p16": 0.27925773439594226,
+      "p84": 0.5513625716648085,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "kappa_lost_to_cation_anion_correlation": {
+      "value": 0.3608100234358322,
+      "sd": 0.1240752169677205,
+      "p16": 0.23966467380390236,
+      "p84": 0.4853144791333825,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pp_COM": {
+      "value": 7.55566711955703e+36,
+      "sd": 2.157868319012629e+36,
+      "p16": 5.927810174073114e+36,
+      "p84": 1.0053986311285475e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_mm_COM": {
+      "value": 1.5967522090301663e+37,
+      "sd": 3.364082969943073e+36,
+      "p16": 1.3179381616071705e+37,
+      "p84": 1.9740993749238152e+37,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "L_pm_COM": {
+      "value": 1.477478388962846e+35,
+      "sd": 2.022946388233637e+36,
+      "p16": -1.4092771727234963e+36,
+      "p84": 2.432438088149021e+36,
+      "unit": "1/(J m s)",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "t_plus_COM": {
+      "value": 0.3189261676125535,
+      "sd": 0.07561368651515188,
+      "p16": 0.2441765532932036,
+      "p84": 0.39461233575434335,
+      "unit": "1",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_solvent": {
+      "value": 40468319559.2286,
+      "sd": 14691861260.722977,
+      "p16": 28672086833.13178,
+      "p84": 56239974525.8245,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_minus_solvent": {
+      "value": 5445362718.089983,
+      "sd": 5380118036.268309,
+      "p16": 866253113.1624601,
+      "p84": 10638861242.893572,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "inverse_D_SM_plus_minus": {
+      "value": 63251300055.260345,
+      "sd": 23529687090.50683,
+      "p16": 42997514423.14808,
+      "p84": 86985281419.69055,
+      "unit": "s/m2",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_tilde": {
+      "value": 4.356000000000005e-11,
+      "sd": 1.501855433391199e-11,
+      "p16": 3.175710585004297e-11,
+      "p84": 5.999567582113345e-11,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ]
+     },
+     "D_SM_plus_solvent": {
+      "value": 2.471068754254598e-11,
+      "sd": 8.97111609739106e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_minus_solvent": {
+      "value": 1.8364249578414866e-10,
+      "sd": 1.814421471890825e-10,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": false,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     },
+     "D_SM_plus_minus": {
+      "value": 1.5809951718404784e-11,
+      "sd": 5.881352897491115e-12,
+      "unit": "m2/s",
+      "sources": [
+       "landesfeind2019_density_fit_ec_emc_3_7",
+       "nyman2008_kappa_eq22_ec_emc_25C",
+       "nyman2008_table1_transport_definitions",
+       "nyman2008_table3_transport_25C"
+      ],
+      "resolved": true,
+      "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+     }
+    },
+    "checks": {
+     "draws": 40000,
+     "central_L_positive_definite": true,
+     "fraction_not_positive_definite": 0.0,
+     "fraction_t_plus_not_above_0": 0.1166,
+     "fraction_L_pm_not_above_0": 0.00495,
+     "note": "no draw is dropped; kappa, D, TDF > 0 force L positive definite for any t+, so this check cannot reveal inconsistent measurements"
+    }
+   }
+  }
+ },
+ "nyman_against_landesfeind_1M_25C": {
+  "ln_ratio_L0_pp_SOL": {
+   "value": 0.1147870045395544,
+   "sd": 0.3899729842227922,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  },
+  "ln_ratio_L0_mm_SOL": {
+   "value": 0.041268911055500415,
+   "sd": 0.26222154017419136,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  },
+  "ln_ratio_L0_pm_SOL": {
+   "value": 0.16817431395476995,
+   "sd": 0.8735641368538951,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  },
+  "ln_ratio_sigma_plus": {
+   "value": 0.191061886855924,
+   "sd": 0.5213409791724334,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  },
+  "ln_ratio_sigma_minus": {
+   "value": 0.014945443835813322,
+   "sd": 0.16860616488345814,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  },
+  "ln_ratio_D_tilde": {
+   "value": 0.117622718541072,
+   "sd": 0.4231529354885287,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "nyman2008_kappa_eq22_ec_emc_25C",
+    "nyman2008_table1_transport_definitions",
+    "nyman2008_table3_transport_25C"
+   ]
+  }
+ },
+ "alternatives_1M_20C": {
+  "D_read_as_solvent_frame": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.16,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.3595,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.57264e-10,
+     "sd": 5.14528e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.4147198214343547e+37,
+     "sd": 4.7264160005041856e+36,
+     "p16": 1.070529285759394e+37,
+     "p84": 1.9594823550902444e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.639357769850675e+37,
+     "sd": 7.209393796265876e+36,
+     "p16": 3.027210854313463e+37,
+     "p84": 4.449784654204408e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 8.912755982775734e+36,
+     "sd": 5.1254940583087946e+36,
+     "p16": 5.001398109131859e+36,
+     "p84": 1.4762773202662196e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.39279361676669755,
+     "sd": 0.1328699581188719,
+     "p16": 0.2634863400613298,
+     "p84": 0.5287422833698968,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.13436656,
+     "sd": 0.08392724086199731,
+     "p16": 0.05111225669974015,
+     "p84": 0.2185941739165712,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.7054244399999999,
+     "sd": 0.08638701808034682,
+     "p16": 0.6194393397202799,
+     "p84": 0.7914498586848765,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.004625,
+   "fraction_not_positive_definite": 0.0
+  },
+  "t_plus_fit_eq20_as_quoted": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.22,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.3595,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 5.448592718371298e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.5677708330448151e+37,
+     "sd": 5.081265209071501e+36,
+     "p16": 1.193613508457326e+37,
+     "p84": 2.1542290751718535e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.39982561409355e+37,
+     "sd": 7.07970685974406e+36,
+     "p16": 2.818424554110804e+37,
+     "p84": 4.1903614943400907e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 8.480350262042408e+36,
+     "sd": 5.210044688658998e+36,
+     "p16": 4.589702334829579e+36,
+     "p84": 1.4416118033356894e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.36731966466879107,
+     "sd": 0.13432515529571198,
+     "p16": 0.23872650422533426,
+     "p84": 0.5047792106128093,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.18475402,
+     "sd": 0.08383244151972782,
+     "p16": 0.10132310677869708,
+     "p84": 0.26846151730759193,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.65503698,
+     "sd": 0.08588635842932024,
+     "p16": 0.5701475821485439,
+     "p84": 0.7407572287693889,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.007425,
+   "fraction_not_positive_definite": 0.0
+  },
+  "t_plus_fit_eq22": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.123,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.3595,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 5.448592718371298e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.458923878365757e+37,
+     "sd": 4.988675995140205e+36,
+     "p16": 1.096297545384744e+37,
+     "p84": 2.0304237232129861e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.925654779992089e+37,
+     "sd": 7.587112536280987e+36,
+     "p16": 3.2893745617272856e+37,
+     "p84": 4.777784165439927e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 1.0565261318139815e+37,
+     "sd": 5.508956856173135e+36,
+     "p16": 6.321357099946118e+36,
+     "p84": 1.6891939724629066e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.4414767881901759,
+     "sd": 0.1261277604721232,
+     "p16": 0.31801982372341514,
+     "p84": 0.5691264213620759,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.103294293,
+     "sd": 0.08373196873183276,
+     "p16": 0.01960569497646809,
+     "p84": 0.1855076974818832,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.7364967069999999,
+     "sd": 0.08659626075328403,
+     "p16": 0.6523618005521848,
+     "p84": 0.8235909448420188,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.001675,
+   "fraction_not_positive_definite": 0.0
+  },
+  "t_plus_eNMR": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.29473949902915203,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.3595,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 5.448592718371298e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.6936309429263413e+37,
+     "sd": 5.2468329700846467e+36,
+     "p16": 1.2951238666531548e+37,
+     "p84": 2.2924812416309904e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.036661236369557e+37,
+     "sd": 6.687194486666058e+36,
+     "p16": 2.4821013813602077e+37,
+     "p84": 3.792139832634485e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 7.293828922830077e+36,
+     "sd": 5.034968907553527e+36,
+     "p16": 3.546082833138732e+36,
+     "p84": 1.301709115403369e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.3216236749795909,
+     "sd": 0.13876975782077813,
+     "p16": 0.18692440554957498,
+     "p84": 0.4644908068527081,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.2475195786291906,
+     "sd": 0.08417211456302832,
+     "p16": 0.16360657377494117,
+     "p84": 0.3314814229444828,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.5922714213708093,
+     "sd": 0.08557891738232432,
+     "p16": 0.5067415502091256,
+     "p84": 0.6772042673919882,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "lehnert2025_tplus_vol_ec_emc",
+      "marcus2004_single_ion_volumes_pc_25C"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.0157,
+   "fraction_not_positive_definite": 0.0
+  },
+  "tdf_of_nyman_25C": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.16,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.9911963273021873,
+     "sd": 0.49779908182554683,
+     "unit": "1",
+     "sources": [
+      "nyman2008_table3_transport_25C"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 5.448592718371298e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.1016109473192293e+37,
+     "sd": 3.71268325720435e+36,
+     "p16": 8.378495521313536e+36,
+     "p84": 1.5355842032331465e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.3262488957355494e+37,
+     "sd": 6.625394116282942e+36,
+     "p16": 2.762553671111837e+37,
+     "p84": 4.072884518186344e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 5.78166724162448e+36,
+     "sd": 4.237795820279975e+36,
+     "p16": 2.5754160519335183e+36,
+     "p84": 1.0702632271406551e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.3020380094333034,
+     "sd": 0.15121155150393203,
+     "p16": 0.15773309983923328,
+     "p84": 0.461323180074498,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.13436656,
+     "sd": 0.08390217086918475,
+     "p16": 0.05021266305529619,
+     "p84": 0.2177194355976517,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.7054244399999999,
+     "sd": 0.08643048545583683,
+     "p16": 0.6203230705596898,
+     "p84": 0.7928710692507281,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "nyman2008_table3_transport_25C"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.029125,
+   "fraction_not_positive_definite": 0.0
+  },
+  "tdf_and_t_plus_errors_linked": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.16,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T4 (absolute) taken as 1 SD; the source prints no usable error"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.3595,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "stand-in: project band T5 (relative) taken as 1 SD; parameter bounds without covariance"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 5.448592718371298e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "stand-in: project band T6 (relative) taken as 1 SD; T6 was written for self-diffusion, no band for D± exists; parameter bounds without covariance"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.4931800312449738e+37,
+     "sd": 4.6586651072304285e+36,
+     "p16": 1.1675998751731972e+37,
+     "p84": 2.0280803464101798e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.717817979661294e+37,
+     "sd": 8.593218822030398e+36,
+     "p16": 2.9869660684837724e+37,
+     "p84": 4.660473151472987e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 9.697358080881924e+36,
+     "sd": 6.075227704017756e+36,
+     "p16": 4.9766191891524387e+36,
+     "p84": 1.6517211603074842e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.41157907249676945,
+     "sd": 0.1492939623629775,
+     "p16": 0.2581724215918563,
+     "p84": 0.5547419527457081,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.13436656,
+     "sd": 0.08381127716094677,
+     "p16": 0.05085045694263024,
+     "p84": 0.2175445798153073,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.7054244399999999,
+     "sd": 0.08636750086563011,
+     "p16": 0.6198572949178547,
+     "p84": 0.7916138522601707,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.00945,
+   "fraction_not_positive_definite": 0.0
+  },
+  "bands_as_2sd": {
+   "inputs": {
+    "t_plus": {
+     "value": 0.16,
+     "sd": 0.05,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "sd_basis": "project band taken as 2 SD"
+    },
+    "tdf": {
+     "value": 1.438,
+     "sd": 0.17975,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_table3_eq21_eq22_ec_emc"
+     ],
+     "sd_basis": "project band taken as 2 SD"
+    },
+    "d_pm_sol": {
+     "value": 2.724296359185649e-10,
+     "sd": 2.724296359185649e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ],
+     "sd_basis": "project band taken as 2 SD"
+    }
+   },
+   "results": {
+    "L0_pp_SOL": {
+     "value": 1.4931800312449738e+37,
+     "sd": 2.3598594870193413e+36,
+     "p16": 1.285790217400181e+37,
+     "p84": 1.749321142211024e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 3.717817979661294e+37,
+     "sd": 3.6584741550895313e+36,
+     "p16": 3.379986470413993e+37,
+     "p84": 4.108421284984598e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 9.697358080881924e+36,
+     "sd": 2.5627579893102045e+36,
+     "p16": 7.425373792386393e+36,
+     "p84": 1.2470723256080615e+37,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.41157907249676945,
+     "sd": 0.06586560102624998,
+     "p16": 0.3468279003123888,
+     "p84": 0.47773811229259694,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.13436656,
+     "sd": 0.04213306204864312,
+     "p16": 0.09226445967068553,
+     "p84": 0.17593249619804768,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.7054244399999999,
+     "sd": 0.047127759313795904,
+     "p16": 0.658529521406068,
+     "p84": 0.7527338704881105,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    }
+   },
+   "fraction_L_pm_not_above_0": 0.0,
+   "fraction_not_positive_definite": 0.0
+  }
+ },
+ "md_m1": {
+  "model": "M1",
+  "kappa": {
+   "value": 0.3472933766475033,
+   "sd": 0.04731405881306775,
+   "unit": "S/m",
+   "sources": [
+    "docs/research/finite-size/v2.json"
+   ],
+   "sd_basis": "larger of the SEM over runs and the source's jackknife"
+  },
+  "kappa_NE_infinite_box": {
+   "value": 0.5257499765242704,
+   "sd": 0.04079305580917205,
+   "unit": "S/m",
+   "sources": [
+    "docs/research/finite-size/v2.json"
+   ]
+  },
+  "ionicity": {
+   "value": 0.6579798518295301,
+   "sd": 0.11691411824355569,
+   "unit": "1",
+   "sources": [
+    "docs/research/finite-size/v2.json"
+   ]
+  },
+  "c_mol_per_L": 0.9932927322050822,
+  "runs": 7,
+  "analysed_ns": 66.500000011084,
+  "kappa_per_run": {
+   "2026-11-28_box-size-1M-nvt1x/m1_1x_s1": 0.35245775130547596,
+   "2026-11-28_box-size-1M-nvt1x/m1_1x_s2": 0.32102633958124244,
+   "2026-11-28_box-size-1M-nvt1x/m1_1x_s3": 0.0986599214018,
+   "2026-11-28_box-size-1M-nvt2x/m1_2x_s1": 0.42191477188800447,
+   "2026-11-28_box-size-1M-nvt2x/m1_2x_s2": 0.44930484210497673,
+   "2026-11-28_box-size-1M-nvt8x/m1_8x_s1": 0.4686046993724632,
+   "2026-11-28_box-size-1M-nvt8x/m1_8x_s2": 0.31908531087855996
+  },
+  "outlier": {
+   "run": "2026-11-28_box-size-1M-nvt1x/m1_1x_s3",
+   "kappa": 0.0986599214018,
+   "mean_without_it": 0.3887322858551205,
+   "sem_without_it": 0.027018729634625805,
+   "note": "kept in the mean; shown because it alone moves it"
+  }
+ },
+ "comparison_m1_1M_20C": {
+  "ln_kappa_exp_over_kappa_M1": {
+   "value": 0.8829831627704402,
+   "sd": 0.13950054951570448,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "docs/research/finite-size/v2.json"
+   ]
+  },
+  "lower_bound_g_minus": {
+   "value": 0.7086297756256624,
+   "sd": 0.18295042579825424,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "docs/research/finite-size/v2.json"
+   ],
+   "condition": "t+ of M1 in the solvent frame is not negative, so sigma-_M1 <= kappa_M1",
+   "note": "a bound on the anion's gap, not a reading of R1: it says nothing about Li+"
+  },
+  "g_plus": {
+   "value": null,
+   "sd": null,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "docs/research/finite-size/v2.json"
+   ],
+   "note": "not determined without t+ of M1"
+  }
+ },
+ "md_should_produce_1M_20C": {
+  "statement": "what an MD run at 1 M, 20 C would give if it matched Landesfeind 2019; a diagnosis target, not data for a parameter",
+  "kappa": {
+   "value": 0.839791,
+   "sd": 0.025193729999999998,
+   "unit": "S/m",
+   "sources": [
+    "landesfeind2019_kappa_eq15_ec_emc"
+   ]
+  },
+  "sigma_plus": {
+   "value": 0.13436656,
+   "sd": 0.0836447380106701,
+   "p16": 0.051442864617020315,
+   "p84": 0.2183503412765039,
+   "unit": "S/m",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "sigma_minus": {
+   "value": 0.7054244399999999,
+   "sd": 0.08613823130104811,
+   "p16": 0.6204644989033047,
+   "p84": 0.7911448077789164,
+   "unit": "S/m",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L0_pp_SOL": {
+   "value": 1.4931800312449738e+37,
+   "sd": 4.971080928629478e+36,
+   "p16": 1.1235027275119758e+37,
+   "p84": 2.0696464234084552e+37,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L0_mm_SOL": {
+   "value": 3.717817979661294e+37,
+   "sd": 7.378714323385829e+36,
+   "p16": 3.0973581540111804e+37,
+   "p84": 4.536033553197514e+37,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L0_pm_SOL": {
+   "value": 9.697358080881924e+36,
+   "sd": 5.366956291286543e+36,
+   "p16": 5.596991416364208e+36,
+   "p84": 1.5815120169275018e+37,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "collective_D_pp_SOL": {
+   "value": 1.0035394557870447e-10,
+   "sd": 3.340974125960389e-11,
+   "p16": 7.550859857150421e-11,
+   "p84": 1.3909721547020693e-10,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "collective_D_mm_SOL": {
+   "value": 2.4986786281315293e-10,
+   "sd": 4.9591012480422295e-11,
+   "p16": 2.0816787334493816e-10,
+   "p84": 3.0485866058710927e-10,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "collective_D_pm_SOL": {
+   "value": 6.517420034706953e-11,
+   "sd": 3.6070348404672206e-11,
+   "p16": 3.761637312641904e-11,
+   "p84": 1.0629057954015142e-10,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "distinct_ratio_SOL": {
+   "value": 0.41157907249676945,
+   "sd": 0.1299910288275382,
+   "p16": 0.28569603423036977,
+   "p84": 0.5421689074016829,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "kappa_lost_to_cation_anion_correlation": {
+   "value": 0.37218813212309837,
+   "sd": 0.12033753640322895,
+   "p16": 0.2544565950812694,
+   "p84": 0.49186366845973833,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L_pp_COM": {
+   "value": 1.2951123580161839e+37,
+   "sd": 3.9746633328980906e+36,
+   "p16": 9.902085026576661e+36,
+   "p84": 1.7554596536007495e+37,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L_mm_COM": {
+   "value": 2.8516417016245567e+37,
+   "sd": 5.629216028709208e+36,
+   "p16": 2.378136187662507e+37,
+   "p84": 3.475443530708892e+37,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "L_pm_COM": {
+   "value": 4.3761383245542886e+36,
+   "sd": 3.9521579303771674e+36,
+   "p16": 1.3930288620400362e+36,
+   "p84": 8.898534902667437e+36,
+   "unit": "1/(J m s)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "t_plus_COM": {
+   "value": 0.2621096155427948,
+   "sd": 0.08664034657739746,
+   "p16": 0.17612939108360268,
+   "p84": 0.34853139238640884,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "inverse_D_SM_plus_solvent": {
+   "value": 10567834691.529715,
+   "sd": 3952438505.5489235,
+   "p16": 7470936333.043136,
+   "p84": 14803228695.38263,
+   "unit": "s/m2",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "inverse_D_SM_minus_solvent": {
+   "value": 2012920893.6247075,
+   "sd": 1565755860.9740539,
+   "p16": 716538693.407037,
+   "p84": 3553071855.328809,
+   "unit": "s/m2",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "inverse_D_SM_plus_minus": {
+   "value": 38903166438.3592,
+   "sd": 11752625766.9159,
+   "p16": 28598477066.690784,
+   "p84": 49801711580.05881,
+   "unit": "s/m2",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "D_tilde": {
+   "value": 1.5897296362390553e-10,
+   "sd": 5.472807124852662e-11,
+   "p16": 1.1539882697409182e-10,
+   "p84": 2.1797963604107156e-10,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ]
+  },
+  "D_SM_plus_solvent": {
+   "value": 9.462676406184852e-11,
+   "sd": 3.539102160949917e-11,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ],
+   "resolved": true,
+   "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+  },
+  "D_SM_minus_solvent": {
+   "value": 4.967905113247047e-10,
+   "sd": 3.864298181049025e-10,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ],
+   "resolved": false,
+   "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+  },
+  "D_SM_plus_minus": {
+   "value": 2.5704848513667066e-11,
+   "sd": 7.765420983278063e-12,
+   "unit": "m2/s",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc"
+   ],
+   "resolved": true,
+   "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+  },
+  "how_to_check": "L_ij = d/dt <dR_i . dR_j>/(6 kT V), dR_i the summed displacement of ion species i; COM values compare with MD directly, SOL after A11's transformation"
+ },
+ "readings": {
+  "R1": {
+   "rule": "g = ln(sigma_exp/sigma_MD) per ion; |g+ - g-| > 2 SD names the ion with the larger gap, otherwise 'not resolved'",
+   "model": "M1",
+   "outcome": "not resolved",
+   "evaluable": false,
+   "g_plus_minus_g_minus": null,
+   "reason": "no t+ of M1 at 1 M, 20 C is committed, so sigma+ and sigma- of M1 do not exist: V-2 stores only kappa; the pilot ran M0; the 1 ns Green-Kubo run is marked 'for the record only' by its README and is not used",
+   "identity": "g+ - g- = logit(t+_exp) - logit(t+_MD): kappa cancels, R1 tests t+ alone",
+   "with_the_M0_pilot_instead": {
+    "model": "M0, not M1: does not decide R1",
+    "t_plus_SOL_MD": {
+     "value": 0.18918070727658942,
+     "sd": 0.12623193939356278,
+     "unit": "1",
+     "sources": [
+      "docs/research/trials/T1/t1_result.json"
+     ]
+    },
+    "band_as_1sd": {
+     "outcome": "not resolved",
+     "evaluable": true,
+     "g_plus_minus_g_minus": {
+      "value": -0.20288554905424028,
+      "sd": 1.1094312118741023,
+      "unit": "1"
+     },
+     "sd_from_experiment": 0.7440476190476192,
+     "sd_from_md": 0.8229403103931707
+    },
+    "band_as_2sd": {
+     "outcome": "not resolved",
+     "evaluable": true,
+     "g_plus_minus_g_minus": {
+      "value": -0.20288554905424028,
+      "sd": 0.9031237286898268,
+      "unit": "1"
+     },
+     "sd_from_experiment": 0.3720238095238096,
+     "sd_from_md": 0.8229403103931707
+    }
+   },
+   "reach_with_an_error_free_MD": {
+    "band_as_1sd": {
+     "Li+_named_if_t_plus_MD_below": 0.04123639452703694,
+     "PF6-_named_if_t_plus_MD_above": 0.45756908857287804
+    },
+    "band_as_2sd": {
+     "Li+_named_if_t_plus_MD_below": 0.08299932785167542,
+     "PF6-_named_if_t_plus_MD_above": 0.2861451486195153
+    }
+   },
+   "to_settle": {
+    "first": "re-analyse the existing V-2 trajectories of M1 for L_ij and t+ in the solvent frame; v2.json stores only kappa. No new MD is needed for this",
+    "V2_analysed_ns": 66.500000011084,
+    "expected_sem_t_plus_SOL_from_V2": 0.0588732817189719,
+    "target_sem_t_plus_SOL": 0.05,
+    "ns_for_target_from_M1_noise": 92.19728380498118,
+    "M0_pilot_lengths_for_target": 6.373801009224041,
+    "sampling_note": "SEM falls as 1/sqrt(length); each input SEM rests on 5 blocks (good to about 35 %), so the lengths hold to about a factor 2",
+    "limit": "at the target the measured t+ is the larger part of the SD; more MD cannot decide R1 unless t+ of M1 lies outside the thresholds above"
+   },
+   "sources": [
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "docs/research/targets/targets.json",
+    "docs/research/trials/T1/t1_result.json",
+    "docs/research/finite-size/v2.json",
+    "studies/2026-12-07_sc2-a15-gk-velocities/result/sc2_a15_long.json"
+   ]
+  }
+ },
+ "not_used": {
+  "landesfeind2019_tdf_eq19_ec_emc": "ledger do_not_evaluate (rounded parameters)",
+  "landesfeind2019_tplus_eq20_ec_emc": "ledger do_not_evaluate; its quoted value is used",
+  "other concentrations": "only states with all four rows in targets.json are inverted"
+ },
+ "_meta": {
+  "tool": "ucmd-inverse 0.1.0",
+  "level": "transport",
+  "input_repository": "https://github.com/mines-of-morja/UnitcellMD",
+  "input_commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+  "status": "diagnosis, not a force-field parameter (docs/design.md section 1)"
+ }
+}
