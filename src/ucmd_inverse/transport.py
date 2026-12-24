@@ -468,7 +468,7 @@ def read_r1(t_exp: float, sd_exp: float, t_md: float | None, sd_md: float | None
     SD is first order, because the logarithm does not exist for draws with t₊ ≤ 0.
     """
     if t_md is None or sd_md is None:
-        return {"outcome": "not resolved", "evaluable": False, "g_plus_minus_g_minus": None}
+        return {"outcome": "not evaluable", "evaluable": False, "g_plus_minus_g_minus": None}
     parts = [s / (t * (1 - t)) for t, s in ((t_exp, sd_exp), (t_md, sd_md))]
     diff, sd = float(logit(t_exp) - logit(t_md)), float(np.hypot(*parts))
     outcome = "not resolved"

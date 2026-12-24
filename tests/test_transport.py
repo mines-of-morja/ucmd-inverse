@@ -178,7 +178,7 @@ def test_r1_as_written() -> None:
     assert tr.read_r1(0.4, 0.01, 0.2, 0.01)["outcome"] == "Li+ has the larger gap"
     assert tr.read_r1(0.4, 0.10, 0.3, 0.10)["outcome"] == "not resolved"
     missing = tr.read_r1(0.2, 0.01, None, None)
-    assert (missing["outcome"], missing["evaluable"]) == ("not resolved", False)
+    assert (missing["outcome"], missing["evaluable"]) == ("not evaluable", False)
     # The difference of the two gaps is independent of kappa.
     k_exp, k_md, t_exp, t_md = 0.84, 0.35, 0.2, 0.4
     gaps = np.log(t_exp * k_exp / (t_md * k_md)), np.log((1 - t_exp) * k_exp / ((1 - t_md) * k_md))
@@ -218,7 +218,7 @@ def test_run_is_serialisable_reproducible_and_sourced(result) -> None:
 
 def test_run_reads_r1_for_m1_and_drops_nothing(result) -> None:
     r1 = result["readings"]["R1"]
-    assert (r1["model"], r1["outcome"], r1["evaluable"]) == ("M1", "not resolved", False)
+    assert (r1["model"], r1["outcome"], r1["evaluable"]) == ("M1", "not evaluable", False)
     assert r1["with_the_M0_pilot_instead"]["model"].startswith("M0")
     for group in result["targets"].values():
         for state in group.values():

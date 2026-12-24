@@ -83,3 +83,21 @@ from thermodynamics, 0.8–0.9 from the QM pairs). So R4 is a stated rule, not a
   exist: ∂⟨A⟩/∂θ = ⟨∂A/∂θ⟩ − β(⟨A ∂U/∂θ⟩ − ⟨A⟩⟨∂U/∂θ⟩). This needs the trajectories on the compute workstation. It is the
   proposed phase I2 (`docs/roadmap.md`).
 - Any new MD run, any parameter proposal, any use of the results in a recipe.
+
+## 7. Amendments after the results
+
+**2026-12-24, after the independent review of the first results.** The rules of §5 stand as written. These points were open
+in them and are fixed now, with the results known:
+
+- **R1** compares t₊ only: κ cancels in g₊ − g₋. Where no t₊ of the model exists, the outcome is "not evaluable", not "not
+  resolved".
+- **R2** "viscosity and density explain the gap" means that no ion-specific error is resolved. The smallest ion factor that
+  would have shown is given with every outcome.
+- **R3** has low power. Its outcome is always given with the range of P over all combinations of the two untested
+  assumptions (curvature in ε(EMC), effect of σ(EMC)).
+- **R4** knew two explanations, a wrong value and a wrong form. A third belongs beside them: many-body effects that a
+  pair energy does not contain.
+- **R6** takes χ² without the prior term, because the prior hides a misfit. The degrees of freedom are the data minus the
+  knobs they determine. With none left, the outcome is "nothing is tested".
+- **The 1 M density is not evidence.** M1's density error changes sign between 0 and 3 M, so the 1 M value is where two
+  errors cancel.

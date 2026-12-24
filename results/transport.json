@@ -5099,7 +5099,7 @@
   "R1": {
    "rule": "g = ln(sigma_exp/sigma_MD) per ion; |g+ - g-| > 2 SD names the ion with the larger gap, otherwise 'not resolved'",
    "model": "M1",
-   "outcome": "not resolved",
+   "outcome": "not evaluable",
    "evaluable": false,
    "g_plus_minus_g_minus": null,
    "reason": "no t+ of M1 at 1 M, 20 C is committed, so sigma+ and sigma- of M1 do not exist: V-2 stores only kappa; the pilot ran M0; the 1 ns Green-Kubo run is marked 'for the record only' by its README and is not used",

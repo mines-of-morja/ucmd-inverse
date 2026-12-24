@@ -3,7 +3,8 @@
  "assumptions": [
   "log-linearity: gaps are linear in the logarithm of every knob; checked only inside the scan (epsEMC 0.85-1.05), while the neat-EMC solution lies outside it",
   "ionicity: the scan measured kappa_NE, experiment gives kappa; kappa/kappa_NE is taken as unchanged by the knobs",
-  "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes"
+  "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes",
+  "geometric rule: in the electrolyte epsEMC also scales every EMC-other epsilon by the square root of the factor, so the Li-EMC, PF6-EMC and EC-EMC attraction change too; the electrolyte's response cannot separate EMC-EMC from ion-EMC attraction, while the neat liquid sees only EMC-EMC"
  ],
  "uses_experiment": [
   "landesfeind2019_kappa_eq15_ec_emc",
@@ -12,12 +13,12 @@
   "goldberg2026_table3_emc_vapour_pressure",
   "goldberg2026_table4_antoine_emc",
   "dougassa2014_table2_emc_vapour_pressure",
+  "kozlova2008_table1_dmc_dhvap",
   "caleman2012_ec_oplsaa",
   "lehnert2025_table_s8_eta_fit_logan"
  ],
  "uses_only_the_precision_of": [
-  "self2024_drs_free_ec",
-  "kozlova2008_table1_dmc_dhvap"
+  "self2024_drs_free_ec"
  ],
  "seed": 20261224,
  "jacobian": {
@@ -1020,6 +1021,9 @@
  },
  "neat_emc": {
   "meaning": "scale factors at which neat EMC would meet its measured density and dH_vap: the change required if these two knobs had to explain both gaps",
+  "status": "extrapolated, never confirmed by a run",
+  "sc7_candidate": false,
+  "tested": "nothing: two knobs meet two data",
   "targets": {
    "rho": {
     "value": 1.00688,
@@ -1102,13 +1106,159 @@
     "quadratic": 0.8772297951115702
    },
    "note": "at sigmaEMC = 1 no single epsEMC meets both targets"
+  },
+  "dmc_support": {
+   "ln_gap_dh_vap_DMC": {
+    "value": -0.27850706031077893,
+    "sd": 0.005030053952697073,
+    "unit": "ln(exp/M1)",
+    "sources": [
+     "kozlova2008_table1_dmc_dhvap",
+     "docs/research/emc-literature/dhvap_dmc.json"
+    ]
+   },
+   "ln_gap_dh_vap_EMC_same_protocol": {
+    "value": -0.27216028163201633,
+    "sd": 0.024691358024691357,
+    "unit": "ln(exp/M1)",
+    "sources": [
+     "studies/2026-12-07_sc7-step1a/result/solve.json",
+     "docs/research/emc-literature/dhvap_dmc.json"
+    ]
+   },
+   "excess_kJ_mol": {
+    "value": 12.21034857777503,
+    "sd": 0.19216376159954443,
+    "unit": "kJ/mol",
+    "sources": [
+     "kozlova2008_table1_dmc_dhvap",
+     "docs/research/emc-literature/dhvap_dmc.json"
+    ]
+   },
+   "bound": "lower",
+   "bound_why": "DMC's liquid ran too warm like EMC's in that protocol; for EMC the bias is 1.4 kJ/mol (docs/research/emc-literature/dhvap_dt0.json), for DMC no corrected value exists",
+   "meaning": "independent of the ions and of EMC's vapour pressures: the linear carbonates share the excess cohesion. It names no knob value"
+  }
+ },
+ "electrolyte_density": {
+  "error_against_concentration": [
+   {
+    "c_mol_per_L": 0.0,
+    "ln_error": {
+     "value": 0.02821955053565497,
+     "sd": 0.0060566183494101195,
+     "unit": "ln(rho_M1/rho_exp)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ]
+    }
+   },
+   {
+    "c_mol_per_L": 0.10167263648401245,
+    "ln_error": {
+     "value": 0.02770788804509687,
+     "sd": 0.006018053534260128,
+     "unit": "ln(rho_M1/rho_exp)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ]
+    }
+   },
+   {
+    "c_mol_per_L": 0.9957603957981142,
+    "ln_error": {
+     "value": 0.013213139785093158,
+     "sd": 0.005593119757447202,
+     "unit": "ln(rho_M1/rho_exp)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ]
+    }
+   },
+   {
+    "c_mol_per_L": 2.0107610798657753,
+    "ln_error": {
+     "value": -0.0037973549048961512,
+     "sd": 0.0052004057952842455,
+     "unit": "ln(rho_M1/rho_exp)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ]
+    }
+   },
+   {
+    "c_mol_per_L": 2.998563284365703,
+    "ln_error": {
+     "value": -0.02033850886051491,
+     "sd": 0.004859548158081828,
+     "unit": "ln(rho_M1/rho_exp)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "landesfeind2019_density_fit_ec_emc_3_7"
+     ]
+    }
+   }
+  ],
+  "reading": "M1's density error changes sign between 0 and 3 M: at 1 M two errors cancel, and its small gap there is not evidence",
+  "model_error_used_in_the_inversion": 0.020985990178117035,
+  "observed_gap_1M": {
+   "value": -0.01045969882765213,
+   "sd": 0.006089695399987966,
+   "unit": "ln(rho_exp/rho_M1)",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "docs/research/finite-size/v2.json"
+   ]
+  },
+  "neat_solution_predicts": {
+   "label": "partly built in, not a test",
+   "why": "sigmaEMC was never varied in the electrolyte: its effect on the density is an assumed share of the neat liquid's",
+   "transfer_factors": [
+    0.5077000505015001,
+    0.7059348875166425
+   ],
+   "epsEMC_alone": -0.03330160856942528,
+   "cases": {
+    "sigmaEMC by scan, epsEMC from the scan": -0.012689559618575517,
+    "both knobs by scan": -0.01591323016463369,
+    "sigmaEMC by volume_share, epsEMC from the scan": -0.004641449006248983,
+    "both knobs by volume_share": -0.022126655956013014
+   },
+   "range": [
+    -0.022126655956013014,
+    -0.004641449006248983
+   ],
+   "unit": "ln(rho/rho_M1)",
+   "sources": [
+    "docs/research/summary_261125/data/scan.json",
+    "studies/2026-12-07_sc7-step1a/result/step1a.json",
+    "studies/2026-12-07_sc7-step1a/result/solve.json",
+    "docs/research/density-c-T/v4.json"
+   ]
+  },
+  "zeta_alone": {
+   "ln_density_change": {
+    "value": -0.013944732041034514,
+    "sd": 0.002957781943319921,
+    "unit": "ln(rho/rho_M1)",
+    "sources": [
+     "docs/research/summary_261125/data/scan.json"
+    ]
+   },
+   "misfit_in_sd": -0.5147761563789076,
+   "note": "zeta alone, sized to close the kappa gap, passes the 1 M density as well: the density does not choose between the explanations"
   }
  },
  "neat_liquid_predicts_kappa": {
   "assumptions": [
    "log-linearity: gaps are linear in the logarithm of every knob; checked only inside the scan (epsEMC 0.85-1.05), while the neat-EMC solution lies outside it",
    "ionicity: the scan measured kappa_NE, experiment gives kappa; kappa/kappa_NE is taken as unchanged by the knobs",
-   "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes"
+   "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes",
+   "geometric rule: in the electrolyte epsEMC also scales every EMC-other epsilon by the square root of the factor, so the Li-EMC, PF6-EMC and EC-EMC attraction change too; the electrolyte's response cannot separate EMC-EMC from ion-EMC attraction, while the neat liquid sees only EMC-EMC"
   ],
   "observed_gap_N": {
    "value": 0.8829831627704405,
@@ -1119,10 +1269,32 @@
     "docs/research/finite-size/v2.json"
    ]
   },
-  "observed_gap_note": "The runs of docs/research/finite-size/v2.json had slow modes 3.6 K too warm (studies/2026-11-28_v1-viscosity-gk/result/viscosity.json); at the nominal temperature the gap would be about 0.08 larger. Not applied, tested below.",
-  "headline": "sigmaEMC_bounded",
+  "observed_gap_variants": {
+   "corrected for warm slow modes": {
+    "value": 0.9631782631091055,
+    "sd": 0.14055535310768136,
+    "unit": "ln(kappa_exp/kappa_M1)",
+    "sources": [
+     "landesfeind2019_kappa_eq15_ec_emc",
+     "docs/research/finite-size/v2.json",
+     "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json"
+    ]
+   },
+   "without the outlier run": {
+    "value": 0.7702621558322512,
+    "sd": 0.07762931414423153,
+    "unit": "ln(kappa_exp/kappa_M1)",
+    "sources": [
+     "landesfeind2019_kappa_eq15_ec_emc",
+     "docs/research/finite-size/v2.json",
+     "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json"
+    ]
+   }
+  },
+  "observed_gap_note": "The runs of docs/research/finite-size/v2.json had slow modes 3.6 K too warm (studies/2026-11-28_v1-viscosity-gk/result/viscosity.json). One of the seven runs lies far below the others; no technical reason to drop it is known, so it stays in N.",
+  "headline": "linear, sigmaEMC bounded",
   "cases": {
-   "epsEMC_alone": {
+   "linear, no sigmaEMC effect": {
     "P": {
      "value": 1.0616503281744059,
      "sd": 0.18131562470928814,
@@ -1130,7 +1302,9 @@
      "sources": [
       "docs/research/summary_261125/data/scan.json",
       "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json"
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
      ]
     },
     "P_minus_N": {
@@ -1141,74 +1315,20 @@
       "docs/research/summary_261125/data/scan.json",
       "studies/2026-12-07_sc7-step1a/result/step1a.json",
       "studies/2026-12-07_sc7-step1a/result/solve.json",
-      "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
-     ]
-    },
-    "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
-   },
-   "sigmaEMC_density_effect_full_T3_kappa_NE": {
-    "P": {
-     "value": 0.7975056049134454,
-     "sd": 0.17376407258483711,
-     "unit": "ln(kappa/kappa_M1)",
-     "sources": [
-      "docs/research/summary_261125/data/scan.json",
-      "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json",
-      "docs/research/trials/T3/t3_result.json",
-      "docs/research/density-c-T/v4.json"
-     ]
-    },
-    "P_minus_N": {
-     "value": -0.08547755785699518,
-     "sd": 0.22349442992722107,
-     "unit": "1",
-     "sources": [
-      "docs/research/summary_261125/data/scan.json",
-      "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json",
       "docs/research/trials/T3/t3_result.json",
       "docs/research/density-c-T/v4.json",
       "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
+      "landesfeind2019_kappa_eq15_ec_emc"
      ]
     },
+    "P_over_N": 1.2023449290282961,
     "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
    },
-   "sigmaEMC_density_effect_full_T3_D": {
-    "P": {
-     "value": 0.5431835411877776,
-     "sd": 0.2097345540987258,
-     "unit": "ln(kappa/kappa_M1)",
-     "sources": [
-      "docs/research/summary_261125/data/scan.json",
-      "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json",
-      "docs/research/trials/T3/t3_result.json",
-      "docs/research/density-c-T/v4.json"
-     ]
-    },
-    "P_minus_N": {
-     "value": -0.33979962158266297,
-     "sd": 0.25247651469040905,
-     "unit": "1",
-     "sources": [
-      "docs/research/summary_261125/data/scan.json",
-      "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json",
-      "docs/research/trials/T3/t3_result.json",
-      "docs/research/density-c-T/v4.json",
-      "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
-     ]
-    },
-    "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
-   },
-   "sigmaEMC_bounded": {
+   "linear, sigmaEMC bounded": {
     "P": {
      "value": 0.8044803566197045,
      "sd": 0.2370439253763136,
@@ -1232,13 +1352,85 @@
       "docs/research/trials/T3/t3_result.json",
       "docs/research/density-c-T/v4.json",
       "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
+      "landesfeind2019_kappa_eq15_ec_emc"
      ]
     },
+    "P_over_N": 0.9110936544877863,
     "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
    },
-   "epsEMC_alone_quadratic": {
+   "linear, sigmaEMC full, T3 kappa_NE": {
+    "P": {
+     "value": 0.7975056049134454,
+     "sd": 0.17376407258483711,
+     "unit": "ln(kappa/kappa_M1)",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
+     ]
+    },
+    "P_minus_N": {
+     "value": -0.08547755785699518,
+     "sd": 0.22349442992722107,
+     "unit": "1",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json",
+      "docs/research/finite-size/v2.json",
+      "landesfeind2019_kappa_eq15_ec_emc"
+     ]
+    },
+    "P_over_N": 0.9031945778118786,
+    "verdict": "one error, the EMC cohesion, is enough",
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
+   },
+   "linear, sigmaEMC full, T3 D": {
+    "P": {
+     "value": 0.5431835411877776,
+     "sd": 0.2097345540987258,
+     "unit": "ln(kappa/kappa_M1)",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
+     ]
+    },
+    "P_minus_N": {
+     "value": -0.33979962158266297,
+     "sd": 0.25247651469040905,
+     "unit": "1",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json",
+      "docs/research/finite-size/v2.json",
+      "landesfeind2019_kappa_eq15_ec_emc"
+     ]
+    },
+    "P_over_N": 0.6151686284520868,
+    "verdict": "one error, the EMC cohesion, is enough",
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
+   },
+   "quadratic, no sigmaEMC effect": {
     "P": {
      "value": 0.8161197040490037,
      "sd": 0.4394951875705213,
@@ -1246,7 +1438,9 @@
      "sources": [
       "docs/research/summary_261125/data/scan.json",
       "studies/2026-12-07_sc7-step1a/result/step1a.json",
-      "studies/2026-12-07_sc7-step1a/result/solve.json"
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
      ]
     },
     "P_minus_N": {
@@ -1257,14 +1451,20 @@
       "docs/research/summary_261125/data/scan.json",
       "studies/2026-12-07_sc7-step1a/result/step1a.json",
       "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json",
       "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
+      "landesfeind2019_kappa_eq15_ec_emc"
      ]
     },
+    "P_over_N": 0.9242754997596482,
     "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
    },
-   "sigmaEMC_bounded_quadratic": {
+   "quadratic, sigmaEMC bounded": {
     "P": {
      "value": 0.5589497324943024,
      "sd": 0.47044563678681317,
@@ -1288,15 +1488,99 @@
       "docs/research/trials/T3/t3_result.json",
       "docs/research/density-c-T/v4.json",
       "docs/research/finite-size/v2.json",
-      "docs/research/targets/targets.json"
+      "landesfeind2019_kappa_eq15_ec_emc"
      ]
     },
+    "P_over_N": 0.6330242252191383,
     "verdict": "one error, the EMC cohesion, is enough",
-    "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": "one error, the EMC cohesion, is enough"
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
+   },
+   "quadratic, sigmaEMC full, T3 kappa_NE": {
+    "P": {
+     "value": 0.5519749807880431,
+     "sd": 0.44216103591876965,
+     "unit": "ln(kappa/kappa_M1)",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
+     ]
+    },
+    "P_minus_N": {
+     "value": -0.33100818198239745,
+     "sd": 0.4639635642720067,
+     "unit": "1",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json",
+      "docs/research/finite-size/v2.json",
+      "landesfeind2019_kappa_eq15_ec_emc"
+     ]
+    },
+    "P_over_N": 0.6251251485432304,
+    "verdict": "one error, the EMC cohesion, is enough",
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
+   },
+   "quadratic, sigmaEMC full, T3 D": {
+    "P": {
+     "value": 0.2976529170623753,
+     "sd": 0.46267030755863625,
+     "unit": "ln(kappa/kappa_M1)",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json"
+     ]
+    },
+    "P_minus_N": {
+     "value": -0.5853302457080652,
+     "sd": 0.4835489848853248,
+     "unit": "1",
+     "sources": [
+      "docs/research/summary_261125/data/scan.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "docs/research/trials/T3/t3_result.json",
+      "docs/research/density-c-T/v4.json",
+      "docs/research/finite-size/v2.json",
+      "landesfeind2019_kappa_eq15_ec_emc"
+     ]
+    },
+    "P_over_N": 0.33709919918343856,
+    "verdict": "one error, the EMC cohesion, is enough",
+    "verdict_for_other_N": {
+     "corrected for warm slow modes": "one error, the EMC cohesion, is enough",
+     "without the outlier run": "one error, the EMC cohesion, is enough"
+    }
    }
   },
-  "undetected_factor": 1.7352729024662605,
-  "undetected_note": "an additional error in kappa up to about this factor would still read 'is enough'",
+  "P_over_N_range": [
+   0.33709919918343856,
+   1.2023449290282961
+  ],
+  "power": {
+   "level": "low",
+   "undetected_factor": 1.7352729024662605,
+   "passes_kappa_exp_over_M1": [
+    1.2882898782363372,
+    3.879262468533392
+   ],
+   "observed_kappa_exp_over_M1": 2.4181025509518235,
+   "note": "the headline prediction would have read 'is enough' for any measured ratio in this interval; an additional error in kappa up to undetected_factor stays hidden"
+  },
   "sigmaEMC_effect": {
    "T3_response": {
     "kappa_NE": {
@@ -1348,10 +1632,6 @@
      "docs/research/trials/T3/t3_result.json"
     ]
    },
-   "density_transfer_neat_to_electrolyte": [
-    0.5077000505015001,
-    0.7059348875166425
-   ],
    "full_exponent": {
     "value": 18.350850044070263,
     "sd": 4.763245210813507,
@@ -1376,38 +1656,6 @@
   "double_counting": {
    "density_share_of_epsEMC_exponent": 0.3360104615877958,
    "note": "The epsEMC exponent comes from NPT runs and already contains the effect of the density change it causes. Only the density change caused by sigmaEMC is added."
-  },
-  "density_check": {
-   "predicted_epsEMC_alone": {
-    "value": -0.03335928350723233,
-    "sd": 0.0026017513625987572,
-    "unit": "ln(rho/rho_M1)",
-    "sources": [
-     "docs/research/summary_261125/data/scan.json",
-     "studies/2026-12-07_sc7-step1a/result/step1a.json",
-     "studies/2026-12-07_sc7-step1a/result/solve.json"
-    ]
-   },
-   "predicted_both": {
-    "value": -0.008663803000866605,
-    "sd": 0.00266146846273959,
-    "unit": "ln(rho/rho_M1)",
-    "sources": [
-     "docs/research/summary_261125/data/scan.json",
-     "studies/2026-12-07_sc7-step1a/result/step1a.json",
-     "studies/2026-12-07_sc7-step1a/result/solve.json",
-     "docs/research/density-c-T/v4.json"
-    ]
-   },
-   "observed": {
-    "value": -0.01045969882765213,
-    "sd": 0.006089695399987966,
-    "unit": "ln(rho_exp/rho_M1)",
-    "sources": [
-     "landesfeind2019_density_fit_ec_emc_3_7",
-     "docs/research/finite-size/v2.json"
-    ]
-   }
   },
   "extrapolation": {
    "scanned_epsEMC": [
@@ -1439,13 +1687,20 @@
      "dof": 4
     }
    },
-   "quadratic_minus_linear": -0.24553062412540216
+   "quadratic_minus_linear": -0.24553062412540216,
+   "variance_added_by_curvature": 0.22056595151733782
   }
  },
  "pair_energies": {
   "sets": {
    "EMC": {
-    "scale": {
+    "uncorrected_estimates": {
+     "ratio_of_sums": 0.8172219813152559,
+     "least_squares": 0.8205431539644102
+    },
+    "bootstrap_sd": 0.05563867506997741,
+    "status": "determined",
+    "scale_uncorrected": {
      "value": 0.8172219813152559,
      "sd": 0.055924796797977794,
      "unit": "scale factor of LJ epsilon",
@@ -1453,17 +1708,19 @@
       "studies/2026-12-21_m1-emc-pairs-qm/result.json"
      ]
     },
-    "bootstrap_68": [
-     0.7611436609246613,
-     0.8729932545206169
-    ],
     "at_sapt_underbinding": {
      "0.009": 0.8280051452469358,
      "0.081": 0.921873819298556
     }
    },
    "DMC": {
-    "scale": {
+    "uncorrected_estimates": {
+     "ratio_of_sums": 0.7055308735673685,
+     "least_squares": 0.7726223647749566
+    },
+    "bootstrap_sd": 0.15675058258877628,
+    "status": "determined",
+    "scale_uncorrected": {
      "value": 0.7055308735673685,
      "sd": 0.15791331343008208,
      "unit": "scale factor of LJ epsilon",
@@ -1471,34 +1728,20 @@
       "studies/2026-12-22_m1-dmc-ec-pairs/result.json"
      ]
     },
-    "bootstrap_68": [
-     0.5406927309788788,
-     0.856519357839043
-    ],
     "at_sapt_underbinding": {
      "0.009": 0.7197892280129269,
      "0.081": 0.8439098325444465
     }
    },
    "EC": {
-    "scale": {
-     "value": 1.4456788199010409,
-     "sd": 0.35928941036661943,
-     "unit": "scale factor of LJ epsilon",
-     "sources": [
-      "studies/2026-12-22_m1-dmc-ec-pairs/result.json"
-     ]
+    "uncorrected_estimates": {
+     "ratio_of_sums": 1.4456788199010409,
+     "least_squares": 0.972939841988823
     },
-    "bootstrap_68": [
-     1.1586485106050926,
-     1.8772273313383314
-    ],
-    "at_sapt_underbinding": {
-     "0.009": 1.466235364801363,
-     "0.081": 1.6451824368389905
-    },
+    "bootstrap_sd": 15.163026208287974,
+    "status": "not determined",
     "ln_gap_dh_vap_liquid": -0.06262971233165353,
-    "note": "Control. M1's EC has its own LJ set: at the same geometries its LJ energies differ from those with the LigParGen types by up to 5.2 kJ/mol. Its pairs ask for a larger epsilon while its liquid is already slightly too cohesive, so pair energies at contact do not simply carry over to the liquid. This weakens R4."
+    "note": "Control. M1's EC has its own LJ set: at the same geometries its LJ energies differ from those with the LigParGen types by up to 5.2 kJ/mol. Twelve pairs do not determine its epsilon, so the control says nothing about R4."
    }
   },
   "ln_epsEMC_neat": {
@@ -1510,11 +1753,19 @@
     "studies/2026-12-07_sc7-step1a/result/solve.json"
    ]
   },
-  "no_band": {
+  "without_sapt_correction": {
    "ln_epsEMC_pairs": {
     "value": -0.20184451807044823,
     "sd": 0.06855285491527172,
     "unit": "1",
+    "sources": [
+     "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+    ]
+   },
+   "epsEMC_pairs": {
+    "value": 0.8172219813152559,
+    "sd": 0.05602289991867563,
+    "unit": "scale factor",
     "sources": [
      "studies/2026-12-21_m1-emc-pairs-qm/result.json"
     ]
@@ -1540,6 +1791,14 @@
       "studies/2026-12-21_m1-emc-pairs-qm/result.json"
      ]
     },
+    "epsEMC_pairs": {
+     "value": 0.8280051452469358,
+     "sd": 0.05597525437680686,
+     "unit": "scale factor",
+     "sources": [
+      "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+     ]
+    },
     "apart_in_sd": 1.1090552396246975,
     "verdict": "compatible with a wrong value"
    },
@@ -1548,6 +1807,14 @@
      "value": -0.08134692021566094,
      "sd": 0.060215871471215564,
      "unit": "1",
+     "sources": [
+      "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+     ]
+    },
+    "epsEMC_pairs": {
+     "value": 0.921873819298556,
+     "sd": 0.05551143541556045,
+     "unit": "scale factor",
      "sources": [
       "studies/2026-12-21_m1-emc-pairs-qm/result.json"
      ]
@@ -1565,17 +1832,31 @@
      "studies/2026-12-21_m1-emc-pairs-qm/result.json"
     ]
    },
+   "epsEMC_pairs": {
+    "value": 0.8731702297775322,
+    "sd": 0.06197437408092202,
+    "unit": "scale factor",
+    "sources": [
+     "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+    ]
+   },
    "apart_in_sd": 1.7786540373466362,
    "verdict": "compatible with a wrong value"
   },
   "verdict_flips_at_underbinding": 0.047,
+  "explanations": [
+   "a wrong value of epsilon",
+   "a wrong functional form",
+   "many-body effects that a pair energy does not contain"
+  ],
   "limit": "Fixed geometries from M1's own liquid; sigmaEMC is held at 1 because the results do not split the LJ energy into repulsion and attraction. An effective fixed-charge pair energy need not equal a gas-phase one."
  },
  "inversion": {
   "assumptions": [
    "log-linearity: gaps are linear in the logarithm of every knob; checked only inside the scan (epsEMC 0.85-1.05), while the neat-EMC solution lies outside it",
    "ionicity: the scan measured kappa_NE, experiment gives kappa; kappa/kappa_NE is taken as unchanged by the knobs",
-   "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes"
+   "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from zero to the full effect of the density change it causes",
+   "geometric rule: in the electrolyte epsEMC also scales every EMC-other epsilon by the square root of the factor, so the Li-EMC, PF6-EMC and EC-EMC attraction change too; the electrolyte's response cannot separate EMC-EMC from ion-EMC attraction, while the neat liquid sees only EMC-EMC"
   ],
   "knobs": [
    "zeta",
@@ -1586,7 +1867,8 @@
   "data": {
    "kappa_electrolyte": {
     "ln_gap": 0.8829831627704405,
-    "sd": 0.14055535310768136,
+    "ln_gap_linearised": 0.8829831627704405,
+    "sd": 0.49022623226890133,
     "exponents": {
      "zeta": -3.6063567884272865,
      "sigmaLi": -0.45014484741285266,
@@ -1596,7 +1878,8 @@
    },
    "density_electrolyte": {
     "ln_gap": -0.01045969882765213,
-    "sd": 0.006089695399987966,
+    "ln_gap_linearised": -0.01045969882765213,
+    "sd": 0.02185168583475104,
     "exponents": {
      "zeta": 0.05695428993367873,
      "sigmaLi": -0.010200820345046099,
@@ -1605,7 +1888,8 @@
     }
    },
    "rho_EMC": {
-    "ln_gap": -0.04067235300231703,
+    "ln_gap": -0.031343763210018964,
+    "ln_gap_linearised": -0.04067235300231703,
     "sd": 0.0013773890166188488,
     "exponents": {
      "zeta": 0.0,
@@ -1615,7 +1899,8 @@
     }
    },
    "dh_vap_EMC": {
-    "ln_gap": -0.2955564226112508,
+    "ln_gap": -0.2986318623907186,
+    "ln_gap_linearised": -0.2955564226112508,
     "sd": 0.02479198414816352,
     "exponents": {
      "zeta": 0.0,
@@ -1626,6 +1911,7 @@
    },
    "EMC_pairs": {
     "ln_gap": -0.1356247481336055,
+    "ln_gap_linearised": -0.1356247481336055,
     "sd": 0.07097627927226968,
     "exponents": {
      "zeta": 0.0,
@@ -1634,6 +1920,11 @@
      "sigmaEMC": 0.0
     }
    }
+  },
+  "data_note": "ln_gap is ln(measured/M1). For neat EMC the inversion uses the local linear model near the solution, extrapolated back to M1: ln_gap_linearised",
+  "noise_allowances": {
+   "kappa_curvature_sd": 0.46964449482277315,
+   "density_model_error_sd": 0.020985990178117035
   },
   "single_knob": {
    "zeta": {
@@ -1656,6 +1947,7 @@
       "docs/research/summary_261125/data/scan.json"
      ]
     },
+    "outside_scanned_range": true,
     "density_misfit_in_sd": -0.5147761563789076
    },
    "sigmaLi": {
@@ -1681,6 +1973,7 @@
       "docs/research/summary_261125/data/scan.json"
      ]
     },
+    "outside_scanned_range": true,
     "density_misfit_in_sd": -2.0212229306188823
    }
   },
@@ -1693,8 +1986,8 @@
     "0.15": {
      "ln_change": {
       "zeta": {
-       "value": -0.12758374101589792,
-       "sd": 0.10651561059474463,
+       "value": -0.07793543302246089,
+       "sd": 0.12516537864232907,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1706,8 +1999,8 @@
        ]
       },
       "sigmaLi": {
-       "value": -0.02396675051973844,
-       "sd": 0.1486523368712952,
+       "value": -0.01438991313538391,
+       "sd": 0.1491926886585406,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1719,8 +2012,8 @@
        ]
       },
       "epsEMC": {
-       "value": -0.11362488655959697,
-       "sd": 0.11590384788484427,
+       "value": -0.07029476237887666,
+       "sd": 0.1293408258128318,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1732,8 +2025,8 @@
        ]
       },
       "sigmaEMC": {
-       "value": -0.011451501373643235,
-       "sd": 0.014921577819640059,
+       "value": 0.003548001945137382,
+       "sd": 0.032424912498034704,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1746,125 +2039,127 @@
       }
      },
      "required_factor": {
-      "zeta": 0.880219702255759,
-      "sigmaLi": 0.9763181712900071,
-      "epsEMC": 0.8925927166166664,
-      "sigmaEMC": 0.9886138174974102
+      "zeta": 0.9250241506289735,
+      "sigmaLi": 0.9857131268271582,
+      "epsEMC": 0.9321190257870166,
+      "sigmaEMC": 1.0035543035545422
      },
      "covariance": [
       [
-       0.011345575300371275,
-       -0.002085558892457524,
-       -0.009968761132309668,
-       -0.0005879379008256535
+       0.015666372010677606,
+       -0.0012522980086927843,
+       -0.006197141151743969,
+       0.0007093183895584708
       ],
       [
-       -0.002085558892457526,
-       0.02209751725729703,
-       -0.0018194737884902233,
-       -0.0006381617086308395
+       -0.0012522980086927848,
+       0.022258458349164227,
+       -0.001092997677092269,
+       -0.00037755764019477256
       ],
       [
-       -0.009968761132309668,
-       -0.0018194737884902172,
-       0.013433701954513119,
-       0.0013444391816210027
+       -0.006197141151743963,
+       -0.001092997677092269,
+       0.016729049221945295,
+       0.0024398936103605592
       ],
       [
-       -0.0005879379008256542,
-       -0.000638161708630838,
-       0.0013444391816210032,
-       0.00022265348462757417
+       0.0007093183895584733,
+       -0.00037755764019477256,
+       0.0024398936103605566,
+       0.001051374950505207
       ]
      ],
      "resolution": [
       [
-       0.4957522088723878,
-       0.09269150633144552,
-       0.44305605032487416,
-       0.026130573370029046
+       0.30371679952543973,
+       0.05565768927523486,
+       0.27542849563306526,
+       -0.03152526175815426
       ],
       [
-       0.0926915063314456,
-       0.01788812189790967,
-       0.0808655017106766,
-       0.02836274260581509
+       0.05565768927523488,
+       0.010735184481589832,
+       0.04857767453743418,
+       0.016780339564212116
       ],
       [
-       0.44305605032487416,
-       0.08086550171067632,
-       0.40294657979941695,
-       -0.05975285251648901
+       0.27542849563306504,
+       0.04857767453743418,
+       0.2564867012468758,
+       -0.10843971601602485
       ],
       [
-       0.026130573370029074,
-       0.028362742605815023,
-       -0.059752852516489034,
-       0.9901042895721078
+       -0.03152526175815437,
+       0.016780339564212116,
+       -0.10843971601602474,
+       0.9532722244219908
       ]
      ],
      "singular_values": [
-      22.773839215109177,
-      3.1532181046276335,
+      6.805444661244284,
+      1.0952059462926698,
       0.0,
       0.0
      ],
      "combinations": [
       {
-       "resolved_share": 0.9980756195037792,
-       "combination": "+0.98 ln sigmaEMC -0.17 ln epsEMC"
+       "resolved_share": 0.9788646410831912,
+       "combination": "+0.97 ln sigmaEMC -0.19 ln epsEMC"
       },
       {
-       "resolved_share": 0.90861558063804,
-       "combination": "+0.73 ln zeta +0.64 ln epsEMC +0.19 ln sigmaEMC +0.14 ln sigmaLi"
-      },
-      {
-       "resolved_share": 0.0,
-       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.37 ln sigmaLi"
+       "resolved_share": 0.5453462685927046,
+       "combination": "+0.73 ln zeta +0.63 ln epsEMC +0.22 ln sigmaEMC +0.14 ln sigmaLi"
       },
       {
        "resolved_share": 0.0,
-       "combination": "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi"
+      },
+      {
+       "resolved_share": 0.0,
+       "combination": "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
       }
      ],
      "unresolved": [
-      "+0.72 ln epsEMC -0.58 ln zeta -0.37 ln sigmaLi",
-      "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+      "+0.73 ln zeta +0.63 ln epsEMC +0.22 ln sigmaEMC +0.14 ln sigmaLi",
+      "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi",
+      "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
      ],
      "chi2": {
-      "value": 1.460301169745659,
-      "dof": 2,
-      "p": 0.48183642734977694,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
        "zeta": 0.8691774844646319,
        "sigmaLi": 0.9739581839809192,
        "epsEMC": 0.8827656436477604,
-       "sigmaEMC": 0.9854714526478541
+       "sigmaEMC": 0.9854714526478542
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.8897953797323601,
+      "dof": 2,
+      "p": 0.6408898422037395,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
-      "kappa_electrolyte": 0.3397453898380602,
-      "density_electrolyte": 0.11504579535253599
+      "kappa_electrolyte": 0.5674706622217303,
+      "density_electrolyte": 0.26094808779283707
      },
      "verdicts": {
       "zeta": "not determined",
       "sigmaLi": "not determined",
       "epsEMC": "not determined",
-      "sigmaEMC": "determined, no change needed"
+      "sigmaEMC": "determined, no change resolved"
      }
     },
     "0.3": {
      "ln_change": {
       "zeta": {
-       "value": -0.13653690699588633,
-       "sd": 0.20557942413635946,
+       "value": -0.1162576488877376,
+       "sd": 0.22208638106845788,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1876,8 +2171,8 @@
        ]
       },
       "sigmaLi": {
-       "value": -0.025683621207794105,
-       "sd": 0.297111611568048,
+       "value": -0.02177222815367142,
+       "sd": 0.29755353805443985,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1889,8 +2184,8 @@
        ]
       },
       "epsEMC": {
-       "value": -0.12147456749226784,
-       "sd": 0.22657379196957883,
+       "value": -0.10377480338392697,
+       "sd": 0.23815506759765265,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1902,8 +2197,8 @@
        ]
       },
       "sigmaEMC": {
-       "value": -0.013729468193662522,
-       "sd": 0.023659240888466417,
+       "value": -0.007617312007161604,
+       "sd": 0.040547820595428184,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -1916,125 +2211,126 @@
       }
      },
      "required_factor": {
-      "zeta": 0.8723741229573055,
-      "sigmaLi": 0.9746433973360451,
-      "epsEMC": 0.8856135764365873,
-      "sigmaEMC": 0.986364351100977
+      "zeta": 0.8902458229002798,
+      "sigmaLi": 0.9784630760131858,
+      "epsEMC": 0.9014282731623706,
+      "sigmaEMC": 0.992411626190235
      },
      "covariance": [
       [
-       0.04226289962823717,
-       -0.008940358845709857,
-       -0.0426101797972637,
-       -0.003143016268562523
+       0.04932236065608428,
+       -0.007578951173108451,
+       -0.03644797624478978,
+       -0.00102358356022225
       ],
       [
-       -0.008940358845709881,
-       0.08827530972856264,
-       -0.007802078330519891,
-       -0.0027074564665644334
+       -0.007578951173108444,
+       0.08853810800871499,
+       -0.006614599814324844,
+       -0.0022880876730504464
       ],
       [
-       -0.042610179797263684,
-       -0.007802078330519903,
-       0.05133568320747399,
-       0.004694903656729848
+       -0.036447976244789806,
+       -0.006614599814324836,
+       0.0567178362224425,
+       0.006507295709464645
       ],
       [
-       -0.003143016268562524,
-       -0.0027074564665644377,
-       0.00469490365672985,
-       0.0005597596794184812
+       -0.0010235835602222542,
+       -0.0022880876730504464,
+       0.006507295709464649,
+       0.0016441257550390297
       ]
      ],
      "resolution": [
       [
-       0.5304122263529203,
-       0.09933732050788731,
-       0.47344644219181886,
-       0.03492240298402804
+       0.4519737704879524,
+       0.0842105685900939,
+       0.40497751383099756,
+       0.011373150669136113
       ],
       [
-       0.09933732050788757,
-       0.019163225238192916,
-       0.08668975922799879,
-       0.030082849628493707
+       0.08421056859009382,
+       0.016243244347611152,
+       0.07349555349249827,
+       0.02542319636722718
       ],
       [
-       0.47344644219181875,
-       0.08668975922799892,
-       0.42960351991695567,
-       -0.0521655961858872
+       0.40497751383099784,
+       0.07349555349249819,
+       0.36980181975063886,
+       -0.07230328566071828
       ],
       [
-       0.034922402984028045,
-       0.030082849628493752,
-       -0.05216559618588722,
-       0.9937804480064614
+       0.011373150669136158,
+       0.02542319636722718,
+       -0.07230328566071832,
+       0.9817319360551219
       ]
      ],
      "singular_values": [
-      45.00172297216031,
-      6.0554925787540865,
+      13.566525331262183,
+      2.172404552034335,
       0.0,
       0.0
      ],
      "combinations": [
       {
-       "resolved_share": 0.9995064543604891,
-       "combination": "+0.98 ln sigmaEMC -0.17 ln epsEMC"
+       "resolved_share": 0.9945960729210387,
+       "combination": "+0.97 ln sigmaEMC -0.19 ln epsEMC"
       },
       {
-       "resolved_share": 0.9734529651540466,
-       "combination": "+0.73 ln zeta +0.64 ln epsEMC +0.18 ln sigmaEMC +0.14 ln sigmaLi"
-      },
-      {
-       "resolved_share": 0.0,
-       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.36 ln sigmaLi"
+       "resolved_share": 0.8251546977202848,
+       "combination": "+0.73 ln zeta +0.64 ln epsEMC +0.22 ln sigmaEMC +0.14 ln sigmaLi"
       },
       {
        "resolved_share": 0.0,
-       "combination": "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi"
+      },
+      {
+       "resolved_share": 0.0,
+       "combination": "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
       }
      ],
      "unresolved": [
-      "+0.72 ln epsEMC -0.58 ln zeta -0.36 ln sigmaLi",
-      "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+      "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi",
+      "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
      ],
      "chi2": {
-      "value": 0.3907727556772711,
-      "dof": 2,
-      "p": 0.8225167943909767,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
-       "zeta": 0.8691774844646322,
-       "sigmaLi": 0.9739581839809193,
+       "zeta": 0.869177484464632,
+       "sigmaLi": 0.9739581839809192,
        "epsEMC": 0.8827656436477607,
        "sigmaEMC": 0.9854714526478542
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.33251658139882734,
+      "dof": 2,
+      "p": 0.8468274782776601,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
-      "kappa_electrolyte": 0.09523483062099584,
-      "density_electrolyte": 0.030403365725182853
+      "kappa_electrolyte": 0.21537396803584188,
+      "density_electrolyte": 0.10131130649671875
      },
      "verdicts": {
       "zeta": "not determined",
       "sigmaLi": "not determined",
       "epsEMC": "not determined",
-      "sigmaEMC": "determined, no change needed"
+      "sigmaEMC": "determined, no change resolved"
      }
     },
     "0.6": {
      "ln_change": {
       "zeta": {
-       "value": -0.13924772008925596,
-       "sd": 0.4065380723940513,
+       "value": -0.1331988718086899,
+       "sd": 0.4167688068027474,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -2046,8 +2342,8 @@
        ]
       },
       "sigmaLi": {
-       "value": -0.026202989288645413,
-       "sd": 0.5941064647885717,
+       "value": -0.025036625933978512,
+       "sd": 0.594370127033673,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -2059,8 +2355,8 @@
        ]
       },
       "epsEMC": {
-       "value": -0.12385290233298007,
-       "sd": 0.44992557087282253,
+       "value": -0.11857233523289451,
+       "sd": 0.45700842223595245,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -2072,8 +2368,8 @@
        ]
       },
       "sigmaEMC": {
-       "value": -0.01439977178155559,
-       "sd": 0.04330186713843639,
+       "value": -0.012590025940922036,
+       "sd": 0.05546973229520586,
        "unit": "ln(scale factor)",
        "sources": [
         "docs/research/density-c-T/v4.json",
@@ -2086,118 +2382,119 @@
       }
      },
      "required_factor": {
-      "zeta": 0.8700124821920413,
-      "sigmaLi": 0.974137330094218,
-      "epsEMC": 0.8835097935540702,
-      "sigmaEMC": 0.9857034090781159
+      "zeta": 0.8752910040936316,
+      "sigmaLi": 0.9752741910460473,
+      "epsEMC": 0.888187566078632,
+      "sigmaEMC": 0.9874888968750343
      },
      "covariance": [
       [
-       0.16527320430587092,
-       -0.03648528381028901,
-       -0.17375590584100342,
-       -0.013503870989241676
+       0.1736962383237858,
+       -0.03486131921401562,
+       -0.16640200111979903,
+       -0.010992170176062611
       ],
       [
-       -0.03648528381028896,
-       0.35296249150357434,
-       -0.03184315462788657,
-       -0.011011523531843792
+       -0.03486131921401573,
+       0.3532758479100246,
+       -0.030426222461058552,
+       -0.01051651337480857
       ],
       [
-       -0.17375590584100345,
-       -0.03184315462788655,
-       0.20243301932523527,
-       0.01797332146206798
+       -0.16640200111979886,
+       -0.030426222461058944,
+       0.20885669799459458,
+       0.020128149190779064
       ],
       [
-       -0.013503870989241681,
-       -0.011011523531843755,
-       0.017973321462067985,
-       0.001875051697674797
+       -0.010992170176062587,
+       -0.010516513374808622,
+       0.020128149190779057,
+       0.0030768912009018043
       ]
      ],
      "resolution": [
       [
-       0.5409077658170252,
-       0.10134801058413614,
-       0.4826552940027873,
-       0.03751075274789355
+       0.517510449100595,
+       0.09683699781671005,
+       0.46222778088833066,
+       0.030533806044618365
       ],
       [
-       0.101348010584136,
-       0.01954863471229351,
-       0.08845320729968491,
-       0.030587565366232757
+       0.09683699781671036,
+       0.01867820024993172,
+       0.08451728461405153,
+       0.02921253715224603
       ],
       [
-       0.4826552940027874,
-       0.08845320729968485,
-       0.43768605742990196,
-       -0.04992589295018884
+       0.46222778088833016,
+       0.08451728461405263,
+       0.41984250557057057,
+       -0.055911525529941844
       ],
       [
-       0.03751075274789356,
-       0.030587565366232656,
-       -0.04992589295018885,
-       0.9947915230620145
+       0.0305338060446183,
+       0.02921253715224617,
+       -0.05591152552994183,
+       0.991453079997495
       ]
      ],
      "singular_values": [
-      89.67426192039156,
-      11.960659038750851,
+      27.038973673099306,
+      4.307017784907185,
       0.0,
       0.0
      ],
      "combinations": [
       {
-       "resolved_share": 0.9998756601397611,
-       "combination": "+0.98 ln sigmaEMC -0.17 ln epsEMC"
+       "resolved_share": 0.9986340777604565,
+       "combination": "+0.97 ln sigmaEMC -0.19 ln epsEMC"
       },
       {
-       "resolved_share": 0.9930583208814745,
-       "combination": "+0.73 ln zeta +0.64 ln epsEMC +0.18 ln sigmaEMC +0.14 ln sigmaLi"
-      },
-      {
-       "resolved_share": 0.0,
-       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.36 ln sigmaLi"
+       "resolved_share": 0.9488501571581363,
+       "combination": "+0.73 ln zeta +0.64 ln epsEMC +0.22 ln sigmaEMC +0.14 ln sigmaLi"
       },
       {
        "resolved_share": 0.0,
-       "combination": "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+       "combination": "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi"
+      },
+      {
+       "resolved_share": 0.0,
+       "combination": "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
       }
      ],
      "unresolved": [
-      "+0.72 ln epsEMC -0.58 ln zeta -0.36 ln sigmaLi",
-      "+0.92 ln sigmaLi -0.34 ln zeta +0.19 ln epsEMC"
+      "+0.72 ln epsEMC -0.58 ln zeta -0.38 ln sigmaLi",
+      "+0.91 ln sigmaLi -0.35 ln zeta +0.20 ln epsEMC"
      ],
      "chi2": {
-      "value": 0.09963806563439216,
-      "dof": 2,
-      "p": 0.9514015813867696,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
-       "zeta": 0.8691774844646319,
+       "zeta": 0.869177484464632,
        "sigmaLi": 0.9739581839809192,
-       "epsEMC": 0.8827656436477604,
+       "epsEMC": 0.8827656436477606,
        "sigmaEMC": 0.9854714526478542
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.09529411462864856,
+      "dof": 2,
+      "p": 0.9534702480483508,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
-      "kappa_electrolyte": 0.024629333701122174,
-      "density_electrolyte": 0.007719320201267116
+      "kappa_electrolyte": 0.062476577266882,
+      "density_electrolyte": 0.029274926388297564
      },
      "verdicts": {
       "zeta": "not determined",
       "sigmaLi": "not determined",
       "epsEMC": "not determined",
-      "sigmaEMC": "determined, no change needed"
+      "sigmaEMC": "determined, no change resolved"
      }
     }
    },
@@ -2344,22 +2641,23 @@
       "+0.98 ln zeta -0.21 ln sigmaLi"
      ],
      "chi2": {
-      "value": 3.136593831589437,
-      "dof": 2,
-      "p": 0.20839980270952374,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
        "zeta": 1.0,
        "sigmaLi": 1.0,
        "epsEMC": 0.7657734821788472,
        "sigmaEMC": 0.9724843682391338
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 3.136593831589437,
+      "dof": 2,
+      "p": 0.20839980270952374,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
       "rho_EMC": -0.005678921287334088,
@@ -2514,22 +2812,23 @@
       "+0.98 ln zeta -0.21 ln sigmaLi"
      ],
      "chi2": {
-      "value": 0.7959558604262084,
-      "dof": 2,
-      "p": 0.6716768512634026,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
        "zeta": 1.0,
        "sigmaLi": 1.0,
        "epsEMC": 0.7657734821788472,
        "sigmaEMC": 0.9724843682391338
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.7959558604262084,
+      "dof": 2,
+      "p": 0.6716768512634026,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
       "rho_EMC": -0.0014396368893837132,
@@ -2684,22 +2983,23 @@
       "+0.98 ln zeta -0.21 ln sigmaLi"
      ],
      "chi2": {
-      "value": 0.19974102026640853,
-      "dof": 2,
-      "p": 0.9049545928990078,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
       "value": 0.0,
       "dof": 0,
       "p": null,
+      "outcome": "nothing is tested",
       "required_factor": {
        "zeta": 1.0,
        "sigmaLi": 1.0,
        "epsEMC": 0.7657734821788472,
        "sigmaEMC": 0.9724843682391338
       },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.19974102026640853,
+      "dof": 2,
+      "p": 0.9049545928990078,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
      },
      "misfit_in_sd": {
       "rho_EMC": -0.0003636490390868542,
@@ -2717,6 +3017,1323 @@
     "0.15": {
      "ln_change": {
       "zeta": {
+       "value": -0.011894279252667447,
+       "sd": 0.10235415661806907,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": -0.0009933570632002144,
+       "sd": 0.14880452230405428,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.2617287225601269,
+       "sd": 0.02067650166344089,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.026823353131548457,
+       "sd": 0.004425839503582443,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.9881761780638048,
+      "sigmaLi": 0.9990071361526006,
+      "epsEMC": 0.7697198030053176,
+      "sigmaEMC": 0.973533197926857
+     },
+     "covariance": [
+      [
+       0.010476373376996213,
+       -0.0010222659173178678,
+       -8.470760771397958e-05,
+       -1.564100352041681e-05
+      ],
+      [
+       -0.0010222659173178728,
+       0.022142785858137788,
+       -3.4457005802818796e-05,
+       -7.490488178614564e-06
+      ],
+      [
+       -8.47076077138233e-05,
+       -3.44570058028232e-05,
+       0.0004275177210382739,
+       8.935464664825405e-05
+      ],
+      [
+       -1.564100352039471e-05,
+       -7.490488178616493e-06,
+       8.935464664825403e-05,
+       1.9588055311470888e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.534383405466835,
+       0.045434040769683014,
+       0.003764782565065759,
+       0.0006951557120185249
+      ],
+      [
+       0.045434040769683236,
+       0.01587618408276492,
+       0.0015314224801252798,
+       0.00033291058571620287
+      ],
+      [
+       0.0037647825650588135,
+       0.0015314224801254756,
+       0.9809992123982989,
+       -0.0039713176288112915
+      ],
+      [
+       0.0006951557120175427,
+       0.0003329105857162886,
+       -0.003971317628811291,
+       0.9991294197639347
+      ]
+     ],
+     "singular_values": [
+      160.48629649555195,
+      7.036766383998564,
+      1.079770603240966,
+      0.10985204684085188
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999611753787017,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9802043235070083,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.5382991381574548,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.011923584668669334,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln zeta",
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 0.0,
+      "dof": 0,
+      "p": null,
+      "outcome": "nothing is tested",
+      "required_factor": {
+       "zeta": 0.9774479680942472,
+       "sigmaLi": 1.029461687144304,
+       "epsEMC": 0.7657734821788473,
+       "sigmaEMC": 0.9724843682391331
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 3.148361337012009,
+      "dof": 4,
+      "p": 0.5333116203950056,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.06817106986220012,
+      "density_electrolyte": -0.028476005278017188,
+      "rho_EMC": -0.003397472980956705,
+      "dh_vap_EMC": -0.24514289870418993
+     },
+     "verdicts": {
+      "zeta": "not determined",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    },
+    "0.3": {
+     "ln_change": {
+      "zeta": {
+       "value": -0.017065220398224498,
+       "sd": 0.1284698309743149,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": -0.00037589088459800903,
+       "sd": 0.2921273502859905,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.26554644050087733,
+       "sd": 0.02084405534141904,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.027623298143122785,
+       "sd": 0.004459848757484153,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.9830795657032397,
+      "sigmaLi": 0.9996241797535296,
+      "epsEMC": 0.7667868320941964,
+      "sigmaEMC": 0.9727547363063307
+     },
+     "covariance": [
+      [
+       0.016504497470569042,
+       -0.006016795123805631,
+       -0.00012547101859369306,
+       -2.2972304931089713e-05
+      ],
+      [
+       -0.006016795123805676,
+       0.0853383887851138,
+       -0.00011697046980895171,
+       -2.5972095545368212e-05
+      ],
+      [
+       -0.00012547101859357448,
+       -0.00011697046980899043,
+       0.00043447464307613955,
+       9.08039636552698e-05
+      ],
+      [
+       -2.297230493105812e-05,
+       -2.5972095545377682e-05,
+       9.080396365526979e-05,
+       1.9890250939632945e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.816616694771455,
+       0.0668532791533959,
+       0.0013941224288188119,
+       0.00025524783256766347
+      ],
+      [
+       0.06685327915339641,
+       0.05179568016540226,
+       0.0012996718867661302,
+       0.00028857883939298015
+      ],
+      [
+       0.0013941224288174943,
+       0.0012996718867665604,
+       0.9951725039658207,
+       -0.001008932929502998
+      ],
+      [
+       0.00025524783256731246,
+       0.00028857883939308537,
+       -0.0010089329295029977,
+       0.9997789972117819
+      ]
+     ],
+     "singular_values": [
+      320.9720037592727,
+      14.073179357444705,
+      2.151911173468222,
+      0.21957218772364953
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999902935264016,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9949762471243696,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.8224028723943396,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.04599446306934859,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 0.0,
+      "dof": 0,
+      "p": null,
+      "outcome": "nothing is tested",
+      "required_factor": {
+       "zeta": 0.9774479680942488,
+       "sigmaLi": 1.0294616871442808,
+       "epsEMC": 0.7657734821788476,
+       "sigmaEMC": 0.9724843682391332
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.8001684321503152,
+      "dof": 4,
+      "p": 0.9384254823344084,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.019000531908624715,
+      "density_electrolyte": -0.024969195475786903,
+      "rho_EMC": -0.0001869087856516686,
+      "dh_vap_EMC": -0.06308785114043378
+     },
+     "verdicts": {
+      "zeta": "determined, no change resolved",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    },
+    "0.6": {
+     "ln_change": {
+      "zeta": {
+       "value": -0.01963265709397212,
+       "sd": 0.14347470279333577,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": 0.0030266412535946874,
+       "sd": 0.547448440322838,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.26651487071789937,
+       "sd": 0.020895690653219393,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.027826479289882987,
+       "sd": 0.00447051751858577,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.9805588084783929,
+      "sigmaLi": 1.0030312261566856,
+      "epsEMC": 0.7660446120081693,
+      "sigmaEMC": 0.9725571109610436
+     },
+     "covariance": [
+      [
+       0.020584990341636033,
+       -0.024381721380309328,
+       -0.00012354323190468875,
+       -2.1701394681015193e-05
+      ],
+      [
+       -0.024381721380309196,
+       0.2996997948119079,
+       -0.00038492115511063276,
+       -8.644296192199365e-05
+      ],
+      [
+       -0.0001235432319047372,
+       -0.00038492115511069304,
+       0.00043662988787504037,
+       9.125665341928347e-05
+      ],
+      [
+       -2.170139468104934e-05,
+       -8.644296192189818e-05,
+       9.12566534192835e-05,
+       1.998552688398227e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.9428194712732333,
+       0.06772700383419258,
+       0.00034317564417969096,
+       6.0281651891708875e-05
+      ],
+      [
+       0.06772700383419221,
+       0.16750056996692253,
+       0.0010692254308628689,
+       0.00024011933867220458
+      ],
+      [
+       0.0003431756441798255,
+       0.0010692254308630363,
+       0.9987871392003471,
+       -0.00025349070394245407
+      ],
+      [
+       6.028165189180372e-05,
+       0.0002401193386719394,
+       -0.0002534907039424542,
+       0.9999444846475445
+      ]
+     ],
+     "singular_values": [
+      641.9436987214324,
+      28.146173572284553,
+      4.29980896697743,
+      0.4390753858281837
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999975733616002,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9987392951768961,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.9486873114970729,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.1616274850524804,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 0.0,
+      "dof": 0,
+      "p": null,
+      "outcome": "nothing is tested",
+      "required_factor": {
+       "zeta": 0.977447968094248,
+       "sigmaLi": 1.0294616871442932,
+       "epsEMC": 0.7657734821788473,
+       "sigmaEMC": 0.9724843682391332
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 0.2012128657897789,
+      "dof": 4,
+      "p": 0.9952661378422588,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.0008941452703303028,
+      "density_electrolyte": -0.019331066327583666,
+      "rho_EMC": 0.00035425199765917465,
+      "dh_vap_EMC": -0.016898934502815256
+     },
+     "verdicts": {
+      "zeta": "determined, no change resolved",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    }
+   },
+   "both_and_pairs": {
+    "0.15": {
+     "ln_change": {
+      "zeta": {
+       "value": -0.013971382556673913,
+       "sd": 0.10188351138541644,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": -0.0018074798069902661,
+       "sd": 0.14879539715508697,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.25186568846621016,
+       "sd": 0.019850857909782242,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.024761893362917932,
+       "sd": 0.004257502350626754,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.986125764257239,
+      "sigmaLi": 0.9981941527009129,
+      "epsEMC": 0.7773491380127476,
+      "sigmaEMC": 0.9755421674412789
+     },
+     "covariance": [
+      [
+       0.010380249892222282,
+       -0.0010367784095069092,
+       -7.924624291774086e-05,
+       -1.4493416068695656e-05
+      ],
+      [
+       -0.0010367784095069075,
+       0.022140070214540064,
+       -3.197396357876819e-05,
+       -6.971361278096593e-06
+      ],
+      [
+       -7.92462429177002e-05,
+       -3.19739635787678e-05,
+       0.0003940565597543642,
+       8.236099988759761e-05
+      ],
+      [
+       -1.4493416068689203e-05,
+       -6.971361278096918e-06,
+       8.236099988759761e-05,
+       1.8126326265592338e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.5386555603456764,
+       0.0460790404225293,
+       0.003522055240788483,
+       0.0006441518252753625
+      ],
+      [
+       0.04607904042252922,
+       0.015996879353774918,
+       0.0014210650479452528,
+       0.00030983827902651527
+      ],
+      [
+       0.003522055240786676,
+       0.0014210650479452357,
+       0.9824863751220283,
+       -0.003660488883893227
+      ],
+      [
+       0.0006441518252750757,
+       0.0003098382790265297,
+       -0.003660488883893227,
+       0.9991943854993071
+      ]
+     ],
+     "singular_values": [
+      160.48760660512866,
+      7.334881790568113,
+      1.0892828895077413,
+      0.11004117205364349
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999611760125491,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9817519882776156,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.5426558515065161,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.011964184524106589,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln zeta",
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 3.144811414603663,
+      "dof": 1,
+      "p": 0.07616880538105379,
+      "outcome": "a point of this family fits all data",
+      "required_factor": {
+       "zeta": 0.9782705553830419,
+       "sigmaLi": 0.9739076223966406,
+       "epsEMC": 0.7738833084045248,
+       "sigmaEMC": 0.9746288328446797
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 6.058271984372514,
+      "dof": 5,
+      "p": 0.3005900339515791,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.09272133215483479,
+      "density_electrolyte": 0.0026491469650867386,
+      "rho_EMC": -0.017120093339114035,
+      "dh_vap_EMC": -0.7153311395038088,
+      "EMC_pairs": 1.637743504230431
+     },
+     "verdicts": {
+      "zeta": "not determined",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    },
+    "0.3": {
+     "ln_change": {
+      "zeta": {
+       "value": -0.020120421575272104,
+       "sd": 0.1275557247499505,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": -0.0031738587837992706,
+       "sd": 0.29208828265728276,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.2552313719197237,
+       "sd": 0.01999919575538397,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.025467481052508796,
+       "sd": 0.004287535019570264,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.9800806433452557,
+      "sigmaLi": 0.9968311725816351,
+      "epsEMC": 0.7747372247835115,
+      "sigmaEMC": 0.97485407967893
+     },
+     "covariance": [
+      [
+       0.016270462916485134,
+       -0.00607472399261393,
+       -0.00011672731034509516,
+       -2.115027119097223e-05
+      ],
+      [
+       -0.006074723992613914,
+       0.08531556486568072,
+       -0.00010814210559976508,
+       -2.4131335949931146e-05
+      ],
+      [
+       -0.00011672731034509878,
+       -0.00010814210559974518,
+       0.0003999678308621683,
+       8.359203776697415e-05
+      ],
+      [
+       -2.1150271190975193e-05,
+       -2.4131335949929594e-05,
+       8.35920377669742e-05,
+       1.8382956544041384e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.8192170787057207,
+       0.06749693325126589,
+       0.0012969701149455018,
+       0.0002350030132330248
+      ],
+      [
+       0.06749693325126571,
+       0.05204927927021419,
+       0.001201578951108501,
+       0.000268125954999235
+      ],
+      [
+       0.001296970114945542,
+       0.0012015789511082798,
+       0.9955559129904203,
+       -0.0009288004196330462
+      ],
+      [
+       0.0002350030132330577,
+       0.00026812595499921775,
+       -0.0009288004196330467,
+       0.9997957449272884
+      ]
+     ],
+     "singular_values": [
+      320.9747061669759,
+      14.6694701829531,
+      2.1719813749137633,
+      0.2199728918629676
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999902936898442,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9953745109421831,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.8250984767757872,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.04615473448582747,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 3.144811414603663,
+      "dof": 1,
+      "p": 0.07616880538105379,
+      "outcome": "a point of this family fits all data",
+      "required_factor": {
+       "zeta": 0.978270555383045,
+       "sigmaLi": 0.9739076223966052,
+       "epsEMC": 0.7738833084045247,
+       "sigmaEMC": 0.9746288328446797
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 3.884866403771446,
+      "dof": 5,
+      "p": 0.566108750954065,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.036489467101926,
+      "density_electrolyte": 0.008956696074290425,
+      "rho_EMC": -0.014665859999181317,
+      "dh_vap_EMC": -0.5548218750684115,
+      "EMC_pairs": 1.6851633392516863
+     },
+     "verdicts": {
+      "zeta": "determined, no change resolved",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    },
+    "0.6": {
+     "ln_change": {
+      "zeta": {
+       "value": -0.022617078452005956,
+       "sd": 0.1424328647562709,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaLi": {
+       "value": -0.00620082336400387,
+       "sd": 0.5472573523492961,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "epsEMC": {
+       "value": -0.2560751465196137,
+       "sd": 0.020044896624349627,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      },
+      "sigmaEMC": {
+       "value": -0.025644554826488003,
+       "sd": 0.004296970431782397,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json",
+        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+       ]
+      }
+     },
+     "required_factor": {
+      "zeta": 0.9776367702929734,
+      "sigmaLi": 0.9938183620655558,
+      "epsEMC": 0.7740837969033416,
+      "sigmaEMC": 0.9746814738703943
+     },
+     "covariance": [
+      [
+       0.020287120962678155,
+       -0.02455122062091683,
+       -0.00011461298346916833,
+       -1.9846361543918785e-05
+      ],
+      [
+       -0.0245512206209168,
+       0.2994906097003616,
+       -0.0003552811801341121,
+       -8.026450169995013e-05
+      ],
+      [
+       -0.00011461298346916336,
+       -0.00035528118013433143,
+       0.00040179788068086305,
+       8.397658794679677e-05
+      ],
+      [
+       -1.9846361543907435e-05,
+       -8.026450169988867e-05,
+       8.397658794679677e-05,
+       1.8463954891612195e-05
+      ]
+     ],
+     "resolution": [
+      [
+       0.9436468862147829,
+       0.06819783505810231,
+       0.0003183693985254676,
+       5.512878206644107e-05
+      ],
+      [
+       0.06819783505810222,
+       0.1680816397212177,
+       0.0009868921670392002,
+       0.00022295694916652813
+      ],
+      [
+       0.0003183693985254538,
+       0.0009868921670398096,
+       0.9988838947758865,
+       -0.00023326829985221325
+      ],
+      [
+       5.512878206640954e-05,
+       0.00022295694916635742,
+       -0.00023326829985221325,
+       0.9999487112364122
+      ]
+     ],
+     "singular_values": [
+      641.9491410429962,
+      29.338783103926325,
+      4.3404108557582415,
+      0.43988815920596275
+     ],
+     "combinations": [
+      {
+       "resolved_share": 0.9999975734027451,
+       "combination": "+0.98 ln sigmaEMC -0.21 ln epsEMC"
+      },
+      {
+       "resolved_share": 0.9988395897544361,
+       "combination": "+0.98 ln epsEMC +0.21 ln sigmaEMC"
+      },
+      {
+       "resolved_share": 0.949594656347955,
+       "combination": "+1.00 ln zeta"
+      },
+      {
+       "resolved_share": 0.16212931244315817,
+       "combination": "+1.00 ln sigmaLi"
+      }
+     ],
+     "unresolved": [
+      "+1.00 ln sigmaLi"
+     ],
+     "chi2": {
+      "value": 3.144811414603665,
+      "dof": 1,
+      "p": 0.07616880538105379,
+      "outcome": "a point of this family fits all data",
+      "required_factor": {
+       "zeta": 0.9782705553830454,
+       "sigmaLi": 0.9739076223966019,
+       "epsEMC": 0.7738833084045246,
+       "sigmaEMC": 0.9746288328446797
+      },
+      "meaning": "without the prior: a change of any size; degrees of freedom are the data minus the knobs they determine"
+     },
+     "chi2_with_prior": {
+      "value": 3.3308132656400273,
+      "dof": 5,
+      "p": 0.6491275906174053,
+      "meaning": "secondary: data misfit plus prior term, which hides a misfit"
+     },
+     "misfit_in_sd": {
+      "kappa_electrolyte": 0.013722024325489017,
+      "density_electrolyte": 0.011759958915915128,
+      "rho_EMC": -0.014242421413916101,
+      "dh_vap_EMC": -0.5145770415733386,
+      "EMC_pairs": 1.697051460304823
+     },
+     "verdicts": {
+      "zeta": "determined, no change resolved",
+      "sigmaLi": "not determined",
+      "epsEMC": "implicated",
+      "sigmaEMC": "implicated"
+     }
+    }
+   }
+  },
+  "r5": {
+   "electrolyte_only": {
+    "zeta": "not determined",
+    "sigmaLi": "not determined",
+    "epsEMC": "not determined",
+    "sigmaEMC": "determined, no change resolved"
+   },
+   "neat_EMC_only": {
+    "zeta": "not determined",
+    "sigmaLi": "not determined",
+    "epsEMC": "implicated",
+    "sigmaEMC": "implicated"
+   },
+   "both": {
+    "zeta": "prior-dependent",
+    "sigmaLi": "not determined",
+    "epsEMC": "implicated",
+    "sigmaEMC": "implicated"
+   },
+   "both_and_pairs": {
+    "zeta": "prior-dependent",
+    "sigmaLi": "not determined",
+    "epsEMC": "implicated",
+    "sigmaEMC": "implicated"
+   }
+  },
+  "r5_note": "for electrolyte data alone, the verdict on sigmaEMC rests on its assumed effect on the density",
+  "pair_test": {
+   "with the band": {
+    "chi2": 3.144811414603663,
+    "dof": 1,
+    "p": 0.07616880538105379,
+    "outcome": "a point of this family fits all data"
+   },
+   "0.009": {
+    "chi2": 1.2185746704764744,
+    "dof": 1,
+    "p": 0.269640554967582,
+    "outcome": "a point of this family fits all data"
+   },
+   "0.081": {
+    "chi2": 8.465757780511082,
+    "dof": 1,
+    "p": 0.0036189445428031226,
+    "outcome": "no force field in this family fits all data"
+   }
+  },
+  "zeta_variants": {
+   "curvature allowed, 1 M density at face value": {
+    "by_prior_width": {
+     "0.15": {
+      "ln_change": {
+       "value": -0.01616437659052392,
+       "sd": 0.07948060535709582,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "verdict": "not determined"
+     },
+     "0.3": {
+      "ln_change": {
+       "value": -0.02165710080752581,
+       "sd": 0.09077600181052972,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "verdict": "determined, no change resolved"
+     },
+     "0.6": {
+      "ln_change": {
+       "value": -0.023068542177711843,
+       "sd": 0.09646711894293307,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "verdict": "determined, no change resolved"
+     }
+    },
+    "outcome": "prior-dependent"
+   },
+   "no allowance at all": {
+    "by_prior_width": {
+     "0.15": {
+      "ln_change": {
        "value": -0.018946314442583767,
        "sd": 0.058360828715142005,
        "unit": "ln(scale factor)",
@@ -2735,183 +4352,10 @@
         "studies/2026-12-07_sc7-step1a/result/step1a.json"
        ]
       },
-      "sigmaLi": {
-       "value": -0.0005938739909089326,
-       "sd": 0.14199886721131363,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.2616776671862298,
-       "sd": 0.020181577263253248,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.026809756306234854,
-       "sd": 0.00430688502769186,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      }
+      "verdict": "determined, no change resolved"
      },
-     "required_factor": {
-      "zeta": 0.9812320388177663,
-      "sigmaLi": 0.9994063023173463,
-      "epsEMC": 0.7697591023408686,
-      "sigmaEMC": 0.973546434977677
-     },
-     "covariance": [
-      [
-       0.0034059863283181432,
-       -0.0007525471216675364,
-       -4.670867844845648e-05,
-       -4.990075613206348e-06
-      ],
-      [
-       -0.0007525471216675287,
-       0.02016367828929628,
-       -0.00023442786984231813,
-       -5.2770094730525315e-05
-      ],
-      [
-       -4.670867844846097e-05,
-       -0.00023442786984231422,
-       0.00040729606083266044,
-       8.477270833873067e-05
-      ],
-      [
-       -4.990075613209579e-06,
-       -5.2770094730524394e-05,
-       8.47727083387307e-05,
-       1.8549258641756312e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.8486228298525269,
-       0.033446538740779394,
-       0.0020759412643758437,
-       0.00022178113836472657
-      ],
-      [
-       0.033446538740779054,
-       0.1038365204757209,
-       0.010419016437436361,
-       0.002345337543578903
-      ],
-      [
-       0.002075941264376043,
-       0.010419016437436188,
-       0.9818979528518818,
-       -0.0037676759261658075
-      ],
-      [
-       0.00022178113836487018,
-       0.002345337543578862,
-       -0.003767675926165809,
-       0.9991755885048108
-      ]
-     ],
-     "singular_values": [
-      161.68359601284462,
-      7.241862669908919,
-      2.381147096490475,
-      0.33741154985877975
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999617482360066,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9812890269720896,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.8500718492084286,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.10221026726841391,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 3.1554037079283206,
-      "dof": 4,
-      "p": 0.53216397882201,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 0.0,
-      "dof": 0,
-      "p": null,
-      "required_factor": {
-       "zeta": 0.9774479680942477,
-       "sigmaLi": 1.0294616871442974,
-       "epsEMC": 0.7657734821788472,
-       "sigmaEMC": 0.9724843682391334
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": 0.04401249641954291,
-      "density_electrolyte": -0.03290275447591283,
-      "rho_EMC": -0.00040828646935084313,
-      "dh_vap_EMC": -0.24766083211997553
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
-     }
-    },
-    "0.3": {
-     "ln_change": {
-      "zeta": {
+     "0.3": {
+      "ln_change": {
        "value": -0.021074860500462034,
        "sd": 0.06328762533058636,
        "unit": "ln(scale factor)",
@@ -2930,183 +4374,10 @@
         "studies/2026-12-07_sc7-step1a/result/step1a.json"
        ]
       },
-      "sigmaLi": {
-       "value": 0.00623917141879934,
-       "sd": 0.24886526897020197,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.2653755847462725,
-       "sd": 0.020471277597087775,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.02758442839517656,
-       "sd": 0.004370571842385562,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      }
+      "verdict": "determined, no change resolved"
      },
-     "required_factor": {
-      "zeta": 0.9791456624914594,
-      "sigmaLi": 1.0062586755909884,
-      "epsEMC": 0.7669178532295536,
-      "sigmaEMC": 0.9727925477726007
-     },
-     "covariance": [
-      [
-       0.004005323519984677,
-       -0.002518955852425203,
-       -3.1100590850108095e-05,
-       -7.532689967583863e-07
-      ],
-      [
-       -0.0025189558524251745,
-       0.06193392209961097,
-       -0.0007173205419208493,
-       -0.0001617798762632425
-      ],
-      [
-       -3.1100590850114234e-05,
-       -0.0007173205419208023,
-       0.00041907320645702786,
-       8.73196002119676e-05
-      ],
-      [
-       -7.53268996761514e-07,
-       -0.0001617798762632368,
-       8.731960021196763e-05,
-       1.9101898229453526e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.9554964053335036,
-       0.027988398360280036,
-       0.00034556212055675663,
-       8.369655519537627e-06
-      ],
-      [
-       0.027988398360279717,
-       0.3118453100043226,
-       0.007970228243564992,
-       0.0017975541807026944
-      ],
-      [
-       0.0003455621205568248,
-       0.00797022824356447,
-       0.9953436310393664,
-       -0.0009702177801329734
-      ],
-      [
-       8.369655519572377e-06,
-       0.0017975541807026313,
-       -0.0009702177801329737,
-       0.9997877566863395
-      ]
-     ],
-     "singular_values": [
-      323.3431670479973,
-      14.475780424005322,
-      4.700418669006683,
-      0.6711162121512368
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999904353634769,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9952504941371607,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.956698588990998,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.31053358457189917,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 0.8028001578347085,
-      "dof": 4,
-      "p": 0.9380722703618366,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 0.0,
-      "dof": 0,
-      "p": null,
-      "required_factor": {
-       "zeta": 0.9774479680942476,
-       "sigmaLi": 1.0294616871442954,
-       "epsEMC": 0.7657734821788471,
-       "sigmaEMC": 0.9724843682391335
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": -0.003574543160234413,
-      "density_electrolyte": -0.03673114614618481,
-      "rho_EMC": 0.0028799318039832737,
-      "dh_vap_EMC": -0.07132358954437236
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
-     }
-    },
-    "0.6": {
-     "ln_change": {
-      "zeta": {
+     "0.6": {
+      "ln_change": {
        "value": -0.02210669552146566,
        "sd": 0.06550361853194803,
        "unit": "ln(scale factor)",
@@ -3125,1068 +4396,10 @@
         "studies/2026-12-07_sc7-step1a/result/step1a.json"
        ]
       },
-      "sigmaLi": {
-       "value": 0.01720269071318639,
-       "sd": 0.35851961587420084,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.26642357995380117,
-       "sd": 0.020725468260604393,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.02780582736072646,
-       "sd": 0.00442984291882507,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json"
-       ]
-      }
-     },
-     "required_factor": {
-      "zeta": 0.9781358667671258,
-      "sigmaLi": 1.0173515091314065,
-      "epsEMC": 0.7661145479983392,
-      "sigmaEMC": 0.9725771963490001
-     },
-     "covariance": [
-      [
-       0.004290724040778965,
-       -0.005342462259781724,
-       3.2886339319025495e-07,
-       6.5569072944520795e-06
-      ],
-      [
-       -0.005342462259781684,
-       0.12853631496658452,
-       -0.001486122827141566,
-       -0.00033536150320460977
-      ],
-      [
-       3.2886339319420133e-07,
-       -0.0014861228271414628,
-       0.00042954503462132006,
-       8.965514931399695e-05
-      ],
-      [
-       6.556907294448504e-06,
-       -0.00033536150320459285,
-       8.965514931399699e-05,
-       1.9623508285464616e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.9880813221089473,
-       0.014840172943838123,
-       -9.13509425528486e-07,
-       -1.8213631373477998e-05
-      ],
-      [
-       0.014840172943838012,
-       0.6429546806483764,
-       0.004128118964282128,
-       0.0009315597311239161
-      ],
-      [
-       -9.135094255394482e-07,
-       0.004128118964281841,
-       0.9988068193482741,
-       -0.0002490420814277693
-      ],
-      [
-       -1.8213631373468068e-05,
-       0.0009315597311238691,
-       -0.0002490420814277694,
-       0.9999454902547626
-      ]
-     ],
-     "singular_values": [
-      646.6715841478755,
-      28.94658035442543,
-      9.360253092774055,
-      1.339919968659986
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999976087146344,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9988079692228913,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.9887151444900201,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.6422675899328142,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 0.20244372860503765,
-      "dof": 4,
-      "p": 0.9952099936123039,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 0.0,
-      "dof": 0,
-      "p": null,
-      "required_factor": {
-       "zeta": 0.9774479680942479,
-       "sigmaLi": 1.0294616871442916,
-       "epsEMC": 0.7657734821788472,
-       "sigmaEMC": 0.9724843682391335
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": -0.007152750708789715,
-      "density_electrolyte": -0.02027191731782678,
-      "rho_EMC": 0.0018707929872675767,
-      "dh_vap_EMC": -0.021296058354176018
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
-     }
-    }
-   },
-   "both_and_pairs": {
-    "0.15": {
-     "ln_change": {
-      "zeta": {
-       "value": -0.02034237067794788,
-       "sd": 0.056805135151222735,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaLi": {
-       "value": -0.006222073209715372,
-       "sd": 0.14174440932096813,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.2522667847092237,
-       "sd": 0.019398698767517757,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.024851280086400536,
-       "sd": 0.004147681707504796,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      }
-     },
-     "required_factor": {
-      "zeta": 0.9798631394642038,
-      "sigmaLi": 0.9937972438030774,
-      "epsEMC": 0.7770374087148852,
-      "sigmaEMC": 0.9754549708204804
-     },
-     "covariance": [
-      [
-       0.003226823379548681,
-       -0.0008179790496597632,
-       -4.8854183560342514e-05,
-       -5.49364097242258e-06
-      ],
-      [
-       -0.0008179790496597632,
-       0.02009147757375016,
-       -0.0002225717928777513,
-       -5.0393850413253106e-05
-      ],
-      [
-       -4.8854183560330385e-05,
-       -0.00022257179287775647,
-       0.0003763095138728949,
-       7.831490052874886e-05
-      ],
-      [
-       -5.493640972423824e-06,
-       -5.039385041325327e-05,
-       7.831490052874886e-05,
-       1.7203263546769905e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.8565856275756142,
-       0.03635462442932281,
-       0.002171297047126334,
-       0.0002441618209965591
-      ],
-      [
-       0.03635462442932281,
-       0.1070454411666596,
-       0.009892079683455613,
-       0.0022397266850334714
-      ],
-      [
-       0.002171297047125795,
-       0.009892079683455844,
-       0.9832751327167603,
-       -0.0034806622457221716
-      ],
-      [
-       0.0002441618209966144,
-       0.0022397266850334788,
-       -0.0034806622457221716,
-       0.9992354105090324
-      ]
-     ],
-     "singular_values": [
-      161.7143518778037,
-      7.541382697900403,
-      2.4610040926018053,
-      0.34283063751599324
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999617627839946,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9827206218463591,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.8582875123064767,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.10517171503123644,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 6.074351639220975,
-      "dof": 5,
-      "p": 0.2990512775837575,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 3.1448114146036654,
-      "dof": 1,
-      "p": 0.07616880538105378,
-      "required_factor": {
-       "zeta": 0.9782705553830444,
-       "sigmaLi": 0.9739076223966169,
-       "epsEMC": 0.7738833084045245,
-       "sigmaEMC": 0.9746288328446802
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": 0.09465722209933053,
-      "density_electrolyte": 0.053802249928576,
-      "rho_EMC": -0.02237132374693189,
-      "dh_vap_EMC": -0.696050650901369,
-      "EMC_pairs": 1.643394635102971
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
+      "verdict": "determined, no change resolved"
      }
     },
-    "0.3": {
-     "ln_change": {
-      "zeta": {
-       "value": -0.021940542298952183,
-       "sd": 0.061440319325751495,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaLi": {
-       "value": -0.011074180890294341,
-       "sd": 0.24750981071063183,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.25541676192951296,
-       "sd": 0.019661407484995768,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.025509476333106067,
-       "sd": 0.004205750331231224,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      }
-     },
-     "required_factor": {
-      "zeta": 0.9782984006958393,
-      "sigmaLi": 0.9889869121245698,
-      "epsEMC": 0.7745936095546504,
-      "sigmaEMC": 0.9748131412679286
-     },
-     "covariance": [
-      [
-       0.0037749128388503126,
-       -0.002716784212285084,
-       -3.31921420355381e-05,
-       -1.2568544378250228e-06
-      ],
-      [
-       -0.002716784212285093,
-       0.06126110639801279,
-       -0.0006757845789762921,
-       -0.0001533670170133046
-      ],
-      [
-       -3.319214203553027e-05,
-       -0.0006757845789763145,
-       0.0003865709442910476,
-       8.054164399967784e-05
-      ],
-      [
-       -1.2568544378241143e-06,
-       -0.0001533670170133098,
-       8.054164399967784e-05,
-       1.7688335848651553e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.9580565240127743,
-       0.030186491247612045,
-       0.00036880157817264554,
-       1.396504930916692e-05
-      ],
-      [
-       0.030186491247612145,
-       0.31932104002208006,
-       0.007508717544181023,
-       0.0017040779668144955
-      ],
-      [
-       0.0003688015781725586,
-       0.007508717544181273,
-       0.995704767285655,
-       -0.000894907155551976
-      ],
-      [
-       1.3965049309156826e-05,
-       0.0017040779668145534,
-       -0.000894907155551976,
-       0.999803462935015
-      ]
-     ],
-     "singular_values": [
-      323.40793730925174,
-      15.075695610551875,
-      4.865204919709051,
-      0.6825458250368005
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999904391941562,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9956193494727923,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.9594652968578321,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.3178107087307429,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 3.8881715392320935,
-      "dof": 5,
-      "p": 0.565626389746003,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 3.1448114146036654,
-      "dof": 1,
-      "p": 0.07616880538105378,
-      "required_factor": {
-       "zeta": 0.9782705553830443,
-       "sigmaLi": 0.9739076223966119,
-       "epsEMC": 0.7738833084045246,
-       "sigmaEMC": 0.9746288328446802
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": 0.03562080259035606,
-      "density_electrolyte": 0.03180278651883565,
-      "rho_EMC": -0.01780425703707443,
-      "dh_vap_EMC": -0.5458907428414169,
-      "EMC_pairs": 1.6877753388054817
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
-     }
-    },
-    "0.6": {
-     "ln_change": {
-      "zeta": {
-       "value": -0.022141237677017457,
-       "sd": 0.0636608680756345,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaLi": {
-       "value": -0.018567994268567905,
-       "sd": 0.35444899623879805,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "epsEMC": {
-       "value": -0.25614825256009366,
-       "sd": 0.019892454196124874,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      },
-      "sigmaEMC": {
-       "value": -0.02566117155602183,
-       "sd": 0.004260141784484679,
-       "unit": "ln(scale factor)",
-       "sources": [
-        "docs/research/density-c-T/v4.json",
-        "docs/research/finite-size/v2.json",
-        "docs/research/summary_261125/data/scan.json",
-        "docs/research/trials/T3/t3_result.json",
-        "dougassa2014_table2_emc_vapour_pressure",
-        "goldberg2026_table3_emc_vapour_pressure",
-        "goldberg2026_table4_antoine_emc",
-        "landesfeind2019_density_fit_ec_emc_3_7",
-        "landesfeind2019_kappa_eq15_ec_emc",
-        "oh2018_table1_emc_density_nd",
-        "studies/2026-12-07_sc7-step1a/result/solve.json",
-        "studies/2026-12-07_sc7-step1a/result/step1a.json",
-        "studies/2026-12-21_m1-emc-pairs-qm/result.json"
-       ]
-      }
-     },
-     "required_factor": {
-      "zeta": 0.978102080429395,
-      "sigmaLi": 0.9816033289222819,
-      "epsEMC": 0.7740272087704426,
-      "sigmaEMC": 0.974665277986523
-     },
-     "covariance": [
-      [
-       0.0040527061241433385,
-       -0.005701225879275655,
-       -1.7957031853744426e-06,
-       6.079067950889206e-06
-      ],
-      [
-       -0.0057012258792756105,
-       0.1256340909346915,
-       -0.0013840883529574065,
-       -0.00031433001824955777
-      ],
-      [
-       -1.7957031853832179e-06,
-       -0.0013840883529574932,
-       0.00039570973394492605,
-       8.259144110488991e-05
-      ],
-      [
-       6.079067950886872e-06,
-       -0.00031433001824957235,
-       8.259144110488993e-05,
-       1.8148808023912303e-05
-      ]
-     ],
-     "resolution": [
-      [
-       0.9887424829884908,
-       0.015836738553543485,
-       4.988064403817896e-06,
-       -1.6886299863581127e-05
-      ],
-      [
-       0.015836738553543363,
-       0.6510164140703014,
-       0.0038446898693261294,
-       0.0008731389395821049
-      ],
-      [
-       4.988064403842272e-06,
-       0.00384468986932637,
-       0.9989008062945974,
-       -0.00022942066973580532
-      ],
-      [
-       -1.6886299863574645e-05,
-       0.0008731389395821455,
-       -0.00022942066973580537,
-       0.999949586644378
-      ]
-     ],
-     "singular_values": [
-      646.8051522913107,
-      30.147600163565535,
-      9.698206478148341,
-      1.3634622300644355
-     ],
-     "combinations": [
-      {
-       "resolved_share": 0.9999976097021522,
-       "combination": "+0.98 ln sigmaEMC -0.20 ln epsEMC"
-      },
-      {
-       "resolved_share": 0.9989009513092731,
-       "combination": "+0.98 ln epsEMC +0.20 ln sigmaEMC"
-      },
-      {
-       "resolved_share": 0.9894797979863704,
-       "combination": "+1.00 ln zeta"
-      },
-      {
-       "resolved_share": 0.6502309309999713,
-       "combination": "+1.00 ln sigmaLi"
-      }
-     ],
-     "unresolved": [
-      "+1.00 ln sigmaLi"
-     ],
-     "chi2": {
-      "value": 3.331745727166193,
-      "dof": 5,
-      "p": 0.6489850435828928,
-      "meaning": "data misfit plus prior: can a change of the assumed size fit all data"
-     },
-     "chi2_without_prior": {
-      "value": 3.144811414603664,
-      "dof": 1,
-      "p": 0.07616880538105385,
-      "required_factor": {
-       "zeta": 0.9782705553830436,
-       "sigmaLi": 0.9739076223966224,
-       "epsEMC": 0.7738833084045245,
-       "sigmaEMC": 0.9746288328446802
-      },
-      "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing"
-     },
-     "misfit_in_sd": {
-      "kappa_electrolyte": 0.013164913786552556,
-      "density_electrolyte": 0.015358321951902813,
-      "rho_EMC": -0.015539058715587759,
-      "dh_vap_EMC": -0.5110535488999195,
-      "EMC_pairs": 1.6980814669666193
-     },
-     "verdicts": {
-      "zeta": "determined, no change needed",
-      "sigmaLi": "not determined",
-      "epsEMC": "implicated",
-      "sigmaEMC": "implicated"
-     }
-    }
-   }
-  },
-  "r5": {
-   "electrolyte_only": {
-    "zeta": "not determined",
-    "sigmaLi": "not determined",
-    "epsEMC": "not determined",
-    "sigmaEMC": "determined, no change needed"
-   },
-   "neat_EMC_only": {
-    "zeta": "not determined",
-    "sigmaLi": "not determined",
-    "epsEMC": "implicated",
-    "sigmaEMC": "implicated"
-   },
-   "both": {
-    "zeta": "determined, no change needed",
-    "sigmaLi": "not determined",
-    "epsEMC": "implicated",
-    "sigmaEMC": "implicated"
-   },
-   "both_and_pairs": {
-    "zeta": "determined, no change needed",
-    "sigmaLi": "not determined",
-    "epsEMC": "implicated",
-    "sigmaEMC": "implicated"
-   }
-  },
-  "curvature_allowed": {
-   "0.15": {
-    "ln_change": {
-     "zeta": {
-      "value": -0.01616437659052392,
-      "sd": 0.07948060535709582,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaLi": {
-      "value": 0.0010548952799742904,
-      "sd": 0.1455513126177609,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "epsEMC": {
-      "value": -0.26151566768447543,
-      "sd": 0.02042442565927241,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaEMC": {
-      "value": -0.026773949527747216,
-      "sd": 0.004362452634727557,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     }
-    },
-    "verdicts": {
-     "zeta": "not determined",
-     "sigmaLi": "not determined",
-     "epsEMC": "implicated",
-     "sigmaEMC": "implicated"
-    }
-   },
-   "0.3": {
-    "ln_change": {
-     "zeta": {
-      "value": -0.02165710080752581,
-      "sd": 0.09077600181052972,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaLi": {
-      "value": 0.00531239709663326,
-      "sd": 0.2695492512758516,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "epsEMC": {
-      "value": -0.26539907785565664,
-      "sd": 0.02063888493041716,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaEMC": {
-      "value": -0.027589690449830118,
-      "sd": 0.00440994046983771,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     }
-    },
-    "verdicts": {
-     "zeta": "determined, no change needed",
-     "sigmaLi": "not determined",
-     "epsEMC": "implicated",
-     "sigmaEMC": "implicated"
-    }
-   },
-   "0.6": {
-    "ln_change": {
-     "zeta": {
-      "value": -0.023068542177711843,
-      "sd": 0.09646711894293307,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaLi": {
-      "value": 0.01396495036659783,
-      "sd": 0.4305319353963506,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "epsEMC": {
-      "value": -0.2664442816130511,
-      "sd": 0.02078143345984153,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     },
-     "sigmaEMC": {
-      "value": -0.02781048276628047,
-      "sd": 0.004443082559447377,
-      "unit": "ln(scale factor)",
-      "sources": [
-       "docs/research/density-c-T/v4.json",
-       "docs/research/finite-size/v2.json",
-       "docs/research/summary_261125/data/scan.json",
-       "docs/research/trials/T3/t3_result.json",
-       "dougassa2014_table2_emc_vapour_pressure",
-       "goldberg2026_table3_emc_vapour_pressure",
-       "goldberg2026_table4_antoine_emc",
-       "landesfeind2019_density_fit_ec_emc_3_7",
-       "landesfeind2019_kappa_eq15_ec_emc",
-       "oh2018_table1_emc_density_nd",
-       "studies/2026-12-07_sc7-step1a/result/solve.json",
-       "studies/2026-12-07_sc7-step1a/result/step1a.json"
-      ]
-     }
-    },
-    "verdicts": {
-     "zeta": "determined, no change needed",
-     "sigmaLi": "not determined",
-     "epsEMC": "implicated",
-     "sigmaEMC": "implicated"
-    }
+    "outcome": "determined, no change resolved"
    }
   }
  },
@@ -4196,50 +4409,53 @@
     "0.15": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.67,
-      "sigmaLi": 0.6875,
-      "epsEMC": 0.6905,
-      "sigmaEMC": 0.6795
+      "zeta": 0.68,
+      "sigmaLi": 0.6885,
+      "epsEMC": 0.6965,
+      "sigmaEMC": 0.671
      },
      "mean_error": {
-      "zeta": -0.0012087220658370712,
-      "sigmaLi": 0.0024223140391986067,
-      "epsEMC": -0.0036398404354269997,
-      "sigmaEMC": 0.0002467261194855597
+      "zeta": -0.0003530561009752333,
+      "sigmaLi": 0.0025906309796096334,
+      "epsEMC": -0.0029046214495870412,
+      "sigmaEMC": 0.0006427192713586941
      },
-     "rejected_at_5_percent": 0.0625
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.064
     },
     "0.3": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.6715,
-      "sigmaLi": 0.6565,
-      "epsEMC": 0.6615,
-      "sigmaEMC": 0.676
+      "zeta": 0.6685,
+      "sigmaLi": 0.655,
+      "epsEMC": 0.6675,
+      "sigmaEMC": 0.6805
      },
      "mean_error": {
-      "zeta": -0.008476851373890237,
-      "sigmaLi": 0.0025870296236732613,
-      "epsEMC": -0.012130496837241054,
-      "sigmaEMC": -0.0019916440186113233
+      "zeta": -0.008967697072185012,
+      "sigmaLi": 0.0025015525895645016,
+      "epsEMC": -0.01259145883648962,
+      "sigmaEMC": -0.0017523164791140948
      },
-     "rejected_at_5_percent": 0.053
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0505
     },
     "0.6": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.681,
-      "sigmaLi": 0.6915,
-      "epsEMC": 0.6825,
-      "sigmaEMC": 0.6795
+      "zeta": 0.68,
+      "sigmaLi": 0.691,
+      "epsEMC": 0.687,
+      "sigmaEMC": 0.6835
      },
      "mean_error": {
-      "zeta": -0.0017932886386579916,
-      "sigmaLi": 0.004362742805118449,
-      "epsEMC": -0.008465576658385897,
-      "sigmaEMC": 0.0004880037543912639
+      "zeta": -0.00016608648226168455,
+      "sigmaLi": 0.004672539307260762,
+      "epsEMC": -0.007031006661269261,
+      "sigmaEMC": 0.0008077674179809188
      },
-     "rejected_at_5_percent": 0.044
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.044
     }
    },
    "neat_EMC_only": {
@@ -4257,7 +4473,8 @@
       "epsEMC": 0.00044547032912120864,
       "sigmaEMC": 7.807896079398744e-05
      },
-     "rejected_at_5_percent": 0.0485
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0485
     },
     "0.3": {
      "cases": 2000,
@@ -4273,7 +4490,8 @@
       "epsEMC": 0.00034842873876061276,
       "sigmaEMC": 8.818669422671775e-05
      },
-     "rejected_at_5_percent": 0.0425
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0425
     },
     "0.6": {
      "cases": 2000,
@@ -4289,200 +4507,212 @@
       "epsEMC": 0.00034842431310384,
       "sigmaEMC": 0.00010266610105695264
      },
-     "rejected_at_5_percent": 0.042
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.042
     }
    },
    "both": {
     "0.15": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.6865,
-      "sigmaLi": 0.687,
-      "epsEMC": 0.684,
-      "sigmaEMC": 0.6865
+      "zeta": 0.6975,
+      "sigmaLi": 0.6865,
+      "epsEMC": 0.69,
+      "sigmaEMC": 0.685
      },
      "mean_error": {
-      "zeta": 0.001607498983482922,
-      "sigmaLi": -0.0023302001402855425,
-      "epsEMC": -6.31757215332117e-05,
-      "sigmaEMC": -7.690514069331715e-06
+      "zeta": 0.002911853808465512,
+      "sigmaLi": -0.002175187207303129,
+      "epsEMC": -4.953819920247608e-05,
+      "sigmaEMC": -4.988271857762238e-06
      },
-     "rejected_at_5_percent": 0.048
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0545
     },
     "0.3": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.674,
-      "sigmaLi": 0.6775,
-      "epsEMC": 0.6905,
-      "sigmaEMC": 0.683
+      "zeta": 0.6845,
+      "sigmaLi": 0.6725,
+      "epsEMC": 0.692,
+      "sigmaEMC": 0.688
      },
      "mean_error": {
-      "zeta": -0.006687367645963735,
-      "sigmaLi": 0.0008918240859215443,
-      "epsEMC": -0.0004895540843969033,
-      "sigmaEMC": -0.00010203006049994289
+      "zeta": -0.006516186464019643,
+      "sigmaLi": -0.0004233010526189932,
+      "epsEMC": -0.0005232786345191363,
+      "sigmaEMC": -0.0001096571915079361
      },
-     "rejected_at_5_percent": 0.048
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0465
     },
     "0.6": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.6635,
-      "sigmaLi": 0.686,
-      "epsEMC": 0.689,
+      "zeta": 0.6885,
+      "sigmaLi": 0.682,
+      "epsEMC": 0.6905,
       "sigmaEMC": 0.693
      },
      "mean_error": {
-      "zeta": -0.009075227310797473,
-      "sigmaLi": -0.007308022490278976,
-      "epsEMC": 0.0005147860885184913,
-      "sigmaEMC": 0.00011386879585213875
+      "zeta": -0.009642362206325795,
+      "sigmaLi": -0.010406181421190411,
+      "epsEMC": 0.0004949424908630976,
+      "sigmaEMC": 0.00010939988496128909
      },
-     "rejected_at_5_percent": 0.0435
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.046
     }
    },
    "both_and_pairs": {
     "0.15": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.65,
+      "zeta": 0.663,
       "sigmaLi": 0.6845,
-      "epsEMC": 0.684,
-      "sigmaEMC": 0.692
+      "epsEMC": 0.683,
+      "sigmaEMC": 0.6935
      },
      "mean_error": {
-      "zeta": 0.0006495968466146404,
-      "sigmaLi": -0.000399719310670645,
-      "epsEMC": -0.0005909349724112252,
-      "sigmaEMC": -0.00011831719733296208
+      "zeta": -0.00014622967475337847,
+      "sigmaLi": -0.00042991951193104325,
+      "epsEMC": -0.0005926201137346938,
+      "sigmaEMC": -0.00011846849011248687
      },
-     "rejected_at_5_percent": 0.041
+     "rejected_by_R6": 0.046,
+     "rejected_with_prior_term": 0.045
     },
     "0.3": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.662,
-      "sigmaLi": 0.683,
+      "zeta": 0.6805,
+      "sigmaLi": 0.6725,
       "epsEMC": 0.663,
-      "sigmaEMC": 0.6635
+      "sigmaEMC": 0.6665
      },
      "mean_error": {
-      "zeta": 0.0025303429154589796,
-      "sigmaLi": -0.0034043183347152966,
-      "epsEMC": -0.0006246137134735878,
-      "sigmaEMC": -0.00014518225864597166
+      "zeta": 0.001416825477502715,
+      "sigmaLi": -0.0037779520754440033,
+      "epsEMC": -0.0006330146408760542,
+      "sigmaEMC": -0.0001470101084171799
      },
-     "rejected_at_5_percent": 0.0515
+     "rejected_by_R6": 0.0505,
+     "rejected_with_prior_term": 0.0555
     },
     "0.6": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.664,
-      "sigmaLi": 0.6825,
-      "epsEMC": 0.7035,
-      "sigmaEMC": 0.7035
+      "zeta": 0.6725,
+      "sigmaLi": 0.6775,
+      "epsEMC": 0.704,
+      "sigmaEMC": 0.7005
      },
      "mean_error": {
-      "zeta": -0.0028714673791605996,
-      "sigmaLi": 0.0010939377751514818,
-      "epsEMC": -0.0003257073284347254,
-      "sigmaEMC": -7.944638268208562e-05
+      "zeta": 0.001094590425706129,
+      "sigmaLi": -0.0038166202168124466,
+      "epsEMC": -0.0003550734631528749,
+      "sigmaEMC": -8.618999174573974e-05
      },
-     "rejected_at_5_percent": 0.0405
+     "rejected_by_R6": 0.0495,
+     "rejected_with_prior_term": 0.0445
     }
    },
    "both, at the measured neat EMC": {
     "0.15": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.66,
-      "sigmaLi": 0.68,
-      "epsEMC": 0.6855,
-      "sigmaEMC": 0.681
+      "zeta": 0.662,
+      "sigmaLi": 0.677,
+      "epsEMC": 0.6835,
+      "sigmaEMC": 0.676
      },
      "mean_error": {
-      "zeta": 0.002484274407608538,
-      "sigmaLi": -0.0020738876608634095,
-      "epsEMC": -3.614146569946822e-05,
-      "sigmaEMC": 1.1308978221049228e-06
+      "zeta": 0.0034755019982693606,
+      "sigmaLi": -0.0033995887293594663,
+      "epsEMC": -0.00017132213850735664,
+      "sigmaEMC": -2.971503912154325e-05
      },
-     "rejected_at_5_percent": 0.039
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0385
     },
     "0.3": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.6495,
-      "sigmaLi": 0.706,
-      "epsEMC": 0.674,
-      "sigmaEMC": 0.6625
+      "zeta": 0.667,
+      "sigmaLi": 0.694,
+      "epsEMC": 0.677,
+      "sigmaEMC": 0.6585
      },
      "mean_error": {
-      "zeta": -0.0021343597784090206,
-      "sigmaLi": -0.0041299560331547166,
-      "epsEMC": 0.000736928662417408,
-      "sigmaEMC": 0.000188133586193701
+      "zeta": -0.005119660869872592,
+      "sigmaLi": -0.005938304436958682,
+      "epsEMC": 0.0006918057651452538,
+      "sigmaEMC": 0.00017816293134413112
      },
-     "rejected_at_5_percent": 0.0085
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.0115
     },
     "0.6": {
      "cases": 2000,
      "inside_68": {
-      "zeta": 0.651,
-      "sigmaLi": 0.6885,
-      "epsEMC": 0.6955,
-      "sigmaEMC": 0.703
+      "zeta": 0.637,
+      "sigmaLi": 0.6875,
+      "epsEMC": 0.6945,
+      "sigmaEMC": 0.7055
      },
      "mean_error": {
-      "zeta": -0.0007809129105876113,
-      "sigmaLi": 0.006133954188737806,
-      "epsEMC": -0.00014105639759468244,
-      "sigmaEMC": -4.852004043082845e-06
+      "zeta": -0.0005635222352676322,
+      "sigmaLi": 0.003810941736723011,
+      "epsEMC": -0.00015599779521079324,
+      "sigmaEMC": -8.22865101656246e-06
      },
-     "rejected_at_5_percent": 0.009
+     "rejected_by_R6": null,
+     "rejected_with_prior_term": 0.012
     }
    }
   },
-  "lowest": 0.6495,
-  "highest": 0.706,
+  "lowest": 0.637,
+  "highest": 0.7055,
   "passed": true,
   "outside_the_family": {
    "kappa_electrolyte": {
     "extra_ln_gap": 0.8829831627704405,
     "cases": 2000,
     "inside_68": {
-     "zeta": 0.258,
-     "sigmaLi": 0.5225,
-     "epsEMC": 0.659,
-     "sigmaEMC": 0.6645
+     "zeta": 0.3775,
+     "sigmaLi": 0.674,
+     "epsEMC": 0.679,
+     "sigmaEMC": 0.678
     },
     "mean_error": {
-     "zeta": -0.12965646102009254,
-     "sigmaLi": -0.2121921554967928,
-     "epsEMC": -0.00594633538837558,
-     "sigmaEMC": -0.0013168452622350584
+     "zeta": -0.16270802206123666,
+     "sigmaLi": -0.04016261142701759,
+     "epsEMC": -0.0015307415439637557,
+     "sigmaEMC": -0.00031744074930138266
     },
-    "rejected_at_5_percent": 0.093
+    "rejected_by_R6": null,
+    "rejected_with_prior_term": 0.0335
    },
    "density_electrolyte": {
-    "extra_ln_gap": 0.03044847699993983,
+    "extra_ln_gap": 0.02821955053565497,
     "cases": 2000,
     "inside_68": {
-     "zeta": 0.0365,
-     "sigmaLi": 0.257,
-     "epsEMC": 0.621,
-     "sigmaEMC": 0.6225
+     "zeta": 0.6505,
+     "sigmaLi": 0.6515,
+     "epsEMC": 0.684,
+     "sigmaEMC": 0.6765
     },
     "mean_error": {
-     "zeta": 0.24015265831315816,
-     "sigmaLi": -0.4350376188765081,
-     "epsEMC": -0.010444134246116201,
-     "sigmaEMC": -0.002435573140388343
+     "zeta": 0.05936369978177588,
+     "sigmaLi": -0.07097855550500408,
+     "epsEMC": -0.0010565813123644715,
+     "sigmaEMC": -0.00030278264466580774
     },
-    "rejected_at_5_percent": 0.61
+    "rejected_by_R6": null,
+    "rejected_with_prior_term": 0.0805
    }
   },
-  "outside_note": "an extra gap that no knob causes, at the measured neat EMC: in kappa as large as the whole observed gap, in the electrolyte's density 5 SD",
+  "outside_note": "an extra gap that no knob causes, at the measured neat EMC: in kappa as large as the whole observed gap, in the density as large as M1's largest error over concentration",
   "limit": "the twins are log-linear like the inversion; they do not test that assumption"
  },
  "next_steps": {
@@ -4490,134 +4720,151 @@
   "data_set": "both",
   "prior_width": 0.3,
   "sd_before": {
-   "zeta": 0.06328762917437288,
-   "sigmaLi": 0.24886527113208431,
-   "epsEMC": 0.020471277614096003,
-   "sigmaEMC": 0.004370571846406593
+   "zeta": 0.12846983280935753,
+   "sigmaLi": 0.2921273503519461,
+   "epsEMC": 0.020844055341972544,
+   "sigmaEMC": 0.004459848757606345
   },
   "ranked": [
    {
     "what": "EC number in the first Li+ shell, measured",
     "basis": "measurement; assumes the precision of self2024_drs_free_ec and that the measured number is the simulated one",
-    "information_gain_nat": 2.718399946426139,
+    "information_gain_nat": 2.875036593946799,
     "sd_after": {
-     "zeta": 0.06300934479191564,
-     "sigmaLi": 0.02329921702041734,
-     "epsEMC": 0.020263292470409203,
-     "sigmaEMC": 0.004321936078466475
+     "zeta": 0.12833878988148167,
+     "sigmaLi": 0.03750712708438197,
+     "epsEMC": 0.020838109078411826,
+     "sigmaEMC": 0.004458580127067135
     },
     "sd_ratio": {
-     "zeta": 0.9956028628961515,
-     "sigmaLi": 0.09362180956157344,
-     "epsEMC": 0.989840148347967,
-     "sigmaEMC": 0.9888719898335258
+     "zeta": 0.9989799712118383,
+     "sigmaLi": 0.12839306911589937,
+     "epsEMC": 0.9997147261670936,
+     "sigmaEMC": 0.9997155440446167
     }
    },
    {
     "what": "DMC knob: dH_vap(epsilon) of neat DMC",
     "basis": "simulation; counts only if DMC and EMC share one error in their common LJ types, with EMC's exponents",
-    "information_gain_nat": 1.5981086519673688,
+    "information_gain_nat": 1.6157838560227304,
     "sd_after": {
-     "zeta": 0.063273816524469,
-     "sigmaLi": 0.2464402206527462,
-     "epsEMC": 0.004178884707534091,
-     "sigmaEMC": 0.0012027779495978736
+     "zeta": 0.12833860791887672,
+     "sigmaLi": 0.29207479801612274,
+     "epsEMC": 0.00418063479495479,
+     "sigmaEMC": 0.0012061027983507736
     },
     "sd_ratio": {
-     "zeta": 0.9997817480274729,
-     "sigmaLi": 0.9902555689337182,
-     "epsEMC": 0.20413404509040595,
-     "sigmaEMC": 0.27519921691409244
+     "zeta": 0.9989785548279217,
+     "sigmaLi": 0.9998201047051567,
+     "epsEMC": 0.20056724693761835,
+     "sigmaEMC": 0.2704358071097693
     }
    },
    {
     "what": "dH_vap of EMC measured as precisely as DMC's",
     "basis": "measurement; precision of kozlova2008_table1_dmc_dhvap",
-    "information_gain_nat": 1.487534476262514,
+    "information_gain_nat": 1.505025139011046,
     "sd_after": {
-     "zeta": 0.06327395095109775,
-     "sigmaLi": 0.2464661039765995,
-     "epsEMC": 0.00465850971566615,
-     "sigmaEMC": 0.0012781761946442087
+     "zeta": 0.12833993223449364,
+     "sigmaLi": 0.2920753363447292,
+     "epsEMC": 0.0046612740798099555,
+     "sigmaEMC": 0.0012819121688492994
     },
     "sd_ratio": {
-     "zeta": 0.9997838720860054,
-     "sigmaLi": 0.9903595743007008,
-     "epsEMC": 0.22756321337064075,
-     "sigmaEMC": 0.2924505624350055
+     "zeta": 0.9989888632060675,
+     "sigmaLi": 0.9998219474925774,
+     "epsEMC": 0.223626065241911,
+     "sigmaEMC": 0.28743400023666216
+    }
+   },
+   {
+    "what": "epsEMC probes in the electrolyte at the neat-EMC value",
+    "basis": "simulation; replaces the allowance for curvature outside the scan",
+    "information_gain_nat": 0.602435206980271,
+    "sd_after": {
+     "zeta": 0.07730875105317798,
+     "sigmaLi": 0.29050947666097715,
+     "epsEMC": 0.020830703155568037,
+     "sigmaEMC": 0.004456943608679617
+    },
+    "sd_ratio": {
+     "zeta": 0.6017657948376106,
+     "sigmaLi": 0.9944617520782639,
+     "epsEMC": 0.999359424728756,
+     "sigmaEMC": 0.9993485992273229
     }
    },
    {
     "what": "sigmaEMC probes in the electrolyte (four runs, as for sigmaLi)",
     "basis": "simulation; replaces the bound on its effect",
-    "information_gain_nat": 0.2425888515496002,
+    "information_gain_nat": 0.037973546587760865,
     "sd_after": {
-     "zeta": 0.053165182840280656,
-     "sigmaLi": 0.2412174353059402,
-     "epsEMC": 0.020411684934857965,
-     "sigmaEMC": 0.004356428704142713
+     "zeta": 0.12408533232029718,
+     "sigmaLi": 0.29193883968929285,
+     "epsEMC": 0.020842447684380445,
+     "sigmaEMC": 0.004459488504748977
     },
     "sd_ratio": {
-     "zeta": 0.8400564776063517,
-     "sigmaLi": 0.9692691720650526,
-     "epsEMC": 0.9970889614042944,
-     "sigmaEMC": 0.9967640064593587
-    }
-   },
-   {
-    "what": "the 1 M scan with four times the data",
-    "basis": "simulation; halves the errors of the exponents",
-    "information_gain_nat": 0.11913242179942607,
-    "sd_after": {
-     "zeta": 0.057614699319546256,
-     "sigmaLi": 0.24702238944999402,
-     "epsEMC": 0.020457008817704386,
-     "sigmaEMC": 0.004367234406517088
-    },
-    "sd_ratio": {
-     "zeta": 0.9103627370967505,
-     "sigmaLi": 0.9925948619760924,
-     "epsEMC": 0.9993029845688873,
-     "sigmaEMC": 0.999236383702913
-    }
-   },
-   {
-    "what": "collective kappa of M1 with four times the data",
-    "basis": "simulation; halves the error of the model's kappa",
-    "information_gain_nat": 0.09089731736746387,
-    "sd_after": {
-     "zeta": 0.059363707360315446,
-     "sigmaLi": 0.24640468920715788,
-     "epsEMC": 0.020452142174214198,
-     "sigmaEMC": 0.004366075153798923
-    },
-    "sd_ratio": {
-     "zeta": 0.9379985967992881,
-     "sigmaLi": 0.9901127951130615,
-     "epsEMC": 0.9990652542434074,
-     "sigmaEMC": 0.9989711431900227
+     "zeta": 0.9658713614458678,
+     "sigmaLi": 0.9993546969757329,
+     "epsEMC": 0.9999228721299322,
+     "sigmaEMC": 0.9999192230775196
     }
    },
    {
     "what": "viscosity of neat EMC against epsEMC",
     "basis": "simulation; exponent guessed as minus that of D_EMC in the electrolyte (Stokes-Einstein)",
-    "information_gain_nat": 0.02393704665636065,
+    "information_gain_nat": 0.024614010248058094,
     "sd_after": {
-     "zeta": 0.06328508761971458,
-     "sigmaLi": 0.24876919077803547,
-     "epsEMC": 0.02000442128820326,
-     "sigmaEMC": 0.004283716114004169
+     "zeta": 0.1284618187010332,
+     "sigmaLi": 0.2921251125846503,
+     "epsEMC": 0.02035498207247529,
+     "sigmaEMC": 0.004368252805096484
     },
     "sd_ratio": {
-     "zeta": 0.9999598412092306,
-     "sigmaLi": 0.9996139262275858,
-     "epsEMC": 0.9771945681801865,
-     "sigmaEMC": 0.9801271468689307
+     "zeta": 0.9999376187533753,
+     "sigmaLi": 0.9999923397542438,
+     "epsEMC": 0.9765365586747203,
+     "sigmaEMC": 0.9794620944592253
+    }
+   },
+   {
+    "what": "the 1 M scan with four times the data",
+    "basis": "simulation; halves the errors of the exponents",
+    "information_gain_nat": 0.02250911070524353,
+    "sd_after": {
+     "zeta": 0.12582929210592325,
+     "sigmaLi": 0.29205750234706196,
+     "epsEMC": 0.020843488824961655,
+     "sigmaEMC": 0.004459727684742641
+    },
+    "sd_ratio": {
+     "zeta": 0.9794462198191485,
+     "sigmaLi": 0.9997608987833561,
+     "epsEMC": 0.9999728211712359,
+     "sigmaEMC": 0.9999728526974156
+    }
+   },
+   {
+    "what": "collective kappa of M1 with four times the data",
+    "basis": "simulation; halves the error of the model's kappa",
+    "information_gain_nat": 0.018057261907930666,
+    "sd_after": {
+     "zeta": 0.12637736709945877,
+     "sigmaLi": 0.29204561698086823,
+     "epsEMC": 0.020843379229991278,
+     "sigmaEMC": 0.004459701650919825
+    },
+    "sd_ratio": {
+     "zeta": 0.9837123964113514,
+     "sigmaLi": 0.9997202132187233,
+     "epsEMC": 0.9999675633186453,
+     "sigmaEMC": 0.9999670153194615
     }
    }
   ],
   "best_per_knob": {
-   "zeta": "sigmaEMC probes in the electrolyte (four runs, as for sigmaLi)",
+   "zeta": "epsEMC probes in the electrolyte at the neat-EMC value",
    "sigmaLi": "EC number in the first Li+ shell, measured",
    "epsEMC": "DMC knob: dH_vap(epsilon) of neat DMC",
    "sigmaEMC": "DMC knob: dH_vap(epsilon) of neat DMC"
@@ -4626,6 +4873,16 @@
  "readings": {
   "R3": {
    "outcome": "one error, the EMC cohesion, is enough",
+   "power": {
+    "level": "low",
+    "undetected_factor": 1.7352729024662605,
+    "passes_kappa_exp_over_M1": [
+     1.2882898782363372,
+     3.879262468533392
+    ],
+    "observed_kappa_exp_over_M1": 2.4181025509518235,
+    "note": "the headline prediction would have read 'is enough' for any measured ratio in this interval; an additional error in kappa up to undetected_factor stays hidden"
+   },
    "P": {
     "value": 0.8044803566197045,
     "sd": 0.2370439253763136,
@@ -4647,28 +4904,56 @@
      "docs/research/finite-size/v2.json"
     ]
    },
+   "P_over_N_range": [
+    0.33709919918343856,
+    1.2023449290282961
+   ],
    "by_case": {
-    "epsEMC_alone": "one error, the EMC cohesion, is enough",
-    "sigmaEMC_density_effect_full_T3_kappa_NE": "one error, the EMC cohesion, is enough",
-    "sigmaEMC_density_effect_full_T3_D": "one error, the EMC cohesion, is enough",
-    "sigmaEMC_bounded": "one error, the EMC cohesion, is enough",
-    "epsEMC_alone_quadratic": "one error, the EMC cohesion, is enough",
-    "sigmaEMC_bounded_quadratic": "one error, the EMC cohesion, is enough"
+    "linear, no sigmaEMC effect": "one error, the EMC cohesion, is enough",
+    "linear, sigmaEMC bounded": "one error, the EMC cohesion, is enough",
+    "linear, sigmaEMC full, T3 kappa_NE": "one error, the EMC cohesion, is enough",
+    "linear, sigmaEMC full, T3 D": "one error, the EMC cohesion, is enough",
+    "quadratic, no sigmaEMC effect": "one error, the EMC cohesion, is enough",
+    "quadratic, sigmaEMC bounded": "one error, the EMC cohesion, is enough",
+    "quadratic, sigmaEMC full, T3 kappa_NE": "one error, the EMC cohesion, is enough",
+    "quadratic, sigmaEMC full, T3 D": "one error, the EMC cohesion, is enough"
    }
   },
   "R4": {
-   "outcome": "compatible with a wrong value",
+   "outcome": "compatible with a wrong value, undecided within the band",
+   "epsEMC_pairs": {
+    "value": 0.8731702297775322,
+    "sd": 0.06197437408092202,
+    "unit": "scale factor",
+    "sources": [
+     "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+    ]
+   },
+   "epsEMC_pairs_uncorrected": {
+    "value": 0.8172219813152559,
+    "sd": 0.05602289991867563,
+    "unit": "scale factor",
+    "sources": [
+     "studies/2026-12-21_m1-emc-pairs-qm/result.json"
+    ]
+   },
    "apart_in_sd": 1.7786540373466362,
    "band_applied": true,
+   "band_centre": 0.045,
    "at_band_edges": {
     "0.009": "compatible with a wrong value",
     "0.081": "no single ε serves both: the functional form, not only the value, is wrong"
    },
-   "flips_at_underbinding": 0.047
+   "flips_at_underbinding": 0.047,
+   "explanations": [
+    "a wrong value of epsilon",
+    "a wrong functional form",
+    "many-body effects that a pair energy does not contain"
+   ]
   },
   "R5": {
    "outcome": {
-    "zeta": "determined, no change needed",
+    "zeta": "prior-dependent",
     "sigmaLi": "not determined",
     "epsEMC": "implicated",
     "sigmaEMC": "implicated"
@@ -4679,7 +4964,7 @@
      "zeta": "not determined",
      "sigmaLi": "not determined",
      "epsEMC": "not determined",
-     "sigmaEMC": "determined, no change needed"
+     "sigmaEMC": "determined, no change resolved"
     },
     "neat_EMC_only": {
      "zeta": "not determined",
@@ -4688,32 +4973,123 @@
      "sigmaEMC": "implicated"
     },
     "both": {
-     "zeta": "determined, no change needed",
+     "zeta": "prior-dependent",
      "sigmaLi": "not determined",
      "epsEMC": "implicated",
      "sigmaEMC": "implicated"
     },
     "both_and_pairs": {
-     "zeta": "determined, no change needed",
+     "zeta": "prior-dependent",
      "sigmaLi": "not determined",
      "epsEMC": "implicated",
      "sigmaEMC": "implicated"
     }
    },
-   "with_curvature_allowed": {
-    "zeta": "prior-dependent",
-    "sigmaLi": "not determined",
-    "epsEMC": "implicated",
-    "sigmaEMC": "implicated"
+   "zeta": {
+    "ln_change": {
+     "value": -0.017065220398224498,
+     "sd": 0.1284698309743149,
+     "unit": "ln(scale factor)",
+     "sources": [
+      "docs/research/density-c-T/v4.json",
+      "docs/research/finite-size/v2.json",
+      "docs/research/summary_261125/data/scan.json",
+      "docs/research/trials/T3/t3_result.json",
+      "dougassa2014_table2_emc_vapour_pressure",
+      "goldberg2026_table3_emc_vapour_pressure",
+      "goldberg2026_table4_antoine_emc",
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "oh2018_table1_emc_density_nd",
+      "studies/2026-12-07_sc7-step1a/result/solve.json",
+      "studies/2026-12-07_sc7-step1a/result/step1a.json"
+     ]
+    },
+    "ionicity_leverage": {
+     "d_ln_zeta_per_d_ln_ionicity": 0.2772881494168786,
+     "note": "if the knobs also changed kappa/kappa_NE by a factor f, ln zeta would move by this number times ln f"
+    },
+    "other_error_treatments": {
+     "curvature allowed, 1 M density at face value": {
+      "ln_change": {
+       "value": -0.02165710080752581,
+       "sd": 0.09077600181052972,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "R5": "prior-dependent"
+     },
+     "no allowance at all": {
+      "ln_change": {
+       "value": -0.021074860500462034,
+       "sd": 0.06328762533058636,
+       "unit": "ln(scale factor)",
+       "sources": [
+        "docs/research/density-c-T/v4.json",
+        "docs/research/finite-size/v2.json",
+        "docs/research/summary_261125/data/scan.json",
+        "docs/research/trials/T3/t3_result.json",
+        "dougassa2014_table2_emc_vapour_pressure",
+        "goldberg2026_table3_emc_vapour_pressure",
+        "goldberg2026_table4_antoine_emc",
+        "landesfeind2019_density_fit_ec_emc_3_7",
+        "landesfeind2019_kappa_eq15_ec_emc",
+        "oh2018_table1_emc_density_nd",
+        "studies/2026-12-07_sc7-step1a/result/solve.json",
+        "studies/2026-12-07_sc7-step1a/result/step1a.json"
+       ]
+      },
+      "R5": "determined, no change resolved"
+     }
+    },
+    "note": "no change of zeta is resolved; that is not evidence that the ions are right, because an ion error in kappa would be absorbed here"
    }
   },
   "R6": {
-   "outcome": "a point of this family fits all data",
-   "p": {
+   "outcome": "nothing is tested",
+   "data_set": "both",
+   "with_pairs": {
+    "outcome": "a point of this family fits all data, undecided within the band",
+    "tests": {
+     "with the band": {
+      "chi2": 3.144811414603663,
+      "dof": 1,
+      "p": 0.07616880538105379,
+      "outcome": "a point of this family fits all data"
+     },
+     "0.009": {
+      "chi2": 1.2185746704764744,
+      "dof": 1,
+      "p": 0.269640554967582,
+      "outcome": "a point of this family fits all data"
+     },
+     "0.081": {
+      "chi2": 8.465757780511082,
+      "dof": 1,
+      "p": 0.0036189445428031226,
+      "outcome": "no force field in this family fits all data"
+     }
+    },
+    "note": "its one degree of freedom compares epsEMC from neat EMC with epsEMC from the pairs: this is R4 again, not new evidence"
+   },
+   "p_with_prior_term": {
     "electrolyte_only": {
-     "0.15": 0.48183642734977694,
-     "0.3": 0.8225167943909767,
-     "0.6": 0.9514015813867696
+     "0.15": 0.6408898422037395,
+     "0.3": 0.8468274782776601,
+     "0.6": 0.9534702480483508
     },
     "neat_EMC_only": {
      "0.15": 0.20839980270952374,
@@ -4721,24 +5097,21 @@
      "0.6": 0.9049545928990078
     },
     "both": {
-     "0.15": 0.53216397882201,
-     "0.3": 0.9380722703618366,
-     "0.6": 0.9952099936123039
+     "0.15": 0.5333116203950056,
+     "0.3": 0.9384254823344084,
+     "0.6": 0.9952661378422588
     },
     "both_and_pairs": {
-     "0.15": 0.2990512775837575,
-     "0.3": 0.565626389746003,
-     "0.6": 0.6489850435828928
+     "0.15": 0.3005900339515791,
+     "0.3": 0.566108750954065,
+     "0.6": 0.6491275906174053
     }
-   },
-   "p_without_prior": 0.07616880538105378,
-   "weakness": "an error in kappa that no knob causes is absorbed by zeta, not rejected",
-   "share_rejected_with_a_false_kappa_gap": 0.093
+   }
   },
   "R7": {
    "outcome": "passed",
-   "lowest": 0.6495,
-   "highest": 0.706,
+   "lowest": 0.637,
+   "highest": 0.7055,
    "cases": 2000
   }
  },

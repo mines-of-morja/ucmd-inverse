@@ -14,6 +14,7 @@ from typing import Any
 
 import numpy as np
 
+from ucmd_inverse.constants import ZERO_CELSIUS_K
 from ucmd_inverse.snapshot import SnapshotError, ledger, load, transcribed
 
 SCAN = "docs/research/summary_261125/data/scan.json"
@@ -26,6 +27,8 @@ T3 = "docs/research/trials/T3/t3_result.json"
 VISCOSITY = "studies/2026-11-28_v1-viscosity-gk/result/viscosity.json"
 EMC_PAIRS = "studies/2026-12-21_m1-emc-pairs-qm/result.json"
 SETB_PAIRS = "studies/2026-12-22_m1-dmc-ec-pairs/result.json"
+DHVAP_DMC = "docs/research/emc-literature/dhvap_dmc.json"
+DHVAP_DT0 = "docs/research/emc-literature/dhvap_dt0.json"
 SAPT_BIAS_KEY = "sapt2p_adz_s66_underbinding"
 
 KAPPA_ID = "landesfeind2019_kappa_eq15_ec_emc"
@@ -36,6 +39,7 @@ EMC_DHVAP_IDS = [
     "goldberg2026_table4_antoine_emc",
     "dougassa2014_table2_emc_vapour_pressure",
 ]
+DMC_DHVAP_ID = "kozlova2008_table1_dmc_dhvap"
 EC_DHVAP_ID = "caleman2012_ec_oplsaa"
 ETA_FIT_ID = "lehnert2025_table_s8_eta_fit_logan"
 DRS_ID = "self2024_drs_free_ec"
@@ -71,6 +75,10 @@ ASSUMPTIONS = [
     "unchanged by the knobs",
     "sigmaEMC was never varied in the electrolyte: its transport effect is only bounded, from "
     "zero to the full effect of the density change it causes",
+    "geometric rule: in the electrolyte epsEMC also scales every EMC-other epsilon by the square "
+    "root of the factor, so the Li-EMC, PF6-EMC and EC-EMC attraction change too; the "
+    "electrolyte's response cannot separate EMC-EMC from ion-EMC attraction, while the neat liquid "
+    "sees only EMC-EMC",
 ]
 
 
@@ -337,6 +345,9 @@ def _neat_result(rng: np.random.Generator) -> dict[str, Any]:
     return {
         "meaning": "scale factors at which neat EMC would meet its measured density and dH_vap: "
         "the change required if these two knobs had to explain both gaps",
+        "status": "extrapolated, never confirmed by a run",
+        "sc7_candidate": published["candidate"],
+        "tested": "nothing: two knobs meet two data",
         "targets": {
             "rho": _val(target[0], sd[0], "g/cm3", EMC_DENSITY_ID),
             "dh_vap": _val(target[1], sd[1], "kJ/mol", SOLVE, *EMC_DHVAP_IDS),
@@ -367,6 +378,38 @@ def _neat_result(rng: np.random.Generator) -> dict[str, Any]:
             "from_rho": load(STEP1A)["s_eps_at_rho_target_sigma_1"],
             "note": "at sigmaEMC = 1 no single epsEMC meets both targets",
         },
+        "dmc_support": _dmc_support(),
+    }
+
+
+def _dmc_support() -> dict[str, Any]:
+    """DMC's excess heat of vaporization: the same LJ types, no ions, its own measurement."""
+    md, exp = load(DHVAP_DMC), ledger(DMC_DHVAP_ID)["value"]
+    target, target_sd = neat_targets()
+    gap = math.log(exp["dH_vap_kJ_mol"] / md["dh_vap_kjmol"])
+    gap_sd = math.hypot(exp["u_kJ_mol"] / exp["dH_vap_kJ_mol"], md["se_kjmol"] / md["dh_vap_kjmol"])
+    return {
+        "ln_gap_dh_vap_DMC": _val(gap, gap_sd, "ln(exp/M1)", DMC_DHVAP_ID, DHVAP_DMC),
+        "ln_gap_dh_vap_EMC_same_protocol": _val(
+            math.log(target[1] / md["emc_dh_vap_kjmol"]),
+            target_sd[1] / target[1],
+            "ln(exp/M1)",
+            SOLVE,
+            DHVAP_DMC,
+        ),
+        "excess_kJ_mol": _val(
+            md["dh_vap_kjmol"] - exp["dH_vap_kJ_mol"],
+            math.hypot(md["se_kjmol"], exp["u_kJ_mol"]),
+            "kJ/mol",
+            DMC_DHVAP_ID,
+            DHVAP_DMC,
+        ),
+        "bound": "lower",
+        "bound_why": "DMC's liquid ran too warm like EMC's in that protocol; for EMC the bias is "
+        f"{load(DHVAP_DT0)['dt0_minus_1fs_kjmol']:.1f} kJ/mol ({DHVAP_DT0}), for DMC no corrected "
+        "value exists",
+        "meaning": "independent of the ions and of EMC's vapour pressures: the linear carbonates "
+        "share the excess cohesion. It names no knob value",
     }
 
 
@@ -404,8 +447,15 @@ def observed_gaps() -> dict[str, Any]:
     step_bias = math.log(load(DENSITY_C)["v_phi"]["1 M"]["rho"]) - ln_rho.mean()
     rho_sd = math.sqrt(scatter**2 + ln_rho.var(ddof=1) / len(ln_rho) + step_bias**2)
 
+    # A variant only: no technical reason to drop the run is known.
+    runs = np.array([r["kappa"] for r in v2["runs"]])
+    rest = np.delete(runs, np.abs(runs - np.median(runs)).argmax())
+    rest_sd = rest.std(ddof=1) / math.sqrt(len(rest)) / rest.mean()
+
     warm = load(VISCOSITY)["m1"]["v2_state"]
     return {
+        "kappa_without_outlier": math.log(kappa["value"] / rest.mean()),
+        "kappa_without_outlier_sd": math.sqrt(rest_sd**2 + bar**2 + rounding**2),
         "kappa": math.log(kappa["value"] / model),
         "kappa_sd": kappa_sd,
         "kappa_model_ln_sd": model_sd / model,
@@ -416,6 +466,98 @@ def observed_gaps() -> dict[str, Any]:
         "density": math.log(rho["value"]) - float(ln_rho.mean()),
         "density_sd": rho_sd,
         "density_step_bias": step_bias,
+    }
+
+
+def density_errors() -> list[dict[str, Any]]:
+    """ln(rho_M1/rho_exp) at 20 C against salt concentration, each at the model's own c."""
+    fit = ledger(DENSITY_ID)["value"]
+    row = _target("density", ELECTROLYTE, 20)
+    scatter = _number(row["uncertainty"], r"scatter ([\d.]+) g/cm3")
+    v4 = load(DENSITY_C)
+    points = [(0.0, v4["rho0"]["mean"], v4["rho0"]["se"])]
+    points += [(p["c_mol_l"], p["rho"], p["se_rho"]) for p in v4["v_phi"].values()]
+    out = []
+    for c, rho, se in points:
+        exp = fit["p1"] + fit["p2"] * c + fit["p3"] * (row["T_C"] + ZERO_CELSIUS_K)
+        sd = math.hypot(scatter / exp, se / rho)
+        out.append(
+            {
+                "c_mol_per_L": c,
+                "ln_error": _val(
+                    math.log(rho / exp), sd, "ln(rho_M1/rho_exp)", DENSITY_C, DENSITY_ID
+                ),
+            }
+        )
+    return out
+
+
+def density_model_error() -> float:
+    """SD of M1's density error over concentration: what one concentration cannot tell."""
+    return float(np.std([p["ln_error"]["value"] for p in density_errors()], ddof=1))
+
+
+def density_transfer() -> tuple[float, float]:
+    """Neat EMC's d ln rho over the electrolyte's, for the same change: two assumptions.
+
+    The ratio that the scan shows for epsEMC, and EMC's volume share (ideal mixing).
+    """
+    m = neat_map()
+    ln_s, ln_y = np.log(m["s"][:, 0]), np.log(m["y"][:, 0])
+    neat_eps = (ln_y[2] - ln_y[1]) / (ln_s[2] - ln_s[1])  # the scan's own eps range
+    scan_eps = scan_jacobian(("density",))["J"][0, EPS]
+    v4 = load(DENSITY_C)
+    one_molar, mixing = v4["v_phi"]["1 M"], v4["ideal_mixing"]
+    salt = one_molar["c_mol_l"] * v4["salt_molar_mass_g_mol"] / 1000
+    share = (one_molar["rho"] - salt) * (1 - mixing["w_EC"]) / mixing["EMC_model_25C_0p5fs"]
+    low, high = sorted((float(scan_eps / neat_eps), float(share)))
+    return low, high
+
+
+def _density_result(problem: "Problem") -> dict[str, Any]:
+    """The electrolyte's density: why agreement at 1 M is no evidence for the neat-EMC solution."""
+    gaps = observed_gaps()
+    errors = density_errors()
+    values = [p["ln_error"]["value"] for p in errors]
+    m, (target, _) = neat_map(), neat_targets()
+    ln_eps, ln_sigma = np.log(solve_neat(m["y"], target))
+    eps_part = scan_jacobian(("density",))["J"][0, EPS] * ln_eps
+    neat_sigma = _affine(np.log(m["s"]), np.log(m["y"]))[2][0, 1]
+    neat_gap = math.log(target[0] / m["y"][2, 0])
+    cases = {}
+    for name, transfer in zip(("scan", "volume_share"), density_transfer(), strict=True):
+        cases[f"sigmaEMC by {name}, epsEMC from the scan"] = float(
+            eps_part + transfer * neat_sigma * ln_sigma
+        )
+        cases[f"both knobs by {name}"] = transfer * neat_gap
+    zeta = _single_knob(problem)["zeta"]
+    return {
+        "error_against_concentration": errors,
+        "reading": "M1's density error changes sign between 0 and 3 M: at 1 M two errors cancel, "
+        "and its small gap there is not evidence"
+        if min(values) < 0 < max(values)
+        else "M1's density error keeps its sign over concentration",
+        "model_error_used_in_the_inversion": density_model_error(),
+        "observed_gap_1M": _val(
+            gaps["density"], gaps["density_sd"], "ln(rho_exp/rho_M1)", DENSITY_ID, FINITE_SIZE
+        ),
+        "neat_solution_predicts": {
+            "label": "partly built in, not a test",
+            "why": "sigmaEMC was never varied in the electrolyte: its effect on the density is an "
+            "assumed share of the neat liquid's",
+            "transfer_factors": list(density_transfer()),
+            "epsEMC_alone": float(eps_part),
+            "cases": cases,
+            "range": [min(cases.values()), max(cases.values())],
+            "unit": "ln(rho/rho_M1)",
+            "sources": [SCAN, STEP1A, SOLVE, DENSITY_C],
+        },
+        "zeta_alone": {
+            "ln_density_change": zeta["ln_density_change"],
+            "misfit_in_sd": zeta["density_misfit_in_sd"],
+            "note": "zeta alone, sized to close the kappa gap, passes the 1 M density as well: the "
+            "density does not choose between the explanations",
+        },
     }
 
 
@@ -445,16 +587,8 @@ def sigma_emc_draws(rng: np.random.Generator, n: int) -> dict[str, np.ndarray]:
     and the full effect ("kappa").
     """
     m = neat_map()
-    ln_s, ln_y = np.log(m["s"]), np.log(m["y"])
-    neat_sigma = _affine(ln_s, ln_y)[2][0, 1]
-    neat_eps = (ln_y[2, 0] - ln_y[1, 0]) / (ln_s[2, 0] - ln_s[1, 0])  # the scan's own eps range
-    scan_eps = scan_jacobian(("density",))["J"][0, SCANNED.index("epsEMC")]
-    v4 = load(DENSITY_C)
-    one_molar, mixing = v4["v_phi"]["1 M"], v4["ideal_mixing"]
-    salt = one_molar["c_mol_l"] * v4["salt_molar_mass_g_mol"] / 1000
-    share = (one_molar["rho"] - salt) * (1 - mixing["w_EC"]) / mixing["EMC_model_25C_0p5fs"]
-    transfer = rng.uniform(*sorted((scan_eps / neat_eps, share)), n)
-    density = neat_sigma * transfer
+    neat_sigma = _affine(np.log(m["s"]), np.log(m["y"]))[2][0, 1]
+    density = neat_sigma * rng.uniform(*density_transfer(), n)
 
     response = density_response()
     resolved = [response[f"D_{name}"] for name in load(T3)["decision"]["changed"]]
@@ -467,7 +601,6 @@ def sigma_emc_draws(rng: np.random.Generator, n: int) -> dict[str, np.ndarray]:
         "full": full,
         "full_kappa_NE": rng.normal(*response["kappa_NE"], n) * density,
         "kappa": rng.uniform(0, 1, n) * full,
-        "transfer": np.array(sorted((scan_eps / neat_eps, share))),
         "D_response": np.array([mean, max(se for _, se in resolved)]),
     }
 
@@ -497,10 +630,17 @@ def r3_verdict(p: float, p_sd: float, n: float, n_sd: float) -> str:
 def _prediction(rng: np.random.Generator) -> dict[str, Any]:
     gaps = observed_gaps()
     n, n_sd = gaps["kappa"], gaps["kappa_sd"]
+    # Other readings of the observed gap: (ln gap, SD).
+    n_variants = {
+        "corrected for warm slow modes": (n + gaps["kappa_warm_shift"], n_sd),
+        "without the outlier run": (
+            gaps["kappa_without_outlier"],
+            gaps["kappa_without_outlier_sd"],
+        ),
+    }
     theta = np.log(neat_draws(rng, N_DRAWS))
     sigma = sigma_emc_draws(rng, N_DRAWS)
-    eps_part = {}
-    curves = {}
+    curves, eps_part = {}, {}
     for degree, label in ((1, "linear"), (2, "quadratic")):
         coef, cov, chi2, dof = eps_curve(degree)
         draws = rng.multivariate_normal(coef, cov, N_DRAWS)
@@ -512,59 +652,65 @@ def _prediction(rng: np.random.Generator) -> dict[str, Any]:
             "chi2": chi2,
             "dof": dof,
         }
-    keys = (SCAN, STEP1A, SOLVE)
-    full = sigma["full"] * theta[:, 1]
-    bounded = sigma["kappa"] * theta[:, 1]
-    cases = {
-        "epsEMC_alone": (eps_part["linear"], keys),
-        "sigmaEMC_density_effect_full_T3_kappa_NE": (
-            eps_part["linear"] + sigma["full_kappa_NE"] * theta[:, 1],
-            (*keys, T3, DENSITY_C),
-        ),
-        "sigmaEMC_density_effect_full_T3_D": (eps_part["linear"] + full, (*keys, T3, DENSITY_C)),
-        "sigmaEMC_bounded": (eps_part["linear"] + bounded, (*keys, T3, DENSITY_C)),
-        "epsEMC_alone_quadratic": (eps_part["quadratic"], keys),
-        "sigmaEMC_bounded_quadratic": (eps_part["quadratic"] + bounded, (*keys, T3, DENSITY_C)),
+    sigma_part = {
+        "no sigmaEMC effect": np.zeros(N_DRAWS),
+        "sigmaEMC bounded": sigma["kappa"] * theta[:, 1],
+        "sigmaEMC full, T3 kappa_NE": sigma["full_kappa_NE"] * theta[:, 1],
+        "sigmaEMC full, T3 D": sigma["full"] * theta[:, 1],
     }
-    results = {}
-    for name, (draws, sources) in cases.items():
-        p, p_sd = float(draws.mean()), float(draws.std())
-        warm = n + gaps["kappa_warm_shift"]
-        results[name] = {
-            "P": _val(p, p_sd, "ln(kappa/kappa_M1)", *sources),
-            "P_minus_N": _val(p - n, math.hypot(p_sd, n_sd), "1", *sources, FINITE_SIZE, TARGETS),
-            "verdict": r3_verdict(p, p_sd, n, n_sd),
-            "verdict_if_model_kappa_is_corrected_for_its_warm_slow_modes": r3_verdict(
-                p, p_sd, warm, n_sd
-            ),
-        }
-    head = results["sigmaEMC_bounded"]
-    rho_parts = {
-        "epsEMC": scan_jacobian(("density",))["J"][0, SCANNED.index("epsEMC")] * theta[:, 0],
-        "sigmaEMC": sigma["density"] * theta[:, 1],
-    }
-    rho_total = rho_parts["epsEMC"] + rho_parts["sigmaEMC"]
+    sources = (SCAN, STEP1A, SOLVE, T3, DENSITY_C)
+    cases = {}
+    for curve, eps_draws in eps_part.items():
+        for effect, sigma_draws in sigma_part.items():
+            draws = eps_draws + sigma_draws
+            p, p_sd = float(draws.mean()), float(draws.std())
+            cases[f"{curve}, {effect}"] = {
+                "P": _val(p, p_sd, "ln(kappa/kappa_M1)", *sources),
+                "P_minus_N": _val(
+                    p - n, math.hypot(p_sd, n_sd), "1", *sources, FINITE_SIZE, KAPPA_ID
+                ),
+                "P_over_N": p / n,
+                "verdict": r3_verdict(p, p_sd, n, n_sd),
+                "verdict_for_other_N": {
+                    name: r3_verdict(p, p_sd, *other) for name, other in n_variants.items()
+                },
+            }
+    headline = "linear, sigmaEMC bounded"
+    head = cases[headline]
+    p, sd = head["P"]["value"], head["P_minus_N"]["sd"]
+    ratios = [c["P_over_N"] for c in cases.values()]
     eps_exponent = eps_curve(1)[0][0]
-    eps_density = scan_jacobian(("density",))["J"][0, SCANNED.index("epsEMC")]
+    eps_density = scan_jacobian(("density",))["J"][0, EPS]
     # If sigmaEMC acted only through the cohesion, it would act with the other sign.
     ln_jac = _affine(np.log(neat_map()["s"]), np.log(neat_map()["y"]))[2][1]
+    eps_runs = [r["x"] for r in load(SCAN)["runs"].values() if r["knob"] == "epsEMC"]
     return {
         "assumptions": ASSUMPTIONS,
         "observed_gap_N": _val(n, n_sd, "ln(kappa_exp/kappa_M1)", KAPPA_ID, FINITE_SIZE),
+        "observed_gap_variants": {
+            name: _val(*other, "ln(kappa_exp/kappa_M1)", KAPPA_ID, FINITE_SIZE, VISCOSITY)
+            for name, other in n_variants.items()
+        },
         "observed_gap_note": f"The runs of {FINITE_SIZE} had slow modes "
-        f"{gaps['slow_mode_excess_K']:.1f} K too warm ({VISCOSITY}); at the nominal temperature "
-        f"the gap would be about {gaps['kappa_warm_shift']:.2f} larger. Not applied, tested below.",
-        "headline": "sigmaEMC_bounded",
-        "cases": results,
-        "undetected_factor": math.exp(N_SD * head["P_minus_N"]["sd"]),
-        "undetected_note": "an additional error in kappa up to about this factor would still read "
-        "'is enough'",
+        f"{gaps['slow_mode_excess_K']:.1f} K too warm ({VISCOSITY}). One of the seven runs lies "
+        "far below the others; no technical reason to drop it is known, so it stays in N.",
+        "headline": headline,
+        "cases": cases,
+        "P_over_N_range": [min(ratios), max(ratios)],
+        "power": {
+            # Low: an unrelated error of half the observed gap would still pass the rule.
+            "level": "low" if N_SD * sd > n / 2 else "sufficient",
+            "undetected_factor": math.exp(N_SD * sd),
+            "passes_kappa_exp_over_M1": [math.exp(p - N_SD * sd), math.exp(p + N_SD * sd)],
+            "observed_kappa_exp_over_M1": math.exp(n),
+            "note": "the headline prediction would have read 'is enough' for any measured ratio in "
+            "this interval; an additional error in kappa up to undetected_factor stays hidden",
+        },
         "sigmaEMC_effect": {
             "T3_response": {
                 k: _val(v, se, "d ln y/d ln rho", T3) for k, (v, se) in density_response().items()
             },
             "response_used": _val(*sigma["D_response"], "d ln D/d ln rho", T3),
-            "density_transfer_neat_to_electrolyte": sigma["transfer"].tolist(),
             "full_exponent": _val(
                 sigma["full"].mean(), sigma["full"].std(), "d ln kappa/d ln sigmaEMC", T3, SOLVE
             ),
@@ -586,26 +732,17 @@ def _prediction(rng: np.random.Generator) -> dict[str, Any]:
             "note": "The epsEMC exponent comes from NPT runs and already contains the effect of "
             "the density change it causes. Only the density change caused by sigmaEMC is added.",
         },
-        "density_check": {
-            "predicted_epsEMC_alone": _val(
-                rho_parts["epsEMC"].mean(), rho_parts["epsEMC"].std(), "ln(rho/rho_M1)", *keys
-            ),
-            "predicted_both": _val(
-                rho_total.mean(), rho_total.std(), "ln(rho/rho_M1)", *keys, DENSITY_C
-            ),
-            "observed": _val(
-                gaps["density"], gaps["density_sd"], "ln(rho_exp/rho_M1)", DENSITY_ID, FINITE_SIZE
-            ),
-        },
         "extrapolation": {
-            "scanned_epsEMC": [
-                min(r["x"] for r in load(SCAN)["runs"].values() if r["knob"] == "epsEMC"),
-                max(r["x"] for r in load(SCAN)["runs"].values() if r["knob"] == "epsEMC"),
-            ],
+            "scanned_epsEMC": [min(eps_runs), max(eps_runs)],
             "needed_epsEMC": float(np.exp(theta[:, 0].mean())),
             "fits": curves,
             "quadratic_minus_linear": float(
                 eps_part["quadratic"].mean() - eps_part["linear"].mean()
+            ),
+            "variance_added_by_curvature": float(
+                (eps_part["quadratic"].mean() - eps_part["linear"].mean()) ** 2
+                + eps_part["quadratic"].var()
+                - eps_part["linear"].var()
             ),
         },
     }
@@ -661,14 +798,28 @@ def _pairs_result(rng: np.random.Generator) -> dict[str, Any]:
     boot = {}
     for name, (pairs, key) in sets.items():
         sums, boot[name] = pair_sums(pairs), pair_sums(pairs, rng)
-        draws = pair_scale(boot[name])
+        draws, scale = pair_scale(boot[name]), float(pair_scale(sums))
+        lj = np.array([p["m1"]["lj"] for p in pairs])
+        rest = np.array([p["qm"]["total"] - p["m1"]["coulomb"] for p in pairs])
         out[name] = {
-            "scale": _val(pair_scale(sums), _half_width(draws), "scale factor of LJ epsilon", key),
-            "bootstrap_68": np.quantile(draws, [0.16, 0.84]).tolist(),
-            "at_sapt_underbinding": None
-            if band is None
-            else {f"{b:g}": float(pair_scale(sums, b)) for b in band},
+            "uncorrected_estimates": {
+                "ratio_of_sums": scale,
+                "least_squares": float(lj @ rest / (lj @ lj)),
+            },
+            "bootstrap_sd": float(draws.std()),
         }
+        # Heavy tails: the sum of the LJ energies comes close to zero in the resamples.
+        if draws.std() > scale:
+            out[name]["status"] = "not determined"
+        else:
+            unit = "scale factor of LJ epsilon"
+            out[name] |= {
+                "status": "determined",
+                "scale_uncorrected": _val(scale, _half_width(draws), unit, key),
+                "at_sapt_underbinding": None
+                if band is None
+                else {f"{b:g}": float(pair_scale(sums, b)) for b in band},
+            }
     m0 = setb["record"]["ec_m0_ligpargen_vs_sapt2+"]["pairs"]
     change = [a["m1"]["lj"] - b["m1"]["lj"] for a, b in zip(sets["EC"][0], m0, strict=True)]
     liquid = ledger(EC_DHVAP_ID)["value"]
@@ -676,8 +827,7 @@ def _pairs_result(rng: np.random.Generator) -> dict[str, Any]:
         "ln_gap_dh_vap_liquid": math.log(liquid["dhvap_exp"] / liquid["dhvap_sim"]),
         "note": "Control. M1's EC has its own LJ set: at the same geometries its LJ energies "
         f"differ from those with the LigParGen types by up to {max(map(abs, change)):.1f} kJ/mol. "
-        "Its pairs ask for a larger epsilon while its liquid is already slightly too cohesive, so "
-        "pair energies at contact do not simply carry over to the liquid. This weakens R4.",
+        "Twelve pairs do not determine its epsilon, so the control says nothing about R4.",
     }
 
     theta = np.log(neat_draws(rng, N_DRAWS))[:, 0]
@@ -689,6 +839,7 @@ def _pairs_result(rng: np.random.Generator) -> dict[str, Any]:
         sd = math.hypot(_half_width(np.log(pair_scale(boot["EMC"], bias))), extra_sd)
         return {
             "ln_epsEMC_pairs": _val(value, sd, "1", EMC_PAIRS),
+            "epsEMC_pairs": _val(math.exp(value), math.exp(value) * sd, "scale factor", EMC_PAIRS),
             "apart_in_sd": abs(value - neat) / math.hypot(sd, neat_sd),
             "verdict": r4_verdict(value, sd, neat, neat_sd),
         }
@@ -697,7 +848,7 @@ def _pairs_result(rng: np.random.Generator) -> dict[str, Any]:
     result = {
         "sets": out,
         "ln_epsEMC_neat": _val(neat, neat_sd, "1", STEP1A, SOLVE),
-        "no_band": raw,
+        "without_sapt_correction": raw,
     }
     if band is None:
         result |= {
@@ -718,6 +869,11 @@ def _pairs_result(rng: np.random.Generator) -> dict[str, Any]:
     result["verdict_flips_at_underbinding"] = next(
         (b / 1000 for b in range(300) if compare(b / 1000)["verdict"] != raw["verdict"]), None
     )
+    result["explanations"] = [
+        "a wrong value of epsilon",
+        "a wrong functional form",
+        "many-body effects that a pair energy does not contain",
+    ]
     result["limit"] = (
         "Fixed geometries from M1's own liquid; sigmaEMC is held at 1 because the results do not "
         "split the LJ energy into repulsion and attraction. An effective fixed-charge pair energy "
@@ -754,6 +910,14 @@ class Problem:
             lambda rng, n: self.draw_j(rng, n)[:, rows],
         )
 
+    def with_noise(self, kappa: float = 0.0, density: float = 0.0) -> "Problem":
+        """The same problem with more variance on the electrolyte's kappa and density gaps."""
+        cov = self.cov.copy()
+        for label, extra in (("kappa_electrolyte", kappa), ("density_electrolyte", density)):
+            i = self.labels.index(label)
+            cov[i, i] += extra
+        return Problem(self.labels, self.d, self.jac, cov, self.cov_j, self.draw_j)
+
     def total_cov(self, theta: np.ndarray) -> np.ndarray:
         """Data noise plus the effect of the Jacobian's error at theta."""
         return self.cov + np.einsum("...k,...l,ikjl->...ij", theta, theta, self.cov_j)
@@ -781,6 +945,16 @@ class Problem:
         chi2 = np.einsum("...i,...ij,...j->...", misfit, weight, misfit)
         chi2 = chi2 + (theta**2).sum(axis=-1) / width**2
         return {"mean": theta, "cov": cov, "chi2": chi2, "weight": weight}
+
+    def free_fit(self, weight: np.ndarray, d: np.ndarray | None = None) -> dict[str, Any]:
+        """Best theta of any size at the given weight: rule R6 takes chi2 without the prior."""
+        d = self.d if d is None else d
+        half = np.swapaxes(np.linalg.cholesky(weight), -1, -2)
+        a, b = half @ self.jac, np.einsum("...ij,...j->...i", half, d)
+        theta = np.einsum("...ki,...i->...k", np.linalg.pinv(a), b)
+        misfit = b - np.einsum("...ik,...k->...i", a, theta)
+        dof = len(self.labels) - int(np.linalg.matrix_rank(self.jac))
+        return {"theta": theta, "chi2": (misfit**2).sum(axis=-1), "dof": dof}
 
 
 def full_problem(rng: np.random.Generator, pairs: dict[str, Any]) -> Problem:
@@ -847,6 +1021,13 @@ DATA_SETS = {
     "both_and_pairs": [0, 1, 2, 3, 4],
 }
 MAIN_SET = "both"
+LEVEL_3_PARTS = (
+    "electrolyte_density",
+    "neat_liquid_predicts_kappa",
+    "pair_energies",
+    "inversion",
+    "next_steps",
+)
 
 
 def _words(vector: np.ndarray) -> str:
@@ -860,7 +1041,37 @@ def r5_verdict(mean: float, sd: float, width: float) -> str:
     """Reading rule R5 of docs/design.md section 5 at one prior width."""
     if sd**2 >= R5_VARIANCE_SHARE * width**2:
         return "not determined"
-    return "implicated" if abs(mean) > N_SD * sd else "determined, no change needed"
+    return "implicated" if abs(mean) > N_SD * sd else "determined, no change resolved"
+
+
+def r6_verdict(chi2: float, dof: int) -> str:
+    """Reading rule R6 of docs/design.md sections 5 and 7."""
+    if dof == 0:
+        return "nothing is tested"
+    if chi2_sf(chi2, dof) < R6_P:
+        return "no force field in this family fits all data"
+    return "a point of this family fits all data"
+
+
+def _pair_test(problem: Problem, pairs: dict[str, Any]) -> dict[str, Any]:
+    """R6 for the joint set with the pairs, with the band and at each of its edges."""
+    rows = {"with the band": pairs["headline"], **pairs.get("edges", {})}
+    i = problem.labels.index("EMC_pairs")
+    out = {}
+    for name, row in rows.items():
+        value = row["ln_epsEMC_pairs"]
+        d, cov = problem.d.copy(), problem.cov.copy()
+        d[i], cov[i, i] = value["value"], value["sd"] ** 2
+        case = Problem(problem.labels, d, problem.jac, cov, problem.cov_j, problem.draw_j)
+        free = case.free_fit(case.invert(MAIN_WIDTH)["weight"])
+        chi2 = float(free["chi2"])
+        out[name] = {
+            "chi2": chi2,
+            "dof": free["dof"],
+            "p": chi2_sf(chi2, free["dof"]),
+            "outcome": r6_verdict(chi2, free["dof"]),
+        }
+    return out
 
 
 def _inversion(problem: Problem, width: float) -> dict[str, Any]:
@@ -874,10 +1085,8 @@ def _inversion(problem: Problem, width: float) -> dict[str, Any]:
     strength[: len(singular)] = singular
     resolved = strength**2 / (1 + strength**2)
     n = len(problem.d)
-    # Without the prior: the best theta of any size, in units of the same noise.
-    rank = int(np.linalg.matrix_rank(whitened))
-    free = np.linalg.pinv(whitened) @ (chol @ problem.d)
-    free_chi2 = float(((chol @ problem.d - whitened @ free) ** 2).sum())
+    free = problem.free_fit(fit["weight"])
+    dof, free_chi2 = free["dof"], float(free["chi2"])
     chi2 = float(fit["chi2"])
     return {
         "ln_change": {
@@ -898,17 +1107,19 @@ def _inversion(problem: Problem, width: float) -> dict[str, Any]:
             if r <= 1 - R5_VARIANCE_SHARE
         ],
         "chi2": {
+            "value": free_chi2 if dof else 0.0,
+            "dof": dof,
+            "p": chi2_sf(free_chi2, dof) if dof else None,
+            "outcome": r6_verdict(free_chi2, dof),
+            "required_factor": _by_knob(np.exp(np.clip(free["theta"], -50, 50))),
+            "meaning": "without the prior: a change of any size; degrees of freedom are the data "
+            "minus the knobs they determine",
+        },
+        "chi2_with_prior": {
             "value": chi2,
             "dof": n,
             "p": chi2_sf(chi2, n),
-            "meaning": "data misfit plus prior: can a change of the assumed size fit all data",
-        },
-        "chi2_without_prior": {
-            "value": free_chi2 if n > rank else 0.0,
-            "dof": n - rank,
-            "p": chi2_sf(free_chi2, n - rank) if n > rank else None,
-            "required_factor": _by_knob(np.exp(np.clip(free, -50, 50))),
-            "meaning": "a change of any size; with dof 0 the fit is exact and tests nothing",
+            "meaning": "secondary: data misfit plus prior term, which hides a misfit",
         },
         "misfit_in_sd": dict(
             zip(
@@ -932,12 +1143,14 @@ def _single_knob(parts: Problem) -> dict[str, Any]:
             out[SCANNED[k]] = {"note": "its effect on kappa is not resolved: no statement"}
             continue
         change = parts.d[0] / slope
+        scanned = [r["x"] for r in load(SCAN)["runs"].values() if r["knob"] == SCANNED[k]]
         sd = math.sqrt(parts.cov[0, 0] + (change * slope_sd) ** 2) / abs(slope)
         rho, rho_sd = parts.jac[1, k] * change, abs(parts.jac[1, k]) * sd
         out[SCANNED[k]] = {
             "ln_change": _val(change, sd, "ln(scale factor)", SCAN, KAPPA_ID, FINITE_SIZE),
             "required_factor": math.exp(change),
             "ln_density_change": _val(rho, rho_sd, "ln(rho/rho_M1)", SCAN),
+            "outside_scanned_range": not min(scanned) <= math.exp(change) <= max(scanned),
             "density_misfit_in_sd": (rho - parts.d[1])
             / math.hypot(rho_sd, math.sqrt(parts.cov[1, 1])),
         }
@@ -982,11 +1195,16 @@ def twin_scores(problem: Problem, width: float, theta: np.ndarray, d: np.ndarray
     sd = np.sqrt(np.diagonal(fit["cov"], axis1=-2, axis2=-1))
     error = fit["mean"] - theta
     p = np.array([chi2_sf(c, len(problem.d)) for c in fit["chi2"]])
+    free = problem.free_fit(fit["weight"], d)
+    dof = free["dof"]
     return {
         "cases": len(theta),
         "inside_68": _by_knob((np.abs(error) < sd).mean(axis=0)),
         "mean_error": _by_knob(error.mean(axis=0)),
-        "rejected_at_5_percent": float((p < R6_P).mean()),
+        "rejected_by_R6": float(np.mean([chi2_sf(c, dof) < R6_P for c in free["chi2"]]))
+        if dof
+        else None,
+        "rejected_with_prior_term": float((p < R6_P).mean()),
     }
 
 
@@ -1004,7 +1222,10 @@ def _twins(problems: dict[str, Problem], rng: np.random.Generator) -> dict[str, 
     outside = {}
     for row, size in (
         ("kappa_electrolyte", float(main.d[0])),
-        ("density_electrolyte", 5 * math.sqrt(main.cov[1, 1])),
+        (
+            "density_electrolyte",
+            max(abs(p["ln_error"]["value"]) for p in density_errors()),
+        ),
     ):
         theta, d = twin_data(main, MAIN_WIDTH, rng, N_TWINS, given_neat=True)
         d[:, main.labels.index(row)] += size
@@ -1016,7 +1237,8 @@ def _twins(problems: dict[str, Problem], rng: np.random.Generator) -> dict[str, 
         "passed": all(R7_RANGE[0] <= v <= R7_RANGE[1] for v in inside),
         "outside_the_family": outside,
         "outside_note": "an extra gap that no knob causes, at the measured neat EMC: in kappa as "
-        "large as the whole observed gap, in the electrolyte's density 5 SD",
+        "large as the whole observed gap, in the density as large as M1's largest error over "
+        "concentration",
         "limit": "the twins are log-linear like the inversion; they do not test that assumption",
     }
 
@@ -1024,7 +1246,7 @@ def _twins(problems: dict[str, Problem], rng: np.random.Generator) -> dict[str, 
 # --- 7. What would help most ----------------------------------------------------------------------
 
 
-def _next_steps(parts: Problem) -> dict[str, Any]:
+def _next_steps(parts: Problem, curvature: float) -> dict[str, Any]:
     """Posterior covariance after one more measurement or simulation, at the present estimate."""
     rows = DATA_SETS[MAIN_SET]
     width = MAIN_WIDTH
@@ -1064,6 +1286,12 @@ def _next_steps(parts: Problem) -> dict[str, Any]:
     options["the 1 M scan with four times the data"] = (
         covariance(cov_j=repeat),
         "simulation; halves the errors of the exponents",
+    )
+    straight = parts.cov.copy()
+    straight[kappa_row, kappa_row] -= curvature
+    options["epsEMC probes in the electrolyte at the neat-EMC value"] = (
+        covariance(cov=straight),
+        "simulation; replaces the allowance for curvature outside the scan",
     )
     longer = parts.cov.copy()
     longer[kappa_row, kappa_row] -= 0.75 * observed_gaps()["kappa_model_ln_sd"] ** 2
@@ -1141,77 +1369,89 @@ def _next_steps(parts: Problem) -> dict[str, Any]:
 # --- Result ---------------------------------------------------------------------------------------
 
 
-def _curvature_variant(parts: Problem, r3: dict[str, Any]) -> dict[str, Any]:
-    """Inversion of the main set when kappa may be curved in epsEMC as much as the scan allows."""
-    case = r3["cases"]
-    linear, curved = case["epsEMC_alone"]["P"], case["epsEMC_alone_quadratic"]["P"]
-    cov = parts.cov.copy()
-    cov[0, 0] += (curved["value"] - linear["value"]) ** 2 + curved["sd"] ** 2 - linear["sd"] ** 2
-    problem = Problem(parts.labels, parts.d, parts.jac, cov, parts.cov_j, parts.draw_j)
-    problem = problem.subset(DATA_SETS[MAIN_SET])
-    out = {}
+def _zeta(problem: Problem) -> dict[str, Any]:
+    """The change of the ion charge scale and its R5 outcome in one treatment of the errors."""
+    k = KNOBS.index("zeta")
+    by_width = {}
     for width in PRIOR_WIDTHS:
         fit = problem.invert(width)
-        sd = np.sqrt(np.diag(fit["cov"]))
-        out[f"{width:g}"] = {
-            "ln_change": {
-                k: _val(fit["mean"][i], sd[i], "ln(scale factor)", *_sources(problem.labels))
-                for i, k in enumerate(KNOBS)
-            },
-            "verdicts": {k: r5_verdict(fit["mean"][i], sd[i], width) for i, k in enumerate(KNOBS)},
+        mean, sd = fit["mean"][k], math.sqrt(fit["cov"][k, k])
+        by_width[f"{width:g}"] = {
+            "ln_change": _val(mean, sd, "ln(scale factor)", *_sources(problem.labels)),
+            "verdict": r5_verdict(mean, sd, width),
         }
-    return out
+    seen = {v["verdict"] for v in by_width.values()}
+    return {
+        "by_prior_width": by_width,
+        "outcome": seen.pop() if len(seen) == 1 else "prior-dependent",
+    }
 
 
 def _readings(result: dict[str, Any]) -> dict[str, Any]:
     r3, r4 = result["neat_liquid_predicts_kappa"], result["pair_energies"]
     inversion, twins = result["inversion"], result["twins"]
-    head = r3["cases"][r3["headline"]]
     if not twins["passed"]:
         failed = "no level-3 result is reported: the twin experiments failed (R7)"
         return {
             **{rule: {"outcome": failed} for rule in ("R3", "R4", "R5", "R6")},
             "R7": {"outcome": "failed", "lowest": twins["lowest"], "highest": twins["highest"]},
         }
-    fits = {
-        name: {w: by_width[w]["chi2"]["p"] for w in by_width}
-        for name, by_width in inversion["posteriors"].items()
-    }
-    joint = [p for name in ("both", "both_and_pairs") for p in fits[name].values()]
+    head, main = r3["cases"][r3["headline"]], f"{MAIN_WIDTH:g}"
+    undecided = ", undecided within the band"
+    edges = {b: e["verdict"] for b, e in r4.get("edges", {}).items()}
+    tests = inversion["pair_test"]
+    pair_outcomes = {t["outcome"] for t in tests.values()}
+    zeta = inversion["posteriors"][MAIN_SET][main]["ln_change"]["zeta"]
     return {
         "R3": {
             "outcome": head["verdict"],
+            "power": r3["power"],
             "P": head["P"],
             "N": r3["observed_gap_N"],
+            "P_over_N_range": r3["P_over_N_range"],
             "by_case": {k: c["verdict"] for k, c in r3["cases"].items()},
         },
         "R4": {
-            "outcome": r4["headline"]["verdict"],
+            "outcome": r4["headline"]["verdict"]
+            + (undecided if len({*edges.values()}) > 1 else ""),
+            "epsEMC_pairs": r4["headline"]["epsEMC_pairs"],
+            "epsEMC_pairs_uncorrected": r4["without_sapt_correction"]["epsEMC_pairs"],
             "apart_in_sd": r4["headline"]["apart_in_sd"],
             "band_applied": r4["band"] is not None,
-            "at_band_edges": {b: e["verdict"] for b, e in r4.get("edges", {}).items()},
+            "band_centre": None if r4["band"] is None else r4["band"]["value"],
+            "at_band_edges": edges,
             "flips_at_underbinding": r4["verdict_flips_at_underbinding"],
+            "explanations": r4["explanations"],
         },
         "R5": {
             "outcome": inversion["r5"][MAIN_SET],
             "data_set": MAIN_SET,
             "all_data_sets": inversion["r5"],
-            "with_curvature_allowed": _r5(inversion["curvature_allowed"]),
+            "zeta": {
+                "ln_change": zeta,
+                "ionicity_leverage": inversion["ionicity_leverage"],
+                "other_error_treatments": {
+                    name: {"ln_change": v["by_prior_width"][main]["ln_change"], "R5": v["outcome"]}
+                    for name, v in inversion["zeta_variants"].items()
+                },
+                "note": "no change of zeta is resolved; that is not evidence that the ions are "
+                "right, because an ion error in kappa would be absorbed here",
+            },
         },
         "R6": {
-            "outcome": "no force field in this family fits all data"
-            if max(joint) < R6_P
-            else "a point of this family fits all data"
-            if min(joint) >= R6_P
-            else "prior-dependent",
-            "p": fits,
-            "p_without_prior": inversion["posteriors"]["both_and_pairs"][f"{MAIN_WIDTH:g}"][
-                "chi2_without_prior"
-            ]["p"],
-            "weakness": "an error in kappa that no knob causes is absorbed by zeta, not rejected",
-            "share_rejected_with_a_false_kappa_gap": twins["outside_the_family"][
-                "kappa_electrolyte"
-            ]["rejected_at_5_percent"],
+            "outcome": inversion["posteriors"][MAIN_SET][main]["chi2"]["outcome"],
+            "data_set": MAIN_SET,
+            "with_pairs": {
+                "outcome": tests["with the band"]["outcome"]
+                + (undecided if len(pair_outcomes) > 1 else ""),
+                "tests": tests,
+                "note": "its one degree of freedom compares epsEMC from neat EMC with epsEMC from "
+                "the pairs: this is R4 again, not new evidence",
+            },
+            "p_with_prior_term": {
+                name: {w: v["chi2_with_prior"]["p"] for w, v in by_width.items()}
+                for name, by_width in inversion["posteriors"].items()
+            },
         },
         "R7": {
             "outcome": "passed",
@@ -1227,11 +1467,18 @@ def run() -> dict[str, Any]:
     rng = np.random.default_rng(SEED)
     pairs = _pairs_result(rng)
     r3 = _prediction(rng)
-    parts = full_problem(rng, pairs)
+    # The kappa gap carries what the scan cannot say about curvature outside its range, and the 1 M
+    # density what M1's error over concentration says one density cannot tell.
+    curvature = r3["extrapolation"]["variance_added_by_curvature"]
+    face_value = full_problem(rng, pairs)
+    parts = face_value.with_noise(curvature, density_model_error() ** 2)
     problems = {name: parts.subset(rows) for name, rows in DATA_SETS.items()}
     posteriors = {
         name: {f"{w:g}": _inversion(p, w) for w in PRIOR_WIDTHS} for name, p in problems.items()
     }
+    neat = _neat_result(rng)
+    real_gaps = parts.d.tolist()
+    real_gaps[2:4] = [neat["gap_ln"][k] for k in ("rho", "dh_vap")]
     result = {
         "naming": "Changes are 'required if this family had to explain the gap'. None is a "
         "force-field parameter or a proposed value.",
@@ -1241,13 +1488,15 @@ def run() -> dict[str, Any]:
             DENSITY_ID,
             EMC_DENSITY_ID,
             *EMC_DHVAP_IDS,
+            DMC_DHVAP_ID,
             EC_DHVAP_ID,
             ETA_FIT_ID,
         ],
-        "uses_only_the_precision_of": [DRS_ID, "kozlova2008_table1_dmc_dhvap"],
+        "uses_only_the_precision_of": [DRS_ID],
         "seed": SEED,
         "jacobian": _jacobian_result(),
-        "neat_emc": _neat_result(rng),
+        "neat_emc": neat,
+        "electrolyte_density": _density_result(face_value),
         "neat_liquid_predicts_kappa": r3,
         "pair_energies": pairs,
         "inversion": {
@@ -1255,13 +1504,20 @@ def run() -> dict[str, Any]:
             "knobs": list(KNOBS),
             "data": {
                 name: {
-                    "ln_gap": float(parts.d[i]),
+                    "ln_gap": real_gaps[i],
+                    "ln_gap_linearised": float(parts.d[i]),
                     "sd": math.sqrt(parts.cov[i, i]),
                     "exponents": _by_knob(parts.jac[i]),
                 }
                 for i, name in enumerate(LABELS)
             },
-            "single_knob": _single_knob(parts),
+            "data_note": "ln_gap is ln(measured/M1). For neat EMC the inversion uses the local "
+            "linear model near the solution, extrapolated back to M1: ln_gap_linearised",
+            "noise_allowances": {
+                "kappa_curvature_sd": math.sqrt(curvature),
+                "density_model_error_sd": density_model_error(),
+            },
+            "single_knob": _single_knob(face_value),
             "ionicity_leverage": {
                 "d_ln_zeta_per_d_ln_ionicity": float(1 / -parts.jac[0, 0]),
                 "note": "if the knobs also changed kappa/kappa_NE by a factor f, ln zeta would "
@@ -1269,13 +1525,21 @@ def run() -> dict[str, Any]:
             },
             "posteriors": posteriors,
             "r5": {name: _r5(by_width) for name, by_width in posteriors.items()},
-            "curvature_allowed": _curvature_variant(parts, r3),
+            "r5_note": "for electrolyte data alone, the verdict on sigmaEMC rests on its assumed "
+            "effect on the density",
+            "pair_test": _pair_test(problems["both_and_pairs"], pairs),
+            "zeta_variants": {
+                "curvature allowed, 1 M density at face value": _zeta(
+                    face_value.with_noise(kappa=curvature).subset(DATA_SETS[MAIN_SET])
+                ),
+                "no allowance at all": _zeta(face_value.subset(DATA_SETS[MAIN_SET])),
+            },
         },
         "twins": _twins(problems, rng),
-        "next_steps": _next_steps(parts),
+        "next_steps": _next_steps(parts, curvature),
     }
     result["readings"] = _readings(result)
     if not result["twins"]["passed"]:  # rule R7: then no level-3 result is reported
-        for part in ("neat_liquid_predicts_kappa", "pair_energies", "inversion", "next_steps"):
+        for part in LEVEL_3_PARTS:
             del result[part]
     return result
