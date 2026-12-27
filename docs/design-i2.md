@@ -92,8 +92,10 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
   - Slopes are local and the change is large. A knob is ruled out only if it also fails with the slopes at ε × 0.85.
   - **Made precise on 2026-12-27, before any result.** "Would also have passed": the test is repeated with the knob's own
     g_H and errors, but with g_ρ/g_H of all ε together from the map. If |misfit| ≤ 2.91 there at either point, the test is blind.
-  - The errors come from 10 blocks of 15 frames. With so few blocks, chance exceeds 2.64 or 2.91 SE more often than the stated
-    5 %. The limits stay as written.
+  - **How often R8 is wrong by chance.** The errors come from 10 blocks, so they follow Student's t with about 9 degrees of
+    freedom, not a normal distribution. With the limit of 2.64 SE, a correct method then reads "disagrees" in about 15 % of cases,
+    not 5 % (six comparisons taken as independent). A limit of 3.36 SE would give 5 %. **The limit stays at 2.64 unless the
+    author changes it before the result** (§6, question 4).
 - **R10, LJ or charges (stage B).** Six data, ρ and ΔH_vap of three liquids. Compare the marginal likelihood of "LJ only" with
   that of "charges only". A family is named if |ln K| > 3 with the same sign at all three prior widths (§6, Q2). If neither
   family fits (p < 0.05): "neither alone". Otherwise: "not separated".
@@ -109,6 +111,8 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
    0.6 in ln θ as in R5. The LJ widths have no source yet.
 3. **EC control: which temperature?** EC melts near 36 °C, so 25 °C is a supercooled liquid. Proposal: 40 °C, if a checked
    ΔH_vap at that temperature is found for the ledger.
+4. **R8's limit: 2.64 or 3.36 SE?** 2.64 was meant to give 5 % false alarms and gives about 15 %, see §5. Proposal: 3.36, decided
+   before the study runs. A false alarm would only withhold the single parameters; it would not give a wrong one.
 
 ## 7. Not in this phase
 

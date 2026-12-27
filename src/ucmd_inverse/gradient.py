@@ -28,7 +28,7 @@ CHARGES = ("charge_scale", "q_carbonyl_C_from_O", "q_carbonyl_C_from_ester_O", "
 KNOBS = (*(f"eps_{c}" for c in CLASSES), *(f"sigma_{c}" for c in CLASSES), *CHARGES)
 TOP_KEYS = {
     *("study", "model", "system", "T_K", "molecules", "units", "estimator", "energy_check_sd"),
-    "points",
+    *("points", "provenance"),
 }
 ESTIMATOR = {
     "skip_ps": 500.0,
@@ -91,9 +91,14 @@ def check(data: dict[str, Any]) -> None:
     for key, want in ESTIMATOR.items():
         got = data["estimator"].get(key)
         require("estimator", got == want, f"{key} is {got!r}, not {want!r}")
+    origin = data["provenance"]
+    for key in ("script_sha256", "ucmd_analysis_version", "openmm_version"):
+        require("provenance", origin.get(key), f"no {key}")
+    same = set(origin.get("inputs_sha256") or {}) == set(data["energy_check_sd"])
+    require("provenance", same, "no hashes of the inputs of every run")
     require("energy check", len(data["energy_check_sd"]) == 12, "not 3 liquid and 9 gas runs")
-    worst = max(data["energy_check_sd"].values())
-    require("energy check", worst <= 0.02, f"off by {worst} SD")
+    for name, off in data["energy_check_sd"].items():  # one by one: max() would skip a NaN
+        require("energy check", off <= 0.02, f"{name} is off by {off} SD")
     require("points", tuple(data["points"]) == TAGS, f"{list(data['points'])}")
     known = load(MAP)["points"]
     for tag, point in data["points"].items():

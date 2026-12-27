@@ -45,6 +45,13 @@ def study(relative: float = 0.05, factor: float = 1.0) -> dict:
         "units": "",
         "estimator": copy.deepcopy(gr.ESTIMATOR),
         "energy_check_sd": {str(k): 0.001 for k in range(12)},
+        "provenance": {
+            "umbrella_commit": None,
+            "script_sha256": "0" * 64,
+            "ucmd_analysis_version": "made up",
+            "openmm_version": ["made up"],
+            "inputs_sha256": {str(k): {} for k in range(12)},
+        },
         "points": points,
     }
 
@@ -191,6 +198,11 @@ def setter(*path, value):
 IN_KNOB = ("points", "e100", "slopes", "eps_H")
 
 
+def lose_a_run(d):
+    for part in (d["energy_check_sd"], d["provenance"]["inputs_sha256"]):
+        part.pop("3")
+
+
 @pytest.mark.parametrize(
     ("name", "damage"),
     [
@@ -199,8 +211,11 @@ IN_KNOB = ("points", "e100", "slopes", "eps_H")
         ("names", setter("synthetic", value="yes")),
         ("estimator", setter("estimator", "skip_ps", value=0.0)),
         ("estimator", setter("estimator", "frames", "liquid", value=20)),
+        ("provenance", setter("provenance", "script_sha256", value="")),
+        ("provenance", lambda d: d["provenance"]["inputs_sha256"].pop("3")),
+        ("energy check", lose_a_run),
         ("energy check", setter("energy_check_sd", "3", value=0.05)),
-        ("energy check", lambda d: d["energy_check_sd"].pop("3")),
+        ("energy check", setter("energy_check_sd", "3", value=float("nan"))),
         ("points", lambda d: d["points"].pop("e070")),
         ("points", setter("points", "e085", "dh_vap_kjmol", value=54.6)),
         ("knobs", lambda d: d["points"]["e100"]["slopes"].pop("eps_H")),
