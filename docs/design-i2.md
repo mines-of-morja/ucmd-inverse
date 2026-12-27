@@ -1,10 +1,10 @@
 # ucmd-inverse, design of phase I2: Lennard-Jones or charges, and which atoms?
 
-- **Status:** proposal, 2026-12-27. **Waits for the author's approval; no code exists.** Sources named by study are in
-  [UnitcellMD](https://github.com/mines-of-morja/UnitcellMD).
+- **Status:** written 2026-12-27. **Stage A approved by the author the same day** ("continue, agreed"). Stage B is not
+  decided; it waits for D5. Sources named by study are in [UnitcellMD](https://github.com/mines-of-morja/UnitcellMD).
 - **Question:** phase I1 found that M1's EMC holds together too strongly. Which part of the force field does it: the
   Lennard-Jones (LJ) terms or the charges, and on which atoms?
-- **Recommendation:** approve stage A now (CPU only). Decide on stage B after D5, the test of the polarizable model R1 on
+- **Order:** stage A now (CPU only). Stage B is decided after D5, the test of the polarizable model R1 on
   neat EMC and DMC. If R1 is right there, M1's error is of little interest and stage B is not worth its GPU time.
 - **Diagnosis, never a fit** (design.md §1). No number from here is a parameter.
 
@@ -97,7 +97,7 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
 
 ## 6. Questions for the author
 
-1. **Approve stage A?** Recommended: yes.
+1. **Approve stage A?** Yes, 2026-12-27.
 2. **Prior widths for stage B.** R10 depends on how far LJ and charges may plausibly move, and the two have different units.
    Proposal: for the charges, the difference between LigParGen's and the QM (RESP) charges in `tools/qm`; for LJ, 0.15, 0.3 and
    0.6 in ln θ as in R5. The LJ widths have no source yet.
