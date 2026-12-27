@@ -81,7 +81,7 @@ from thermodynamics, 0.8–0.9 from the QM pairs). So R4 is a stated rule, not a
 - **The full force-field gradient.** Three scanned knobs are a small family. For static properties (ρ, ΔH_vap, g(r)) the
   derivative with respect to *every* LJ and charge parameter follows from fluctuations in trajectories that already
   exist: ∂⟨A⟩/∂θ = ⟨∂A/∂θ⟩ − β(⟨A ∂U/∂θ⟩ − ⟨A⟩⟨∂U/∂θ⟩). This needs the trajectories on the compute workstation. It is the
-  proposed phase I2 (`docs/roadmap.md`).
+  proposed phase I2 (`docs/roadmap.md`). (2026-12-27: they exist only for neat EMC, see `docs/design-i2.md` §2.)
 - Any new MD run, any parameter proposal, any use of the results in a recipe.
 
 ## 7. Amendments after the results
