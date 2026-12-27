@@ -41,6 +41,7 @@ FILES = [
 ]
 OPTIONAL = [
     "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
+    "studies/2026-12-27_i2a-emc-gradient/result/gradient.json",
 ]
 REPO_URL = "https://github.com/mines-of-morja/UnitcellMD"
 
