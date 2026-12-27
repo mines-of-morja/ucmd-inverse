@@ -22,6 +22,7 @@ bars and limits: **[docs/findings.md](docs/findings.md)**.
 | `ucmd-inverse transport` | κ, t₊, D±, thermodynamic factor | Onsager L_ij, Stefan–Maxwell Đ_ij: what the MD should produce |
 | `ucmd-inverse budget` | κ, η, ρ, measured and simulated | how much of the κ gap is viscosity, density, or ions |
 | `ucmd-inverse sensitivity` | gaps in ρ, ΔH_vap, κ, and QM pair energies | which force-field changes could explain them, and what stays undetermined |
+| `ucmd-inverse gradient` | slopes of neat EMC for 14 parameters | which single parameters cannot be the only cause ([phase I2](docs/design-i2.md); input not computed yet) |
 
 `ucmd-inverse all` recomputes `results/*.json` in a few seconds. No simulation is run.
 

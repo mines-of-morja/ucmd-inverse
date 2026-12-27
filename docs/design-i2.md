@@ -46,12 +46,14 @@ may not. Stage A measures this.
 ## 3. Stage A: EMC, no GPU
 
 1. Rerun the 9 gas runs of SC-7 with a frame every 10 ps; otherwise unchanged.
-2. Re-evaluate the 450 liquid frames and the gas frames for all 14 knobs. The code belongs in a UnitcellMD study and uses
-   `tools/oracle` (OpenMM), as D2 did. It writes one table; `ucmd-inverse` reads only that.
+2. Evaluate ∂U/∂θ of the 450 liquid frames and the gas frames for all 14 knobs. The code belongs in a UnitcellMD study
+   (`studies/2026-12-27_i2a-emc-gradient`) and uses `tools/oracle` (OpenMM), as D2 did. It writes one table; `ucmd-inverse`
+   reads only that.
 3. Apply rules R8 and R9.
 
-**Cost:** about 1 h of CPU for the gas. The energies are 450 × 29 evaluations of a 7500-atom box; their time is not known and is
-measured on five frames before the job is submitted.
+**Cost:** about 1 h of CPU for the gas, about half an hour for the liquid (4.4 s per frame at 7680 atoms, measured on another,
+busy computer). With geometric mixing, sums of r⁻¹² and r⁻⁶ per pair of atom classes give all ten LJ derivatives in one pass, and
+seven Coulomb energies give the charges.
 
 ## 4. Stage B: the control, after D5
 
@@ -88,6 +90,12 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
   - **Power, estimated beforehand:** the slopes of all ε together would fail by 3.1 SE if each slope is good to 12 %, and by only
     2.2 SE at 18 % (errors taken as independent, target ΔH_vap ± 1 kJ/mol). So the existing frames are just enough at best.
   - Slopes are local and the change is large. A knob is ruled out only if it also fails with the slopes at ε × 0.85.
+  - **Made precise on 2026-12-27, before any result.** "Would also have passed": the test is repeated with the knob's own
+    g_H and errors, but with g_ρ/g_H of all ε together from the map. If |misfit| ≤ 2.91 there at either point, the test is blind.
+  - **How often R8 is wrong by chance.** The errors come from 10 blocks, so they follow Student's t with about 9 degrees of
+    freedom, not a normal distribution. With the limit of 2.64 SE, a correct method then reads "disagrees" in about 15 % of cases,
+    not 5 % (six comparisons taken as independent). A limit of 3.36 SE would give 5 %. **The limit stays at 2.64 unless the
+    author changes it before the result** (§6, question 4).
 - **R10, LJ or charges (stage B).** Six data, ρ and ΔH_vap of three liquids. Compare the marginal likelihood of "LJ only" with
   that of "charges only". A family is named if |ln K| > 3 with the same sign at all three prior widths (§6, Q2). If neither
   family fits (p < 0.05): "neither alone". Otherwise: "not separated".
@@ -103,6 +111,8 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
    0.6 in ln θ as in R5. The LJ widths have no source yet.
 3. **EC control: which temperature?** EC melts near 36 °C, so 25 °C is a supercooled liquid. Proposal: 40 °C, if a checked
    ΔH_vap at that temperature is found for the ledger.
+4. **R8's limit: 2.64 or 3.36 SE?** 2.64 was meant to give 5 % false alarms and gives about 15 %, see §5. Proposal: 3.36, decided
+   before the study runs. A false alarm would only withhold the single parameters; it would not give a wrong one.
 
 ## 7. Not in this phase
 
