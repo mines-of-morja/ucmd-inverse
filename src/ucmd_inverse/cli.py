@@ -1,4 +1,4 @@
-"""Command line: ``ucmd-inverse transport|budget|sensitivity|all [--out DIR]``."""
+"""Command line: ``ucmd-inverse transport|budget|sensitivity|gradient|all [--out DIR]``."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 from ucmd_inverse import __version__
 from ucmd_inverse.snapshot import data_dir, manifest
 
-LEVELS = ("transport", "budget", "sensitivity")
+LEVELS = ("transport", "budget", "sensitivity", "gradient")
 
 
 def compute(level: str) -> dict:

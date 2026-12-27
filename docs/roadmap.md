@@ -5,7 +5,7 @@ Step 1 is prepared, nothing else is started. Each step needs the author's go, an
 | # | step | needs | what it settles |
 |---|---|---|---|
 | **1** | **t₊ and L_ij of M1 from the existing V-2 trajectories** (1 M EC:EMC, 20 °C, 66.5 ns analysed) | the trajectories on the compute workstation; no new MD | which ion M1 gets more wrong (rule R1). Expected error of t₊ about 0.06. The measured t₊ (±0.1) then limits the answer |
-| **2** | **The full gradient from fluctuations** (phase I2, below) for neat EMC, DMC and EC | existing NPT trajectories, a CPU | Lennard-Jones or charges, and which atom types |
+| **2** | **The full gradient from fluctuations** (phase I2, [proposal](design-i2.md)): stage A for EMC, stage B adds DMC and EC | A: SC-7's EMC trajectories and about 1 h of new gas runs, CPU only. B: about 5 h of GPU, after R1's neat-liquid test | A: whether the method works, and which single parameters cannot be the only cause. B: Lennard-Jones or charges |
 | **3** | **σ(EMC) and a larger ε(EMC) step in the electrolyte**, plus the same knobs for DMC | about 5 ns per probe on the GPU, as in the scan of 2026-11-24 | removes the two assumptions that carry most of the level-3 error |
 | **4** | **The same inversion on R1**, the polarizable model, once it has neat-EMC and neat-DMC results | R1's gates 2 and 3 | whether polarization removes the gap, or only moves it |
 
@@ -27,6 +27,9 @@ python3 tools/make_snapshot.py PATH_TO_UnitcellMD
   to `results/*.json`, so the tests fail until the text and that test say what the results say.
 
 ## Phase I2: every parameter at once
+
+**Corrected 2026-12-27:** the existing trajectories cover only part of this. The gas runs stored no frames, and neat DMC and EC
+have no long run with the right thermostat. The design, its costs and its reading rules are in [design-i2.md](design-i2.md).
 
 The scan moved three knobs, one run per value. For a static property A the derivative with respect to any parameter θ
 follows from one equilibrium trajectory:

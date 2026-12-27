@@ -1,0 +1,79 @@
+{
+ "uses_experiment": [
+  "oh2018_table1_emc_density_nd",
+  "studies/2026-12-07_sc7-step1a/result/solve.json"
+ ],
+ "uses_model": [
+  "studies/2026-12-07_sc7-step1a/result/step1a.json"
+ ],
+ "map_slopes_all_eps": {
+  "e100": {
+   "dln_rho": {
+    "value": 0.21947383706226578,
+    "sd": 0.005648493512482362
+   },
+   "dln_dh_vap": {
+    "value": 1.0605963544113663,
+    "sd": 0.01632819223974679
+   }
+  },
+  "e085": {
+   "dln_rho": {
+    "value": 0.2717824724224247,
+    "sd": 0.002111489016700944
+   },
+   "dln_dh_vap": {
+    "value": 1.0433512979153612,
+    "sd": 0.007067814328348206
+   }
+  },
+  "e070": {
+   "dln_rho": {
+    "value": 0.3342738769237866,
+    "sd": 0.004459365791167001
+   },
+   "dln_dh_vap": {
+    "value": 1.0227491966806284,
+    "sd": 0.023776602632347175
+   }
+  }
+ },
+ "limits": {
+  "R8": {
+   "used": 2.64,
+   "exact": 2.638257273476751
+  },
+  "R9": {
+   "used": 2.91,
+   "exact": 2.913726318334338
+  },
+  "note": "for normal errors. The errors come from 10 blocks, so chance exceeds the limits more often than 5 %"
+ },
+ "needed_change": {
+  "dln_rho": {
+   "value": -0.031343763210018964,
+   "sd": 0.0005619649202742341
+  },
+  "dln_dh_vap": {
+   "value": -0.2986318623907186,
+   "sd": 0.02471453360546326
+  }
+ },
+ "readings": {
+  "R8": {
+   "outcome": "not evaluable",
+   "missing_input": "studies/2026-12-27_i2a-emc-gradient/result/gradient.json"
+  },
+  "R9": {
+   "outcome": "not evaluable",
+   "missing_input": "studies/2026-12-27_i2a-emc-gradient/result/gradient.json"
+  }
+ },
+ "_meta": {
+  "tool": "ucmd-inverse 0.1.0",
+  "level": "gradient",
+  "input_repository": "https://github.com/mines-of-morja/UnitcellMD",
+  "input_commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+  "status": "diagnosis, not a force-field parameter (docs/design.md section 1)"
+ }
+}
