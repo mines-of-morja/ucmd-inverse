@@ -40,14 +40,14 @@
  },
  "limits": {
   "R8": {
-   "used": 2.64,
-   "exact": 2.638257273476751
+   "used": 3.36,
+   "basis": "5 % for six, Student's t, 9 degrees of freedom"
   },
   "R9": {
    "used": 2.91,
-   "exact": 2.913726318334338
+   "basis": "5 % for 14, normal errors"
   },
-  "note": "for normal errors. The errors come from 10 blocks, so chance exceeds the limits more often than 5 %"
+  "note": "the errors come from 10 blocks, so chance exceeds R9's limit more often than 5 %"
  },
  "needed_change": {
   "dln_rho": {

@@ -79,7 +79,7 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
   | ∂ln ΔH_vap/∂ln ε | 1.061 ± 0.016 | 1.043 ± 0.007 | 1.023 ± 0.024 |
 
   - Any slope with an error above 25 % of its value: "too noisy". Existing frames do not suffice.
-  - Otherwise, any of the six apart by more than 2.64 combined SE (5 % for six comparisons): "disagrees". No result for single
+  - Otherwise, any of the six apart by more than 3.36 combined SE (5 % for six comparisons): "disagrees". No result for single
     atom classes is reported until the reason is found.
   - The errors above are the map's noise only. A parabola through three points has no check on its own shape.
 - **R9, single causes (stage A).** Neat EMC needs Δln ρ = −0.031 and Δln ΔH_vap = −0.299. A knob that is the only cause must move
@@ -92,10 +92,10 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
   - Slopes are local and the change is large. A knob is ruled out only if it also fails with the slopes at ε × 0.85.
   - **Made precise on 2026-12-27, before any result.** "Would also have passed": the test is repeated with the knob's own
     g_H and errors, but with g_ρ/g_H of all ε together from the map. If |misfit| ≤ 2.91 there at either point, the test is blind.
-  - **How often R8 is wrong by chance.** The errors come from 10 blocks, so they follow Student's t with about 9 degrees of
-    freedom, not a normal distribution. With the limit of 2.64 SE, a correct method then reads "disagrees" in about 15 % of cases,
-    not 5 % (six comparisons taken as independent). A limit of 3.36 SE would give 5 %. **The limit stays at 2.64 unless the
-    author changes it before the result** (§6, question 4).
+  - **R8's limit was 2.64 SE until 2026-12-27.** The author raised it to 3.36 before any result existed (§6, question 4). The
+    errors come from 10 blocks, so the differences follow Student's t with about 9 degrees of freedom, not a normal distribution.
+    A correct method would have read "disagrees" in about 15 % of cases at 2.64 SE; at 3.36 SE it is 5 %. The price: a real
+    disagreement between 2.64 and 3.36 SE now passes.
 - **R10, LJ or charges (stage B).** Six data, ρ and ΔH_vap of three liquids. Compare the marginal likelihood of "LJ only" with
   that of "charges only". A family is named if |ln K| > 3 with the same sign at all three prior widths (§6, Q2). If neither
   family fits (p < 0.05): "neither alone". Otherwise: "not separated".
@@ -111,8 +111,8 @@ Known when these were written: SC-7's map, D2, the pair energies, and all result
    0.6 in ln θ as in R5. The LJ widths have no source yet.
 3. **EC control: which temperature?** EC melts near 36 °C, so 25 °C is a supercooled liquid. Proposal: 40 °C, if a checked
    ΔH_vap at that temperature is found for the ledger.
-4. **R8's limit: 2.64 or 3.36 SE?** 2.64 was meant to give 5 % false alarms and gives about 15 %, see §5. Proposal: 3.36, decided
-   before the study runs. A false alarm would only withhold the single parameters; it would not give a wrong one.
+4. **R8's limit: 2.64 or 3.36 SE?** 3.36, decided by the author on 2026-12-27 and confirmed on 2026-12-28, before the study ran.
+   2.64 was meant to give 5 % false alarms and gave about 15 %, see §5. R9's 2.91 SE and the 25 % limit stay.
 
 ## 7. Not in this phase
 
