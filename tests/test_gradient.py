@@ -3,7 +3,9 @@
 import copy
 import hashlib
 import json
+import math
 import shutil
+from statistics import NormalDist
 
 import numpy as np
 import pytest
@@ -114,7 +116,8 @@ def test_needed_change_is_that_of_the_design() -> None:
     ("relative", "factor", "outcome"),
     [
         (0.05, 1.0, "agrees"),
-        (0.05, 1.2, "disagrees"),
+        (0.05, 1.2, "agrees"),  # 3.3 SE, just inside the limit
+        (0.05, 1.25, "disagrees"),  # 4 SE
         (0.05, 0.8, "disagrees"),
         (0.3, 1.0, "too noisy"),
         (0.3, 1.2, "too noisy"),
@@ -124,10 +127,23 @@ def test_r8(relative, factor, outcome) -> None:
     assert gr.rule_r8(study(relative, factor)["points"])["outcome"] == outcome
 
 
-def test_r8_and_r9_limits_are_those_of_the_normal_distribution() -> None:
-    limits = gr.run()["limits"]
-    for rule in ("R8", "R9"):
-        assert limits[rule]["used"] == pytest.approx(limits[rule]["exact"], abs=0.005)
+def test_limit_of_r8_gives_5_percent_with_errors_from_10_blocks() -> None:
+    """Six comparisons, Student's t with 9 degrees of freedom; its density integrated here."""
+    dof = gr.ESTIMATOR["liquid_blocks"] - 1
+    norm = math.gamma((dof + 1) / 2) / (math.sqrt(dof * math.pi) * math.gamma(dof / 2))
+
+    def six_two_sided_tails(limit: float) -> float:
+        t = (np.arange(20000) + 0.5) * limit / 20000
+        density = norm * (1 + t**2 / dof) ** (-(dof + 1) / 2)
+        return 6 * (1 - 2 * float(density.mean()) * limit)
+
+    assert six_two_sided_tails(gr.LIMIT_R8) == pytest.approx(0.05, abs=0.001)
+    assert six_two_sided_tails(2.64) > 0.15  # the limit until 2026-12-27, meant to give 5 %
+    assert f"{gr.LIMIT_R8} combined SE" in gr.rule_r8(study(0.05)["points"])["rule"]
+
+
+def test_limit_of_r9_is_that_of_the_normal_distribution() -> None:
+    assert pytest.approx(NormalDist().inv_cdf(1 - 0.05 / 28), abs=0.005) == gr.LIMIT_R9
 
 
 def test_misfit_is_one_sd_in_repeats() -> None:

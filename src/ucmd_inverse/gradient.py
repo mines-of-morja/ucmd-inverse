@@ -8,7 +8,6 @@ This is a diagnosis: no number here is a force-field parameter (docs/design.md s
 """
 
 import math
-from statistics import NormalDist
 from typing import Any
 
 import numpy as np
@@ -38,8 +37,8 @@ ESTIMATOR = {
 }
 
 NOISY = 0.25  # design-i2.md section 5, R8
-LIMIT_R8 = 2.64  # 5 % for six comparisons (Bonferroni)
-LIMIT_R9 = 2.91  # 5 % for 14 knobs
+LIMIT_R8 = 3.36  # 5 % for six comparisons (Bonferroni), Student's t with 9 degrees of freedom
+LIMIT_R9 = 2.91  # 5 % for 14 knobs, normal errors
 
 
 # --- SC-7's explicit map -----------------------------------------------------------------------
@@ -148,7 +147,7 @@ def rule_r8(points: dict[str, Any]) -> dict[str, Any]:
         outcome = "disagrees"
     return {
         "rule": "slopes for all eps together against SC-7's map: an error above 25 % is 'too "
-        "noisy'; otherwise a difference above 2.64 combined SE 'disagrees'",
+        "noisy'; otherwise a difference above 3.36 combined SE 'disagrees'",
         "outcome": outcome,
         "comparisons": rows,
     }
@@ -220,10 +219,10 @@ def run() -> dict[str, Any]:
         "uses_model": [MAP],
         "map_slopes_all_eps": map_slopes(),
         "limits": {
-            "R8": {"used": LIMIT_R8, "exact": NormalDist().inv_cdf(1 - 0.05 / 12)},
-            "R9": {"used": LIMIT_R9, "exact": NormalDist().inv_cdf(1 - 0.05 / 28)},
-            "note": "for normal errors. The errors come from 10 blocks, so chance exceeds the "
-            "limits more often than 5 %",
+            "R8": {"used": LIMIT_R8, "basis": "5 % for six, Student's t, 9 degrees of freedom"},
+            "R9": {"used": LIMIT_R9, "basis": "5 % for 14, normal errors"},
+            "note": "the errors come from 10 blocks, so chance exceeds R9's limit more often than "
+            "5 %",
         },
     }
     if not available(SLOPES):
