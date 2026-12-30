@@ -1,10 +1,10 @@
 {
  "repository": "https://github.com/mines-of-morja/UnitcellMD",
- "commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+ "commit": "1a1f88b2938a5bf69dff23375cb5f433b846a980",
  "files": {
   "docs/research/summary/literature.json": {
-   "sha256": "5cbacc425b5a75b48156df62b1a97482c9f46a628c1277ce96a28c74525f2589",
-   "bytes": 127956
+   "sha256": "4800a083c9b167d71f1c2ecd671281e100e44fdeb979f3c70254dcbb0e10a196",
+   "bytes": 136469
   },
   "docs/research/targets/targets.json": {
    "sha256": "6eef94d1fdb81155d92d32c94f35e7e1a1fb72aa3a4c69bd89380a61ea7d948d",
@@ -93,10 +93,15 @@
   "studies/2026-12-22_m1-dmc-ec-pairs/result.json": {
    "sha256": "980249ac0432ff64dcd573d9b760a5f63324eda3e1c755e48d1d9e4660b43c16",
    "bytes": 35298
+  },
+  "studies/2026-12-24_m1-tplus-v2/result/tplus.json": {
+   "sha256": "84241d51a816739f7cbdc8128aa8e126600e45459acfb0f4781b69d63459bfee",
+   "bytes": 8764
+  },
+  "studies/2026-12-27_i2a-emc-gradient/result/gradient.json": {
+   "sha256": "9b43724356e5ac5c8e630e9743a2961d51e4c9b22e758c0cc1b36259546140ed",
+   "bytes": 20681
   }
  },
- "optional_absent": [
-  "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
-  "studies/2026-12-27_i2a-emc-gradient/result/gradient.json"
- ]
+ "optional_absent": []
 }
