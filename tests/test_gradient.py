@@ -1,4 +1,4 @@
-"""Rules R8 and R9 of docs/design-i2.md, on made-up slopes. No result of the study exists yet."""
+"""Rules R8 and R9 of docs/design-i2.md, on made-up slopes; the study's own result is not used."""
 
 import copy
 import hashlib

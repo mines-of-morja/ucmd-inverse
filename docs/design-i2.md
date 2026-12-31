@@ -1,6 +1,7 @@
 # ucmd-inverse, design of phase I2: Lennard-Jones or charges, and which atoms?
 
-- **Status:** written 2026-12-27. **Stage A approved by the author the same day** ("continue, agreed"). Stage B is not
+- **Status:** written 2026-12-27. **Stage A approved by the author the same day** ("continue, agreed") and evaluated 2026-12-31:
+  R8 "agrees", R9 in [findings.md](findings.md) §3. The text below is as it was before the result. Stage B is not
   decided; it waits for D5. Sources named by study are in [UnitcellMD](https://github.com/mines-of-morja/UnitcellMD).
 - **Question:** phase I1 found that M1's EMC holds together too strongly. Which part of the force field does it: the
   Lennard-Jones (LJ) terms or the charges, and on which atoms?

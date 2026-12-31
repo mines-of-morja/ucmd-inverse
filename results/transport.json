@@ -13,8 +13,7 @@
  ],
  "uses_model": [
   "docs/research/finite-size/v2.json",
-  "docs/research/trials/T1/t1_result.json",
-  "studies/2026-12-07_sc2-a15-gk-velocities/result/sc2_a15_long.json"
+  "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
  ],
  "conventions": {
   "frame": "SOL: velocity of EC + EMC, mass-weighted (ADR 0013); COM columns for MD",
@@ -4753,6 +4752,246 @@
    "mean_without_it": 0.3887322858551205,
    "sem_without_it": 0.027018729634625805,
    "note": "kept in the mean; shown because it alone moves it"
+  },
+  "onsager": {
+   "study": "2026-12-24_m1-tplus-v2",
+   "c_mol_per_L": 0.9932927322050825,
+   "c0_mol_per_L": 10.567618268440448,
+   "T_K": 293.15,
+   "runs": 7,
+   "estimator": {
+    "skip_ps": 500.0,
+    "blocks": 5,
+    "fit_window_fraction": [
+     0.1,
+     0.5
+    ],
+    "charges": "formal",
+    "pooling": "ratio of means over runs, jackknife over runs"
+   },
+   "provenance": {
+    "ucmd_analysis_version": "0.0.0",
+    "ucmd_analysis_commit": "8d6b1824f3df3bb5926b12a4d22d4acf5335fefa",
+    "umbrella_commit": "5154fe14f3792a3b82e6ad56a6921d67611988d8"
+   },
+   "sd_basis": "jackknife over 7 runs, so 6 degrees of freedom",
+   "results": {
+    "kappa": {
+     "value": 0.34729337672647614,
+     "sd": 0.04731405882382618,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "kappa_NE": {
+     "value": 0.5103210199470053,
+     "sd": 0.009279794029701848,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "sigma_plus": {
+     "value": 0.10255565544625644,
+     "sd": 0.019190601569151783,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "sigma_minus": {
+     "value": 0.2447377212802196,
+     "sd": 0.030368185288481564,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "t_plus_SOL": {
+     "value": 0.2952997733873514,
+     "sd": 0.02319914379118175,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "t_plus_COM": {
+     "value": 0.37857756635688933,
+     "sd": 0.020267498624472524,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L0_pp_SOL": {
+     "value": 5.772180154850565e+36,
+     "sd": 4.6849060192904736e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L0_mm_SOL": {
+     "value": 1.1311086635546743e+37,
+     "sd": 6.086397265204544e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L0_pm_SOL": {
+     "value": 1.776977375572728e+36,
+     "sd": 8.570757430943219e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L_pp_COM": {
+     "value": 5.444097590761973e+36,
+     "sd": 4.063830884620371e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L_mm_COM": {
+     "value": 8.729621577407967e+36,
+     "sd": 4.732269785004262e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "L_pm_COM": {
+     "value": 3.222035644590425e+35,
+     "sd": 7.694205194324353e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "distinct_ratio_SOL": {
+     "value": 0.21991750277883554,
+     "sd": 0.10429054338960068,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "inverse_D_SM_plus_solvent": {
+     "value": 26942131812.600548,
+     "sd": 3125524149.913544,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "inverse_D_SM_minus_solvent": {
+     "value": 11289914659.281439,
+     "sd": 1681840116.6237743,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "inverse_D_SM_plus_minus": {
+     "value": 53423654068.19678,
+     "sd": 26825121557.62946,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "D_SM_plus_solvent": {
+     "value": 3.711658776505246e-11,
+     "sd": 4.3058504883344444e-12,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "D_SM_minus_solvent": {
+     "value": 8.857462878852675e-11,
+     "sd": 1.3194817543561896e-11,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "D_SM_plus_minus": {
+     "value": 1.8718300300527407e-11,
+     "sd": 9.398845692450927e-12,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": false,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    }
+   },
+   "not_reported": null,
+   "t_plus_SOL_per_run": {
+    "2026-11-28_box-size-1M-nvt1x/m1_1x_s1": 0.453735208177344,
+    "2026-11-28_box-size-1M-nvt1x/m1_1x_s2": 0.2969934395993659,
+    "2026-11-28_box-size-1M-nvt1x/m1_1x_s3": 0.6759937757642825,
+    "2026-11-28_box-size-1M-nvt2x/m1_2x_s1": 1.0619040183687436,
+    "2026-11-28_box-size-1M-nvt2x/m1_2x_s2": 0.3410477243436752,
+    "2026-11-28_box-size-1M-nvt8x/m1_8x_s1": 0.32842603570148415,
+    "2026-11-28_box-size-1M-nvt8x/m1_8x_s2": 0.22685756467093623
+   },
+   "t_plus_SOL_variants": {
+    "mean_of_ratios": {
+     "value": 0.2646337655515472,
+     "sd": 0.046680153063027245,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "runs": 7
+    },
+    "without_m1_1x_s3": {
+     "value": 0.30771238594147404,
+     "sd": 0.020346879510118945,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "runs": 6
+    },
+    "only_size_1x": {
+     "value": 0.2647059426490626,
+     "sd": 0.06103082505870248,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "runs": 3
+    },
+    "only_size_2x": {
+     "value": 0.3342427721936462,
+     "sd": 0.03851022631769793,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "runs": 2
+    },
+    "only_size_8x": {
+     "value": 0.28221713804083165,
+     "sd": 0.03337742322409196,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "runs": 2
+    }
+   }
   }
  },
  "comparison_m1_1M_20C": {
@@ -4778,15 +5017,628 @@
    "note": "a bound on the anion's gap, not a reading of R1: it says nothing about Li+"
   },
   "g_plus": {
-   "value": null,
-   "sd": null,
+   "value": 0.2701659564253547,
+   "sd": 0.6500276614428869,
    "unit": "1",
    "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
     "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
     "landesfeind2019_tplus_1M_20C_ec_emc",
-    "docs/research/finite-size/v2.json"
-   ],
-   "note": "not determined without t+ of M1"
+    "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+   ]
+  },
+  "g_minus": {
+   "value": 1.0586125524742591,
+   "sd": 0.17409033868327195,
+   "unit": "1",
+   "sources": [
+    "landesfeind2019_density_fit_ec_emc_3_7",
+    "landesfeind2019_dpm_eq18_ec_emc",
+    "landesfeind2019_kappa_eq15_ec_emc",
+    "landesfeind2019_table3_eq21_eq22_ec_emc",
+    "landesfeind2019_tplus_1M_20C_ec_emc",
+    "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+   ]
+  },
+  "onsager_against_targets": {
+   "kappa": {
+    "M1": {
+     "value": 0.34729337672647614,
+     "sd": 0.04731405882382618,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 0.839791,
+     "sd": 0.025193729999999998,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_kappa_eq15_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 0.4924976232735238,
+     "sd": 0.05360358377662247,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 9.187774185507187,
+    "ln_target_over_M1": {
+     "value": 0.8829831625430451,
+     "sd": 0.13950054951570293,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "t_plus_SOL": {
+    "M1": {
+     "value": 0.2952997733873514,
+     "sd": 0.02319914379118175,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 0.16,
+     "sd": 0.1,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": -0.1352997733873514,
+     "sd": 0.10265573667673876,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": -1.3179952506055088,
+    "ln_target_over_M1": {
+     "value": -0.6128172061176905,
+     "sd": 0.6299181558115842,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "sigma_plus": {
+    "M1": {
+     "value": 0.10255565544625644,
+     "sd": 0.019190601569151783,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 0.13436656,
+     "sd": 0.0836447380106701,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 0.03181090455374355,
+     "sd": 0.0858179549130575,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 0.3706788933151728,
+    "ln_target_over_M1": {
+     "value": 0.2701659564253547,
+     "sd": 0.6500276614428869,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "sigma_minus": {
+    "M1": {
+     "value": 0.2447377212802196,
+     "sd": 0.030368185288481564,
+     "unit": "S/m",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 0.7054244399999999,
+     "sd": 0.08613823130104811,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 0.46068671871978034,
+     "sd": 0.0913346679491879,
+     "unit": "S/m",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 5.043941463454749,
+    "ln_target_over_M1": {
+     "value": 1.0586125524742591,
+     "sd": 0.17409033868327195,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "L0_pp_SOL": {
+    "M1": {
+     "value": 5.772180154850565e+36,
+     "sd": 4.6849060192904736e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 1.4931800312449738e+37,
+     "sd": 4.971080928629478e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 9.159620157599172e+36,
+     "sd": 4.993108154554591e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 1.834452584257361,
+    "ln_target_over_M1": {
+     "value": 0.9504433355511009,
+     "sd": 0.3426698435781201,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "L0_mm_SOL": {
+    "M1": {
+     "value": 1.1311086635546743e+37,
+     "sd": 6.086397265204544e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 3.717817979661294e+37,
+     "sd": 7.378714323385829e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 2.5867093161066196e+37,
+     "sd": 7.403773860865693e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 3.4937713721636636,
+    "ln_target_over_M1": {
+     "value": 1.1899386616492071,
+     "sd": 0.2056340115696001,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "L0_pm_SOL": {
+    "M1": {
+     "value": 1.776977375572728e+36,
+     "sd": 8.570757430943219e+35,
+     "unit": "1/(J m s)",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 9.697358080881924e+36,
+     "sd": 5.366956291286543e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 7.920380705309196e+36,
+     "sd": 5.434960778329582e+36,
+     "unit": "1/(J m s)",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 1.4573022747265343,
+    "ln_target_over_M1": {
+     "value": 1.6969396683352205,
+     "sd": 0.7341228456692998,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "distinct_ratio_SOL": {
+    "M1": {
+     "value": 0.21991750277883554,
+     "sd": 0.10429054338960068,
+     "unit": "1",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 0.41157907249676945,
+     "sd": 0.1299910288275382,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": 0.1916615697179339,
+     "sd": 0.16665588803321668,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": 1.1500437937106265,
+    "ln_target_over_M1": {
+     "value": 0.6267486697350664,
+     "sd": 0.5697734104335745,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "inverse_D_SM_plus_solvent": {
+    "M1": {
+     "value": 26942131812.600548,
+     "sd": 3125524149.913544,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 10567834691.529715,
+     "sd": 3952438505.5489235,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": -16374297121.070833,
+     "sd": 5038915692.074892,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": -3.2495675898733545,
+    "ln_target_over_M1": {
+     "value": -0.9358763749855475,
+     "sd": 0.39158508174763873,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "inverse_D_SM_minus_solvent": {
+    "M1": {
+     "value": 11289914659.281439,
+     "sd": 1681840116.6237743,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 2012920893.6247075,
+     "sd": 1565755860.9740539,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": -9276993765.65673,
+     "sd": 2297863702.2372913,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": -4.037225426653583,
+    "ln_target_over_M1": {
+     "value": -1.7243229710344519,
+     "sd": 0.7919888421115427,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "inverse_D_SM_plus_minus": {
+    "M1": {
+     "value": 53423654068.19678,
+     "sd": 26825121557.62946,
+     "unit": "s/m2",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "target": {
+     "value": 38903166438.3592,
+     "sd": 11752625766.9159,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ]
+    },
+    "target_minus_M1": {
+     "value": -14520487629.837578,
+     "sd": 29286709596.654457,
+     "unit": "s/m2",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    },
+    "difference_in_sd": -0.4958046782932663,
+    "ln_target_over_M1": {
+     "value": -0.31717796121155994,
+     "sd": 0.5859942533339566,
+     "unit": "1",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc",
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ]
+    }
+   },
+   "D_SM_plus_solvent": {
+    "M1": {
+     "value": 3.711658776505246e-11,
+     "sd": 4.3058504883344444e-12,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "target": {
+     "value": 9.462676406184852e-11,
+     "sd": 3.539102160949917e-11,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "note": "compare on inverse_D_SM_plus_solvent; a value that is not resolved has no error bar"
+   },
+   "D_SM_minus_solvent": {
+    "M1": {
+     "value": 8.857462878852675e-11,
+     "sd": 1.3194817543561896e-11,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "target": {
+     "value": 4.967905113247047e-10,
+     "sd": 3.864298181049025e-10,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "resolved": false,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "note": "compare on inverse_D_SM_minus_solvent; a value that is not resolved has no error bar"
+   },
+   "D_SM_plus_minus": {
+    "M1": {
+     "value": 1.8718300300527407e-11,
+     "sd": 9.398845692450927e-12,
+     "unit": "m2/s",
+     "sources": [
+      "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+     ],
+     "resolved": false,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "target": {
+     "value": 2.5704848513667066e-11,
+     "sd": 7.765420983278063e-12,
+     "unit": "m2/s",
+     "sources": [
+      "landesfeind2019_density_fit_ec_emc_3_7",
+      "landesfeind2019_dpm_eq18_ec_emc",
+      "landesfeind2019_kappa_eq15_ec_emc",
+      "landesfeind2019_table3_eq21_eq22_ec_emc",
+      "landesfeind2019_tplus_1M_20C_ec_emc"
+     ],
+     "resolved": true,
+     "sd_basis": "first order from 1/D; meaningless where not resolved (pole at 1/D = 0)"
+    },
+    "note": "compare on inverse_D_SM_plus_minus; a value that is not resolved has no error bar"
+   }
   }
  },
  "md_should_produce_1M_20C": {
@@ -5099,44 +5951,167 @@
   "R1": {
    "rule": "g = ln(sigma_exp/sigma_MD) per ion; |g+ - g-| > 2 SD names the ion with the larger gap, otherwise 'not resolved'",
    "model": "M1",
-   "outcome": "not evaluable",
-   "evaluable": false,
-   "g_plus_minus_g_minus": null,
-   "reason": "no t+ of M1 at 1 M, 20 C is committed, so sigma+ and sigma- of M1 do not exist: V-2 stores only kappa; the pilot ran M0; the 1 ns Green-Kubo run is marked 'for the record only' by its README and is not used",
-   "missing_input": "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
+   "outcome": "not resolved",
+   "evaluable": true,
+   "g_plus_minus_g_minus": {
+    "value": -0.7884465960489042,
+    "sd": 0.7523530271397951,
+    "unit": "1"
+   },
+   "sd_from_experiment": 0.7440476190476192,
+   "sd_from_md": 0.11148191797768059,
    "identity": "g+ - g- = logit(t+_exp) - logit(t+_MD): kappa cancels, R1 tests t+ alone",
-   "with_the_M0_pilot_instead": {
-    "model": "M0, not M1: does not decide R1",
-    "t_plus_SOL_MD": {
-     "value": 0.18918070727658942,
-     "sd": 0.12623193939356278,
-     "unit": "1",
-     "sources": [
-      "docs/research/trials/T1/t1_result.json"
-     ]
-    },
-    "band_as_1sd": {
-     "outcome": "not resolved",
-     "evaluable": true,
-     "g_plus_minus_g_minus": {
-      "value": -0.20288554905424028,
-      "sd": 1.1094312118741023,
-      "unit": "1"
+   "t_plus_SOL_MD": {
+    "value": 0.2952997733873514,
+    "sd": 0.02319914379118175,
+    "unit": "1",
+    "sources": [
+     "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+    ]
+   },
+   "t_plus_exp_minus_MD": {
+    "value": -0.1352997733873514,
+    "sd": 0.10265573667673876,
+    "unit": "1",
+    "sources": [
+     "landesfeind2019_tplus_1M_20C_ec_emc",
+     "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+    ],
+    "note": "exists for any t+, but is not the quantity R1 compares"
+   },
+   "two_sd_rule": {
+    "md_degrees_of_freedom": 6,
+    "relative_error_of_the_md_error": 0.2886751345948129,
+    "chance_beyond_2sd_if_the_md_error_dominates": 0.09242631168109283,
+    "chance_beyond_2sd_for_a_known_sd": 0.045500263896358396,
+    "effective_degrees_of_freedom": 12445.725377328108,
+    "chance_beyond_2sd_here": 0.04552195546980087,
+    "note": "the rule stays 2 SD as written; these numbers say what it is worth. The error of the measured t+ is a project band taken as 1 SD, treated here as known"
+   },
+   "robustness": {
+    "outcome_changes": false,
+    "statement": "the outcome 'not resolved' is the same in every variant of the MD value",
+    "variants": {
+     "mean_of_ratios": {
+      "t_plus_SOL_MD": {
+       "value": 0.2646337655515472,
+       "sd": 0.046680153063027245,
+       "unit": "1",
+       "sources": [
+        "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+       ]
+      },
+      "md_degrees_of_freedom": 6,
+      "outcome": "not resolved",
+      "evaluable": true,
+      "g_plus_minus_g_minus": {
+       "value": -0.6362062766625012,
+       "sd": 0.7817585534074334,
+       "unit": "1"
+      },
+      "sd_from_experiment": 0.7440476190476192,
+      "sd_from_md": 0.2398740845011229
      },
-     "sd_from_experiment": 0.7440476190476192,
-     "sd_from_md": 0.8229403103931707
+     "without_m1_1x_s3": {
+      "t_plus_SOL_MD": {
+       "value": 0.30771238594147404,
+       "sd": 0.020346879510118945,
+       "unit": "1",
+       "sources": [
+        "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+       ]
+      },
+      "md_degrees_of_freedom": 5,
+      "outcome": "not resolved",
+      "evaluable": true,
+      "g_plus_minus_g_minus": {
+       "value": -0.8473921149040504,
+       "sd": 0.750153152172966,
+       "unit": "1"
+      },
+      "sd_from_experiment": 0.7440476190476192,
+      "sd_from_md": 0.09551383305367867
+     },
+     "only_size_1x": {
+      "t_plus_SOL_MD": {
+       "value": 0.2647059426490626,
+       "sd": 0.06103082505870248,
+       "unit": "1",
+       "sources": [
+        "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+       ]
+      },
+      "md_degrees_of_freedom": 2,
+      "outcome": "not resolved",
+      "evaluable": true,
+      "g_plus_minus_g_minus": {
+       "value": -0.6365771388596009,
+       "sd": 0.8074208758689495,
+       "unit": "1"
+      },
+      "sd_from_experiment": 0.7440476190476192,
+      "sd_from_md": 0.3135627710340475
+     },
+     "only_size_2x": {
+      "t_plus_SOL_MD": {
+       "value": 0.3342427721936462,
+       "sd": 0.03851022631769793,
+       "unit": "1",
+       "sources": [
+        "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+       ]
+      },
+      "md_degrees_of_freedom": 1,
+      "outcome": "not resolved",
+      "evaluable": true,
+      "g_plus_minus_g_minus": {
+       "value": -0.9691705871260776,
+       "sd": 0.7639089107590371,
+       "unit": "1"
+      },
+      "sd_from_experiment": 0.7440476190476192,
+      "sd_from_md": 0.17306058051048895
+     },
+     "only_size_8x": {
+      "t_plus_SOL_MD": {
+       "value": 0.28221713804083165,
+       "sd": 0.03337742322409196,
+       "unit": "1",
+       "sources": [
+        "studies/2026-12-24_m1-tplus-v2/result/tplus.json"
+       ]
+      },
+      "md_degrees_of_freedom": 1,
+      "outcome": "not resolved",
+      "evaluable": true,
+      "g_plus_minus_g_minus": {
+       "value": -0.7247377416614856,
+       "sd": 0.7620733473458093,
+       "unit": "1"
+      },
+      "sd_from_experiment": 0.7440476190476192,
+      "sd_from_md": 0.16476931548202647
+     }
     },
-    "band_as_2sd": {
-     "outcome": "not resolved",
+    "measured_band_as_2sd": {
+     "outcome_changes": true,
+     "outcome": "PF6- has the larger gap",
      "evaluable": true,
      "g_plus_minus_g_minus": {
-      "value": -0.20288554905424028,
-      "sd": 0.9031237286898268,
+      "value": -0.7884465960489042,
+      "sd": 0.38836829542148527,
       "unit": "1"
      },
      "sd_from_experiment": 0.3720238095238096,
-     "sd_from_md": 0.8229403103931707
+     "sd_from_md": 0.11148191797768059
     }
+   },
+   "reach_with_this_MD_error": {
+    "Li+_named_if_t_plus_MD_in": null,
+    "PF6-_named_if_t_plus_MD_in": [
+     0.4605,
+     0.9925
+    ]
    },
    "reach_with_an_error_free_MD": {
     "band_as_1sd": {
@@ -5148,22 +6123,11 @@
      "PF6-_named_if_t_plus_MD_above": 0.2861451486195153
     }
    },
-   "to_settle": {
-    "first": "re-analyse the existing V-2 trajectories of M1 for L_ij and t+ in the solvent frame; v2.json stores only kappa. No new MD is needed for this",
-    "V2_analysed_ns": 66.500000011084,
-    "expected_sem_t_plus_SOL_from_V2": 0.0588732817189719,
-    "target_sem_t_plus_SOL": 0.05,
-    "ns_for_target_from_M1_noise": 92.19728380498118,
-    "M0_pilot_lengths_for_target": 6.373801009224041,
-    "sampling_note": "SEM falls as 1/sqrt(length); each input SEM rests on 5 blocks (good to about 35 %), so the lengths hold to about a factor 2",
-    "limit": "at the target the measured t+ is the larger part of the SD; more MD cannot decide R1 unless t+ of M1 lies outside the thresholds above"
-   },
    "sources": [
     "landesfeind2019_tplus_1M_20C_ec_emc",
     "docs/research/targets/targets.json",
-    "docs/research/trials/T1/t1_result.json",
-    "docs/research/finite-size/v2.json",
-    "studies/2026-12-07_sc2-a15-gk-velocities/result/sc2_a15_long.json"
+    "studies/2026-12-24_m1-tplus-v2/result/tplus.json",
+    "docs/research/finite-size/v2.json"
    ]
   }
  },
@@ -5176,7 +6140,7 @@
   "tool": "ucmd-inverse 0.1.0",
   "level": "transport",
   "input_repository": "https://github.com/mines-of-morja/UnitcellMD",
-  "input_commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+  "input_commit": "1a1f88b2938a5bf69dff23375cb5f433b846a980",
   "status": "diagnosis, not a force-field parameter (docs/design.md section 1)"
  }
 }

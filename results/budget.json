@@ -2287,7 +2287,7 @@
   "tool": "ucmd-inverse 0.1.0",
   "level": "budget",
   "input_repository": "https://github.com/mines-of-morja/UnitcellMD",
-  "input_commit": "806c5e89f733148d4ed334a8959a1fb7146f5da1",
+  "input_commit": "1a1f88b2938a5bf69dff23375cb5f433b846a980",
   "status": "diagnosis, not a force-field parameter (docs/design.md section 1)"
  }
 }
